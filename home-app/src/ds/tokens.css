@@ -1,0 +1,66 @@
+/* M3 Expressive system tokens (non-colour). Colour roles live in tokens.color.css (generated). */
+@import '@fontsource-variable/rubik/wght.css';
+
+:root {
+  /* ---- Typeface: Rubik (variable, Hebrew + Latin), tabular numerals where numbers align ---- */
+  --md-ref-typeface-brand: 'Rubik Variable', 'Rubik', system-ui, sans-serif;
+  --md-ref-typeface-plain: 'Rubik Variable', 'Rubik', system-ui, sans-serif;
+
+  /* Type scale: M3 baseline sizes; Hebrew gets 0 tracking. "-emph" = M3 Expressive emphasized weights. */
+  --md-sys-typescale-display-large: 400 57px/64px var(--md-ref-typeface-brand);
+  --md-sys-typescale-display-medium: 400 45px/52px var(--md-ref-typeface-brand);
+  --md-sys-typescale-display-small: 400 36px/44px var(--md-ref-typeface-brand);
+  --md-sys-typescale-headline-large: 400 32px/40px var(--md-ref-typeface-brand);
+  --md-sys-typescale-headline-medium: 400 28px/36px var(--md-ref-typeface-brand);
+  --md-sys-typescale-headline-small: 400 24px/32px var(--md-ref-typeface-brand);
+  --md-sys-typescale-title-large: 400 22px/28px var(--md-ref-typeface-brand);
+  --md-sys-typescale-title-medium: 500 16px/24px var(--md-ref-typeface-plain);
+  --md-sys-typescale-title-small: 500 14px/20px var(--md-ref-typeface-plain);
+  --md-sys-typescale-body-large: 400 16px/24px var(--md-ref-typeface-plain);
+  --md-sys-typescale-body-medium: 400 14px/20px var(--md-ref-typeface-plain);
+  --md-sys-typescale-body-small: 400 12px/16px var(--md-ref-typeface-plain);
+  --md-sys-typescale-label-large: 500 14px/20px var(--md-ref-typeface-plain);
+  --md-sys-typescale-label-medium: 500 12px/16px var(--md-ref-typeface-plain);
+  --md-sys-typescale-label-small: 500 11px/16px var(--md-ref-typeface-plain);
+  --md-sys-typescale-emphasized-weight: 600;   /* added to display/headline/title when emphasized */
+
+  /* ---- Shape: M3 Expressive corner scale ---- */
+  --md-sys-shape-corner-none: 0px;
+  --md-sys-shape-corner-extra-small: 4px;
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-large-increased: 20px;
+  --md-sys-shape-corner-extra-large: 28px;
+  --md-sys-shape-corner-extra-large-increased: 32px;
+  --md-sys-shape-corner-extra-extra-large: 48px;
+  --md-sys-shape-corner-full: 999px;
+
+  /* ---- Spacing (4dp grid) ---- */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px;
+  --md-margin-compact: 16px; --md-margin-expanded: 24px;
+
+  /* ---- Motion: expressive springs converted to web curves (m3.material.io/styles/motion/overview/specs) ---- */
+  --md-sys-motion-spring-fast-spatial: 350ms cubic-bezier(0.42, 1.67, 0.21, 0.90);
+  --md-sys-motion-spring-default-spatial: 500ms cubic-bezier(0.38, 1.21, 0.22, 1.00);
+  --md-sys-motion-spring-slow-spatial: 650ms cubic-bezier(0.39, 1.29, 0.35, 0.98);
+  --md-sys-motion-spring-fast-effects: 150ms cubic-bezier(0.31, 0.94, 0.34, 1.00);
+  --md-sys-motion-spring-default-effects: 200ms cubic-bezier(0.34, 0.80, 0.34, 1.00);
+  --md-sys-motion-spring-slow-effects: 300ms cubic-bezier(0.34, 0.88, 0.34, 1.00);
+
+  /* ---- State layers (opacity of the content colour over the container) ---- */
+  --md-sys-state-hover: 0.08; --md-sys-state-focus: 0.10; --md-sys-state-pressed: 0.10; --md-sys-state-dragged: 0.16;
+  --md-sys-state-disabled-content: 0.38; --md-sys-state-disabled-container: 0.12;
+
+  /* ---- Elevation: M3 uses tonal surface containers; shadows only for floating layers ---- */
+  --md-sys-elevation-1: 0 1px 2px rgb(0 0 0 / .18), 0 1px 3px 1px rgb(0 0 0 / .08);
+  --md-sys-elevation-2: 0 1px 2px rgb(0 0 0 / .18), 0 2px 6px 2px rgb(0 0 0 / .10);
+  --md-sys-elevation-3: 0 4px 8px 3px rgb(0 0 0 / .10), 0 1px 3px rgb(0 0 0 / .18);
+
+  --focus-ring: 0 0 0 3px var(--md-sys-color-secondary);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --md-sys-motion-spring-fast-spatial: 1ms linear; --md-sys-motion-spring-default-spatial: 1ms linear; --md-sys-motion-spring-slow-spatial: 1ms linear;
+  }
+}

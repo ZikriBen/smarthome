@@ -1,0 +1,551 @@
+{
+"data": [
+{
+"id": 419939,
+"barcode": 7290001794852,
+"name": "חלב טרי 3% 1 ליטר רמי לוי",
+"price": {
+"price": 7.1
+},
+"prop": {
+"unit": 0,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+179,
+279,
+290,
+306,
+331,
+412,
+1214,
+1220,
+1221,
+1225,
+1226,
+1306,
+1307,
+1314,
+1323,
+1329,
+1330,
+1333,
+1378
+],
+"department_id": 50,
+"group_id": 198,
+"sub_group_id": 22,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [],
+"gs": {
+"BrandName": "רמי לוי שיווק השקמה ",
+"Net_Content": {
+"UOM": "ליטר",
+"text": "1 ליטר",
+"value": "1"
+}
+}
+},
+{
+"id": 3025,
+"barcode": 7290004131074,
+"name": "חלב תנובה 3% שומן 1 ל' קרטון בד\"צ",
+"price": {
+"price": 7.2
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 1058,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1306,
+1307,
+1314,
+1323,
+1329,
+1330,
+1332,
+1333,
+1378,
+1389,
+1401
+],
+"department_id": 50,
+"group_id": 198,
+"sub_group_id": 22,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [],
+"gs": {
+"BrandName": "תנובה",
+"Net_Content": {
+"UOM": "ליטר",
+"text": "1 ליטר",
+"value": "1"
+}
+}
+},
+{
+"id": 310482,
+"barcode": 7290107932080,
+"name": "חלב בבקבוק 3% מועשר 1 ליטר",
+"price": {
+"price": 8.5
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1306,
+1307,
+1314,
+1323,
+1329,
+1330,
+1332,
+1333,
+1378,
+1401
+],
+"department_id": 50,
+"group_id": 198,
+"sub_group_id": 22,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+15,
+21
+],
+"gs": {
+"BrandName": "יטבתה",
+"Net_Content": {
+"UOM": "ליטר",
+"text": "1 ליטר",
+"value": "1"
+}
+}
+},
+{
+"id": 329258,
+"barcode": 7290102398065,
+"name": "חלב 3% טרה 2 ליטר",
+"price": {
+"price": 14.9
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 2105,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1221,
+1225,
+1226,
+1314,
+1329,
+1330,
+1332,
+1333,
+1389
+],
+"department_id": 50,
+"group_id": 198,
+"sub_group_id": 22,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1
+],
+"gs": {
+"BrandName": "טרה",
+"Net_Content": {
+"UOM": "ליטר",
+"text": "2 ליטר",
+"value": "2"
+}
+}
+},
+{
+"id": 154,
+"barcode": 7290000042435,
+"name": "חלב תנובה 1% 1 לי",
+"price": {
+"price": 6.8
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 1062,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1214,
+1225,
+1314,
+1323,
+1329,
+1330,
+1332,
+1333,
+1401
+],
+"department_id": 50,
+"group_id": 198,
+"sub_group_id": 22,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+21
+],
+"gs": {
+"BrandName": "תנובה",
+"Net_Content": {
+"UOM": "ליטר",
+"text": "1 ליטר",
+"value": "1"
+}
+}
+},
+{
+"id": 354095,
+"barcode": 7290110563462,
+"name": "חלב טרי מועשר נטול לקטוז 2% יטבתה 1 ליטר",
+"price": {
+"price": 9.3
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+412,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1306,
+1314,
+1323,
+1329,
+1330,
+1332,
+1333,
+1378
+],
+"department_id": 50,
+"group_id": 198,
+"sub_group_id": 22,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+15
+],
+"gs": {
+"BrandName": "יטבתה",
+"Net_Content": {
+"UOM": "ליטר",
+"text": "1 ליטר",
+"value": "1"
+}
+}
+},
+{
+"id": 398234,
+"barcode": 7290114311328,
+"name": "חלב נטול לקטוז וויטמין 1ל טרה",
+"price": {
+"price": 9.3
+},
+"prop": {
+"unit": 0,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+290,
+306,
+331,
+411,
+412,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1307,
+1314,
+1323,
+1329,
+1330,
+1333,
+1378
+],
+"department_id": 50,
+"group_id": 198,
+"sub_group_id": 22,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1
+],
+"gs": {
+"BrandName": "טרה",
+"Net_Content": {
+"UOM": "ליטר",
+"text": "1 ליטר",
+"value": "1"
+}
+}
+},
+{
+"id": 31680,
+"barcode": 7290003029815,
+"name": "חלב מועשר 2 ל 3% מהדרין",
+"price": {
+"price": 16.7
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 2085,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+1197,
+1198,
+1214,
+1221,
+1225,
+1226,
+1307,
+1314,
+1329,
+1330,
+1333,
+1401
+],
+"department_id": 50,
+"group_id": 198,
+"sub_group_id": 22,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+15,
+21
+],
+"gs": {
+"BrandName": "יטבתה",
+"Net_Content": {
+"UOM": "ליטר",
+"text": "2 ליטר",
+"value": "2"
+}
+}
+},
+{
+"id": 246713,
+"barcode": 7290000040974,
+"name": "חלב טרי דל לקטוז 2% תנובה 1 ליטר",
+"price": {
+"price": 7.9
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 1064,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+412,
+1225,
+1307,
+1314,
+1329,
+1330,
+1333,
+1378,
+1389,
+1401
+],
+"department_id": 50,
+"group_id": 198,
+"sub_group_id": 22,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1,
+10,
+16,
+19,
+49
+],
+"gs": {
+"BrandName": "תנובה",
+"Net_Content": {
+"UOM": "ליטר",
+"text": "1 ליטר",
+"value": "1"
+}
+}
+},
+{
+"id": 310480,
+"barcode": 7290107932134,
+"name": "חלב בבקבוק 1% מועשר 1 ליטר",
+"price": {
+"price": 8.5
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1314,
+1323,
+1329,
+1330,
+1332,
+1333,
+1378,
+1389,
+1401
+],
+"department_id": 50,
+"group_id": 198,
+"sub_group_id": 22,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+15,
+21
+],
+"gs": {
+"BrandName": "יטבתה",
+"Net_Content": {
+"UOM": "ליטר",
+"text": "1 ליטר",
+"value": "1"
+}
+}
+}
+]
+}

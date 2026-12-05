@@ -1,0 +1,850 @@
+openapi: 3.1.0
+info:
+  title: home-app proxy API
+  version: 1.2.0-draft
+  summary: Same-origin backend proxy between the home-app PWA and Hermes / command-center / monitoring on the NUC.
+  description: |
+    Narrative, rationale, security notes and NUC open questions are in docs/api-contract.md.
+    Items marked "VERIFY-NUC" in descriptions are assumptions that must be checked on the NUC.
+    Upstream credentials (API_SERVER_KEY, COMMAND_CENTER_TOKEN) never leave the proxy; the browser holds only an HttpOnly session cookie.
+servers:
+  - url: /api/v1
+security:
+  - session: []
+tags:
+  - name: auth
+  - name: chat
+  - name: approvals
+  - name: otp
+  - name: events
+  - name: status
+  - name: push
+paths:
+  /health:
+    get:
+      tags: [status]
+      security: []
+      summary: Liveness and upstream reachability (up/down only)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok]
+                properties:
+                  ok: { type: boolean }
+                  upstreams:
+                    type: object
+                    additionalProperties: { type: boolean }
+  /auth/me:
+    get:
+      tags: [auth]
+      summary: Current user and session
+      responses:
+        '200': { $ref: '#/components/responses/Me' }
+        '401': { $ref: '#/components/responses/Problem' }
+  /auth/passkey/options:
+    post:
+      tags: [auth]
+      security: []
+      summary: Start a WebAuthn assertion
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: { type: object }
+      responses:
+        '200':
+          description: Request options for navigator.credentials.get (binary fields base64url)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PasskeyOptions' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /auth/passkey/verify:
+    post:
+      tags: [auth]
+      security: []
+      summary: Finish a WebAuthn assertion and create a session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PasskeyAssertion' }
+      responses:
+        '200': { $ref: '#/components/responses/MeWithCookies' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+  /auth/password:
+    post:
+      tags: [auth]
+      security: []
+      summary: Password step of the fallback login (then TOTP)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username: { type: string, maxLength: 64 }
+                password: { type: string, maxLength: 256, format: password }
+      responses:
+        '200':
+          description: Password OK; a TOTP code is required next. Sets the hs_pre cookie.
+          headers:
+            Set-Cookie: { schema: { type: string }, description: 'hs_pre=…; HttpOnly; Secure; SameSite=Strict; Path=/api/v1/auth; Max-Age=300' }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [next]
+                properties:
+                  next: { type: string, const: totp }
+        '401': { $ref: '#/components/responses/Problem' }
+        '423': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /auth/totp:
+    post:
+      tags: [auth]
+      security: []
+      summary: TOTP step; requires the hs_pre cookie
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [code]
+              properties:
+                code: { type: string, pattern: '^[0-9]{6}$' }
+      responses:
+        '200': { $ref: '#/components/responses/MeWithCookies' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /auth/step-up:
+    post:
+      tags: [auth]
+      summary: Planned. A fresh passkey assertion for sensitive modules (expenses); sets session.stepUpUntil (+5 min)
+      parameters: [ { $ref: '#/components/parameters/Csrf' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PasskeyAssertion' }
+      responses:
+        '200': { $ref: '#/components/responses/Me' }
+        '501': { $ref: '#/components/responses/Problem' }
+  /auth/logout:
+    post:
+      tags: [auth]
+      summary: End the session and clear cookies
+      parameters: [ { $ref: '#/components/parameters/Csrf' } ]
+      responses:
+        '204': { description: Logged out }
+  /chat/sessions:
+    get:
+      tags: [chat]
+      summary: Conversation list across platforms (proxies Hermes GET /api/sessions?source=)
+      description: VERIFY-NUC whether api_server can list telegram/cron/oneshot sessions; otherwise only web sessions are returned.
+      parameters:
+        - name: source
+          in: query
+          description: Comma-separated platforms
+          schema: { type: string, default: 'web,telegram,cron' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: { type: array, items: { $ref: '#/components/schemas/Conversation' } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '502': { $ref: '#/components/responses/Problem' }
+    post:
+      tags: [chat]
+      summary: New web conversation
+      parameters: [ { $ref: '#/components/parameters/Csrf' } ]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title: { type: string, maxLength: 120 }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Conversation' }
+  /chat/sessions/{sessionId}/messages:
+    parameters:
+      - { name: sessionId, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [chat]
+      summary: Messages, newest page first, older pages via before=
+      parameters:
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 50 } }
+        - { name: before, in: query, description: Message id cursor (exclusive), schema: { type: string } }
+      responses:
+        '200':
+          description: OK (items in chronological order)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: { type: array, items: { $ref: '#/components/schemas/Message' } }
+                  nextBefore: { type: [string, 'null'] }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      tags: [chat]
+      summary: Send a message and start a run
+      description: |
+        Default: 202 and the run output arrives on GET /events.
+        Optional: with `Accept: text/event-stream` the response itself is an SSE stream of the same events for this run.
+      parameters:
+        - { $ref: '#/components/parameters/Csrf' }
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: Equals clientMessageId; a repeat within 24h returns the original response
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text, clientMessageId]
+              properties:
+                text: { type: string, maxLength: 8000, description: "May be empty when attachmentIds is non-empty (v1.2)" }
+                clientMessageId: { type: string, format: uuid }
+                attachmentIds:
+                  type: array
+                  maxItems: 6
+                  description: "v1.2. Ids from POST /chat/uploads, owned by the caller, not yet sent"
+                  items: { type: string }
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [runId, message, assistantMessageId]
+                properties:
+                  runId: { type: string }
+                  message: { $ref: '#/components/schemas/Message' }
+                  assistantMessageId: { type: string }
+            text/event-stream:
+              schema: { type: string, description: SSE stream, see /events }
+        '409': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /chat/uploads:
+    post:
+      tags: [chat]
+      summary: "Upload one image or PDF for the next message (v1.2)"
+      description: |
+        Bytes stay in the proxy. On send the proxy forwards images as `image_url` data-URL parts and PDFs as extracted text
+        (Hermes api_server rejects `file` parts). Limits: jpeg/png/webp/gif ≤ 20 MB, pdf ≤ 20 MB, ≤ 6 files and ≤ 40 MB per message.
+        Type is sniffed from magic bytes and must match the declared type. Unsent uploads expire after 24 h.
+      parameters:
+        - { $ref: '#/components/parameters/Csrf' }
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file: { type: string, format: binary }
+      responses:
+        '201':
+          description: Stored
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Attachment' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '413': { description: "too_large", content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } } }
+        '415': { description: "unsupported_type | type_mismatch", content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } } }
+        '422': { description: "pdf_encrypted", content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } } }
+        '429': { $ref: '#/components/responses/Problem' }
+  /chat/uploads/{uploadId}:
+    parameters:
+      - { name: uploadId, in: path, required: true, schema: { type: string } }
+    delete:
+      tags: [chat]
+      summary: "Remove an unsent upload (v1.2)"
+      parameters:
+        - { $ref: '#/components/parameters/Csrf' }
+      responses:
+        '204': { description: Removed }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { description: "already_sent", content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } } }
+  /chat/uploads/{uploadId}/content:
+    parameters:
+      - { name: uploadId, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [chat]
+      summary: "The uploaded bytes, owner only (v1.2)"
+      description: "Content-Disposition inline, X-Content-Type-Options nosniff, Cache-Control private, no-store."
+      responses:
+        '200':
+          description: The file
+          content:
+            image/*: { schema: { type: string, format: binary } }
+            application/pdf: { schema: { type: string, format: binary } }
+        '404': { $ref: '#/components/responses/Problem' }
+  /chat/runs/{runId}/cancel:
+    post:
+      tags: [chat]
+      summary: Stop an active run (VERIFY-NUC that api_server supports cancel)
+      parameters:
+        - { name: runId, in: path, required: true, schema: { type: string } }
+        - { $ref: '#/components/parameters/Csrf' }
+      responses:
+        '202':
+          description: Cancelling; a message.completed with status=cancelled follows
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  runId: { type: string }
+                  status: { type: string, const: cancelling }
+        '409': { $ref: '#/components/responses/Problem' }
+  /chat/runs/{runId}/events:
+    get:
+      tags: [chat, events]
+      summary: Replay and continue one run's events (SSE)
+      parameters:
+        - { name: runId, in: path, required: true, schema: { type: string } }
+        - { name: after, in: query, description: Last seen event seq, schema: { type: integer } }
+      responses:
+        '200':
+          description: SSE
+          content:
+            text/event-stream:
+              schema: { type: string }
+  /approvals:
+    get:
+      tags: [approvals]
+      summary: Approvals (proxies command-center; VERIFY-NUC a list endpoint exists)
+      parameters:
+        - { name: state, in: query, schema: { $ref: '#/components/schemas/ApprovalState' } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: { type: array, items: { $ref: '#/components/schemas/Approval' } }
+  /approvals/{approvalId}:
+    get:
+      tags: [approvals]
+      parameters:
+        - { name: approvalId, in: path, required: true, schema: { type: string, pattern: '^[0-9a-f]{18}$' } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Approval' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /approvals/{approvalId}/decision:
+    post:
+      tags: [approvals]
+      summary: Decide; first decision wins across web and Telegram (command-center is the source of truth)
+      parameters:
+        - { name: approvalId, in: path, required: true, schema: { type: string, pattern: '^[0-9a-f]{18}$' } }
+        - { $ref: '#/components/parameters/Csrf' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [decision, via]
+              properties:
+                decision: { type: string, enum: [approve, deny] }
+                via: { type: string, const: web }
+      responses:
+        '200':
+          description: Decided by this request
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Approval' }
+        '409':
+          description: already_decided; problem includes the current approval
+          content:
+            application/problem+json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Problem'
+                  - type: object
+                    properties:
+                      approval: { $ref: '#/components/schemas/Approval' }
+        '410':
+          description: expired; problem includes the approval
+          content:
+            application/problem+json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Problem'
+                  - type: object
+                    properties:
+                      approval: { $ref: '#/components/schemas/Approval' }
+  /otp:
+    get:
+      tags: [otp]
+      summary: OTP request status metadata only. Never codes; must not consume the inbox (VERIFY-NUC).
+      parameters:
+        - { name: state, in: query, schema: { type: string, enum: [pending, received, used, expired] } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: { type: array, items: { $ref: '#/components/schemas/OtpStatus' } }
+  /events:
+    get:
+      tags: [events]
+      summary: Multiplexed, resumable SSE stream for this user
+      description: |
+        Frames: `id: <seq>` / `event: <type>` / `data: <json>`. `retry: 3000`, heartbeat comments every 15s.
+        Types and payloads: see components.schemas.ServerEvent (the data is the object without `type`).
+        A `resync` event means the client must reload its lists (gap older than the replay buffer).
+      parameters:
+        - { name: Last-Event-ID, in: header, schema: { type: string } }
+        - { name: lastEventId, in: query, description: For a fresh EventSource after a hard reconnect, schema: { type: string } }
+      responses:
+        '200':
+          description: SSE
+          content:
+            text/event-stream:
+              schema: { type: string }
+        '401': { $ref: '#/components/responses/Problem' }
+  /status:
+    get:
+      tags: [status]
+      summary: Aggregated Uptime Kuma + Beszel + doctor + docker snapshot
+      parameters:
+        - { name: scenario, in: query, description: Mock only, schema: { type: string } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StatusSnapshot' }
+  /push/subscriptions:
+    post:
+      tags: [push]
+      summary: Planned. Store a Web Push subscription for approval notifications (mock returns 501)
+      parameters: [ { $ref: '#/components/parameters/Csrf' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [endpoint, keys]
+              properties:
+                endpoint: { type: string, format: uri }
+                keys:
+                  type: object
+                  required: [p256dh, auth]
+                  properties:
+                    p256dh: { type: string }
+                    auth: { type: string }
+      responses:
+        '201': { description: Stored }
+        '501': { $ref: '#/components/responses/Problem' }
+components:
+  securitySchemes:
+    session:
+      type: apiKey
+      in: cookie
+      name: hs_session
+      description: Opaque, HttpOnly, Secure, SameSite=Strict; `__Host-hs_session` in production. 30 days sliding.
+  parameters:
+    Csrf:
+      name: X-CSRF-Token
+      in: header
+      required: true
+      description: Must equal the hs_csrf cookie (double submit). Also enforced; same-site Origin and application/json body.
+      schema: { type: string }
+  responses:
+    Me:
+      description: OK
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Me' }
+    MeWithCookies:
+      description: Logged in
+      headers:
+        Set-Cookie:
+          description: hs_session (HttpOnly) and hs_csrf (readable)
+          schema: { type: string }
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Me' }
+    Problem:
+      description: Error (RFC 9457)
+      headers:
+        Retry-After: { schema: { type: integer }, description: On 423/429 }
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+  schemas:
+    Problem:
+      type: object
+      required: [type, title, status, code, requestId]
+      properties:
+        type: { type: string, description: 'https://home.local/problems/<code>' }
+        title: { type: string, description: User-facing Hebrew }
+        status: { type: integer }
+        code:
+          type: string
+          enum: [validation_failed, challenge_expired, unauthenticated, invalid_credentials, totp_invalid, csrf_failed, step_up_required, not_found, method_not_allowed, already_decided, read_only_session, run_active, run_not_active, expired, payload_too_large, unsupported_media_type, locked, rate_limited, not_implemented, upstream_unavailable, upstream_timeout]
+        detail: { type: string }
+        requestId: { type: string }
+        retryAfter: { type: integer, description: Seconds }
+        attemptsLeft: { type: integer }
+        upstream: { type: string, enum: [hermes, command-center, kuma, beszel] }
+    Me:
+      type: object
+      required: [user, session, csrfToken]
+      properties:
+        user:
+          type: object
+          required: [id, username, displayName]
+          properties:
+            id: { type: string }
+            username: { type: string }
+            displayName: { type: string }
+        session:
+          type: object
+          required: [id, createdAt, expiresAt, method]
+          properties:
+            id: { type: string }
+            createdAt: { type: string, format: date-time }
+            expiresAt: { type: string, format: date-time }
+            method: { type: string, enum: [passkey, password+totp] }
+            stepUpUntil: { type: string, format: date-time }
+        csrfToken: { type: string }
+    PasskeyOptions:
+      type: object
+      required: [challengeId, publicKey]
+      properties:
+        challengeId: { type: string }
+        publicKey:
+          type: object
+          required: [challenge, rpId]
+          properties:
+            challenge: { type: string, description: base64url }
+            rpId: { type: string, description: 'Funnel hostname (VERIFY-NUC)' }
+            timeout: { type: integer }
+            userVerification: { type: string, const: required }
+            allowCredentials:
+              type: array
+              items:
+                type: object
+                properties:
+                  type: { type: string, const: public-key }
+                  id: { type: string }
+    PasskeyAssertion:
+      type: object
+      required: [challengeId, credential]
+      properties:
+        challengeId: { type: string }
+        credential:
+          type: object
+          required: [id, rawId, type, response]
+          properties:
+            id: { type: string }
+            rawId: { type: string }
+            type: { type: string, const: public-key }
+            response:
+              type: object
+              required: [clientDataJSON, authenticatorData, signature]
+              properties:
+                clientDataJSON: { type: string }
+                authenticatorData: { type: string }
+                signature: { type: string }
+                userHandle: { type: [string, 'null'] }
+    Platform:
+      type: string
+      enum: [web, telegram, cron, oneshot]
+    Conversation:
+      type: object
+      required: [id, title, platform, updatedAt]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        platform: { $ref: '#/components/schemas/Platform' }
+        updatedAt: { type: string, format: date-time }
+        preview: { type: string }
+        readOnly: { type: boolean, description: True for non-web sessions }
+        pending: { type: integer, description: Pending approvals in this session }
+    MessageStatus:
+      type: string
+      enum: [queued, sending, thinking, streaming, done, error, cancelled]
+    ToolCall:
+      type: object
+      required: [id, name, label, state]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        label: { type: string }
+        state: { type: string, enum: [running, done, failed] }
+        detail: { type: string }
+    Part:
+      oneOf:
+        - type: object
+          required: [kind, md]
+          properties:
+            kind: { const: text }
+            md: { type: string, description: Markdown; rendered without HTML }
+        - type: object
+          required: [kind, tools]
+          properties:
+            kind: { const: tools }
+            tools: { type: array, items: { $ref: '#/components/schemas/ToolCall' } }
+        - type: object
+          required: [kind, approval]
+          properties:
+            kind: { const: approval }
+            approval: { $ref: '#/components/schemas/Approval' }
+        - type: object
+          required: [kind, otp]
+          properties:
+            kind: { const: otp }
+            otp: { $ref: '#/components/schemas/OtpStatus' }
+        - type: object
+          description: "v1.2. Files the user attached to this message"
+          required: [kind, items]
+          properties:
+            kind: { const: attachments }
+            items: { type: array, maxItems: 6, items: { $ref: '#/components/schemas/Attachment' } }
+      discriminator: { propertyName: kind }
+    Attachment:
+      type: object
+      description: "v1.2. An uploaded image or PDF. url/thumbUrl are same-origin proxy URLs."
+      required: [id, kind, name, mime, size, url]
+      properties:
+        id: { type: string }
+        kind: { type: string, enum: [image, pdf] }
+        name: { type: string, description: "Original filename; render bidi-isolated" }
+        mime: { type: string, enum: [image/jpeg, image/png, image/webp, image/gif, application/pdf] }
+        size: { type: integer, description: Bytes }
+        width: { type: integer }
+        height: { type: integer }
+        pages: { type: integer, description: "PDF page count when cheap to read" }
+        url: { type: string }
+        thumbUrl: { type: string }
+        expiresAt: { type: string, format: date-time }
+    Message:
+      type: object
+      required: [id, sessionId, role, createdAt, status, parts]
+      properties:
+        id: { type: string }
+        sessionId: { type: string }
+        role: { type: string, enum: [user, assistant] }
+        createdAt: { type: string, format: date-time }
+        status: { $ref: '#/components/schemas/MessageStatus' }
+        parts: { type: array, items: { $ref: '#/components/schemas/Part' } }
+        runId: { type: string }
+        clientId: { type: string }
+        error: { type: string }
+        activity: { $ref: '#/components/schemas/Activity' }
+    StepState:
+      type: string
+      enum: [running, succeeded, failed]
+    ActivityStep:
+      type: object
+      description: One reasoning summary, tool call or generic phase of a run (v1.1).
+      required: [id, kind, title, state, startedAt]
+      properties:
+        id: { type: string }
+        kind: { type: string, enum: [reasoning, tool, phase] }
+        title: { type: string, description: Short Hebrew summary for the UI }
+        tool: { type: string, description: 'Tool name as Hermes reports it (LTR)' }
+        args: { type: string, maxLength: 120, description: 'Short args summary. The PROXY redacts secrets before emitting (Hermes session-stream args are raw).' }
+        detail: { type: string, description: 'Reasoning text (accumulated from reasoning.delta) or a one-line result summary, redacted' }
+        state: { $ref: '#/components/schemas/StepState' }
+        startedAt: { type: string, format: date-time }
+        endedAt: { type: string, format: date-time }
+        durationMs: { type: integer }
+        error: { type: string }
+        approvalId: { type: string, pattern: '^[0-9a-f]{18}$', description: 'command-center approval produced by this tool call (CC_APPROVAL marker in the tool result)' }
+        origin: { type: string, enum: [upstream, synthesized], description: 'synthesized = inferred by the proxy (fallback)' }
+    Activity:
+      type: object
+      required: [startedAt, steps]
+      properties:
+        startedAt: { type: string, format: date-time }
+        endedAt: { type: string, format: date-time }
+        steps: { type: array, items: { $ref: '#/components/schemas/ActivityStep' } }
+    ApprovalState:
+      type: string
+      enum: [pending, approved, denied, expired]
+    Approval:
+      type: object
+      required: [id, shortId, title, why, expiresAt, state]
+      properties:
+        id: { type: string, pattern: '^[0-9a-f]{18}$' }
+        shortId: { type: string }
+        sessionId: { type: string }
+        title: { type: string }
+        command: { type: string, description: As returned by command-center (expected redacted; VERIFY-NUC) }
+        target: { type: string }
+        why: { type: string }
+        impact: { type: string }
+        createdAt: { type: string, format: date-time }
+        expiresAt: { type: string, format: date-time, description: 900s TTL }
+        state: { $ref: '#/components/schemas/ApprovalState' }
+        decidedVia: { type: string, enum: [web, telegram-button, telegram-reply, other] }
+        decidedBy: { type: string }
+        decidedAt: { type: string, format: date-time }
+    OtpStatus:
+      type: object
+      required: [id, site, siteLabel, requestedAt, expiresAt, state]
+      description: Metadata only. There is deliberately no code field.
+      properties:
+        id: { type: string }
+        site: { type: string }
+        siteLabel: { type: string }
+        sessionId: { type: string }
+        requestedAt: { type: string, format: date-time }
+        expiresAt: { type: string, format: date-time }
+        state: { type: string, enum: [pending, received, used, expired] }
+        at: { type: string, format: date-time }
+    StatusSnapshot:
+      type: object
+      description: See src/data/types.ts (Snapshot) for the full shape.
+      required: [generatedAt, overall, stacks]
+      properties:
+        generatedAt: { type: string, format: date-time }
+        overall: { type: object }
+        host: { type: [object, 'null'] }
+        stacks: { type: array, items: { type: object } }
+      additionalProperties: true
+    ServerEvent:
+      description: Payload of an SSE frame; `event:` carries `type`, `data:` the rest.
+      oneOf:
+        - type: object
+          required: [type, session]
+          properties:
+            type: { const: session.updated }
+            session: { $ref: '#/components/schemas/Conversation' }
+        - type: object
+          required: [type, message]
+          properties:
+            type: { const: message.created }
+            message: { $ref: '#/components/schemas/Message' }
+        - type: object
+          required: [type, sessionId, messageId, part, text]
+          properties:
+            type: { const: message.delta }
+            sessionId: { type: string }
+            messageId: { type: string }
+            part: { type: integer, description: Index into parts (a text part) }
+            text: { type: string }
+        - type: object
+          required: [type, sessionId, messageId, part, value]
+          properties:
+            type: { const: message.part }
+            sessionId: { type: string }
+            messageId: { type: string }
+            part: { type: integer, description: Index; equal to parts.length appends }
+            value: { $ref: '#/components/schemas/Part' }
+        - type: object
+          required: [type, sessionId, messageId, status]
+          properties:
+            type: { const: message.completed }
+            sessionId: { type: string }
+            messageId: { type: string }
+            status: { type: string, enum: [done, error, cancelled] }
+            error: { type: string }
+        - type: object
+          description: New or updated reasoning step (full upsert by step.id). A new step closes the previous running reasoning/phase step.
+          required: [type, sessionId, messageId, step]
+          properties:
+            type: { const: reasoning.step }
+            sessionId: { type: string }
+            messageId: { type: string }
+            step: { $ref: '#/components/schemas/ActivityStep' }
+        - type: object
+          description: Append reasoning text to a step (summary text only; never per-token announced)
+          required: [type, sessionId, messageId, stepId, text]
+          properties:
+            type: { const: reasoning.delta }
+            sessionId: { type: string }
+            messageId: { type: string }
+            stepId: { type: string }
+            text: { type: string }
+        - type: object
+          required: [type, sessionId, messageId, step]
+          properties:
+            type: { const: tool.start }
+            sessionId: { type: string }
+            messageId: { type: string }
+            step: { $ref: '#/components/schemas/ActivityStep' }
+        - type: object
+          required: [type, sessionId, messageId, stepId, status, endedAt, durationMs]
+          properties:
+            type: { const: tool.end }
+            sessionId: { type: string }
+            messageId: { type: string }
+            stepId: { type: string }
+            status: { type: string, enum: [succeeded, failed] }
+            endedAt: { type: string, format: date-time }
+            durationMs: { type: integer }
+            error: { type: string }
+            detail: { type: string }
+            approvalId: { type: string }
+        - type: object
+          description: Generic phase (fallback when upstream reports no steps), same shape as reasoning.step
+          required: [type, sessionId, messageId, step]
+          properties:
+            type: { const: phase }
+            sessionId: { type: string }
+            messageId: { type: string }
+            step: { $ref: '#/components/schemas/ActivityStep' }
+        - type: object
+          required: [type, approval]
+          properties:
+            type: { const: approval.updated }
+            approval: { $ref: '#/components/schemas/Approval' }
+        - type: object
+          required: [type, otp]
+          properties:
+            type: { const: otp.updated }
+            otp: { $ref: '#/components/schemas/OtpStatus' }
+        - type: object
+          required: [type, snapshot]
+          properties:
+            type: { const: status.snapshot }
+            snapshot: { $ref: '#/components/schemas/StatusSnapshot' }
+        - type: object
+          required: [type]
+          properties:
+            type: { const: resync }

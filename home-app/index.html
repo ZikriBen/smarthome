@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- pwa-install-r1: = --md-sys-color-surface (seed #2E6A8E); the app re-syncs it with the in-app theme (pwa.ts syncThemeColor) -->
+    <meta name="theme-color" content="#0b0f11" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f8f9fd" media="(prefers-color-scheme: light)" />
+    <!-- settings-r1: auto theme = the system scheme even before the CSS chunk loads; theme-boot (external: CSP script-src 'self') applies a saved light/dark first -->
+    <meta name="color-scheme" content="light dark" />
+    <!--theme-boot-->
+    <meta name="description" content="הבית של בן – מצב שירותים" />
+    <!-- use-credentials: the manifest is behind the sign-in (pubauth / hk_access). Without it the browser fetches it WITHOUT cookies,
+         gets the login redirect instead of JSON, and Android/iOS fall back to a plain bookmark shortcut. -->
+    <link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials" />
+    <!-- pwa-install-r2: the signed-in app's tab icon = the house (member-only names; the login page keeps pubauth's own art) -->
+    <link rel="icon" href="./favicon-32.svg" type="image/svg+xml" />
+    <link rel="icon" href="./favicon-24.png" sizes="24x24" type="image/png" />
+    <link rel="icon" href="./icon-192.png" sizes="192x192" type="image/png" />
+    <!-- iOS: 180x180, opaque, full bleed (the file name stays inside pubauth's existing static allowlist) -->
+    <link rel="apple-touch-icon" sizes="180x180" href="./favicon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="הבית" />
+    <meta name="application-name" content="הבית" />
+    <title>הבית – מצב שירותים</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

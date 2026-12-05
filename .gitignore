@@ -1,0 +1,74 @@
+cat >> ~/smarthome/.gitignore <<'EOF'
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# macOS
+.DS_Store
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Docker persistent data
+**/data/
+**/*_data/
+
+# Logs
+*.log
+EOF
+
+.env
+.env.*
+!.env.example
+
+# Telegram downloader PoC
+telegram-downloader-poc/.venv/
+telegram-downloader-poc/*.session
+telegram-downloader-poc/*.session-journal
+telegram-downloader-poc/downloads/*
+!telegram-downloader-poc/downloads/.gitkeep
+
+# Telegram downloader
+telegram-downloader/.env
+telegram-downloader/data/*
+!telegram-downloader/data/.gitkeep
+telegram-downloader/**/*.session
+telegram-downloader/**/*.session-journal
+telegram-downloader-poc/
+
+# Jellyfin runtime data
+jellyfin/cache/
+jellyfin/config/
+
+# Local development / PoCs
+telegram-fast-download-poc/
+
+# Runtime state
+uptime-kuma/tailscale-state/
+
+# Homarr runtime / secrets
+homarr/.env
+homarr/appdata/
+homarr/backups/
+homarr/.env.new-backup
+homarr/appdata.new-backup/
+
+# Homarr runtime / secrets
+homarr/.env
+homarr/appdata/
+homarr/backups/
+homarr/.env.new-backup
+homarr/appdata.new-backup/
+beszel/.env
+
+# Beszel local data backups
+beszel/beszel_data.new-backup/
+homarr/compose.yaml.bak*
+homarr/compose.yaml.pre-*
+home-agent/hapoalim-sync.untracked-bak-*/
+home-agent/workspace/grocery/
+**/compose.secrets*.yaml

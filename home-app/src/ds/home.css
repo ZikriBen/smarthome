@@ -1,0 +1,13 @@
+/* בית launcher (Ben 07:24). Tiles are real links: 48dp+ targets (the whole tile), visible focus ring, RTL. */
+.home-grid { list-style: none; margin: 0; padding: 0; }
+.home-li { display: flex; min-inline-size: 0; }
+.home-tile { flex: 1; min-block-size: 148px; min-inline-size: 0; text-decoration: none; position: relative; }
+.home-tile:focus-visible { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; }
+.home-tile-top { display: flex; inline-size: 100%; align-items: flex-start; justify-content: space-between; }
+.home-ext { color: var(--md-sys-color-on-surface-variant); }
+.home-host { color: var(--md-sys-color-on-surface-variant); opacity: .8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-inline-size: 100%; display: block; direction: ltr; text-align: right; }
+.home-lan { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; padding: 2px 8px; border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-warning-container, var(--md-sys-color-tertiary-container)); color: var(--md-sys-color-on-warning-container, var(--md-sys-color-on-tertiary-container)); margin-block: 2px; }
+.home-empty { padding: 16px 0; }
+.home-tile .tile-txt { align-self: stretch; min-inline-size: 0; }
+.home-note { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; color: var(--md-sys-color-on-surface-variant); }

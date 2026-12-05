@@ -1,0 +1,8 @@
+.demo { min-block-size: 100dvh; display: flex; flex-direction: column; background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); }
+.demo-bar { display: flex; align-items: center; gap: 6px; padding: 6px 12px; background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); }
+.demo-tag { display: inline-flex; align-items: center; gap: 6px; font: var(--md-sys-typescale-label-large); }
+.demo-note { margin: 8px auto 0; padding: 6px 14px; border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-inverse-surface); color: var(--md-sys-color-inverse-on-surface); font: var(--md-sys-typescale-label-large); }
+.demo .chat-layout { flex: 1; }
+.demo .composer-wrap { inset-block-end: 0 !important; }
+.demo .chat-col { min-block-size: calc(100dvh - 48px); }
+@media (max-width: 520px) { .demo-tag { font: var(--md-sys-typescale-label-medium); } }

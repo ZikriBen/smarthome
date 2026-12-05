@@ -1,0 +1,334 @@
+{
+ "_comment": "SYNTHETIC fixture shaped like Home Assistant REST responses (jewish_calendar, Hebrew). Times = the real public example of Fri 13.11.2026 relayed by בלבוסטע (candles 16:16, havdalah Sat 17:19, netz 06:06, shkia 16:41, tzeit 16:56); next week's values invented. No token, no ids, no location.",
+ "states": {
+  "sensor.jewish_calendar_date": {
+   "state": "ג' כסלו ה' תשפ\"ז",
+   "attributes": {
+    "hebrew_year": 5787,
+    "hebrew_month_name": "כסלו",
+    "hebrew_day": 3,
+    "friendly_name": "Jewish Calendar Date"
+   }
+  },
+  "sensor.jewish_calendar_weekly_torah_portion": {
+   "state": "תולדות"
+  },
+  "sensor.jewish_calendar_holiday": {
+   "state": ""
+  },
+  "sensor.jewish_calendar_daf_yomi": {
+   "state": "ברכות ב'"
+  },
+  "sensor.jewish_calendar_halachic_sunrise_netz_hachama": {
+   "state": "2026-11-13T04:06:00+00:00",
+   "attributes": {
+    "device_class": "timestamp"
+   }
+  },
+  "sensor.jewish_calendar_halachic_midday_chatzot_hayom": {
+   "state": "2026-11-13T09:23:30+00:00",
+   "attributes": {
+    "device_class": "timestamp"
+   }
+  },
+  "sensor.jewish_calendar_sunset_shkia": {
+   "state": "2026-11-13T14:41:00+00:00",
+   "attributes": {
+    "device_class": "timestamp"
+   }
+  },
+  "sensor.jewish_calendar_nightfall_t_set_hakochavim": {
+   "state": "2026-11-13T14:56:00+00:00",
+   "attributes": {
+    "device_class": "timestamp"
+   }
+  },
+  "sensor.jewish_calendar_upcoming_candle_lighting": {
+   "state": "2026-11-13T14:16:00+00:00",
+   "attributes": {
+    "device_class": "timestamp"
+   }
+  },
+  "sensor.jewish_calendar_upcoming_havdalah": {
+   "state": "2026-11-14T15:19:00+00:00",
+   "attributes": {
+    "device_class": "timestamp"
+   }
+  },
+  "binary_sensor.jewish_calendar_issur_melacha_in_effect": {
+   "state": "off"
+  }
+ },
+ "calendars": {
+  "calendar.jewish_calendar_daily_events": [
+   {
+    "start": {
+     "date": "2026-11-13"
+    },
+    "end": {
+     "date": "2026-11-14"
+    },
+    "summary": "ג' כסלו ה' תשפ\"ז",
+    "description": "",
+    "location": "",
+    "uid": null,
+    "recurrence_id": null,
+    "rrule": null
+   },
+   {
+    "start": {
+     "dateTime": "2026-11-13T06:06:00+02:00"
+    },
+    "end": {
+     "dateTime": "2026-11-13T06:06:00+02:00"
+    },
+    "summary": "הנץ החמה",
+    "description": "זמן הנץ החמה",
+    "location": "",
+    "uid": null,
+    "recurrence_id": null,
+    "rrule": null
+   },
+   {
+    "start": {
+     "dateTime": "2026-11-13T16:41:00+02:00"
+    },
+    "end": {
+     "dateTime": "2026-11-13T16:41:00+02:00"
+    },
+    "summary": "שקיעה",
+    "description": "זמן שקיעת החמה",
+    "location": "",
+    "uid": null,
+    "recurrence_id": null,
+    "rrule": null
+   },
+   {
+    "start": {
+     "dateTime": "2026-11-13T16:56:00+02:00"
+    },
+    "end": {
+     "dateTime": "2026-11-13T16:56:00+02:00"
+    },
+    "summary": "צאת הכוכבים (18 דק)",
+    "description": "צאת הכוכבים",
+    "location": "",
+    "uid": null,
+    "recurrence_id": null,
+    "rrule": null
+   },
+   {
+    "start": {
+     "date": "2026-11-14"
+    },
+    "end": {
+     "date": "2026-11-15"
+    },
+    "summary": "ד' כסלו ה' תשפ\"ז",
+    "description": "",
+    "location": "",
+    "uid": null,
+    "recurrence_id": null,
+    "rrule": null
+   },
+   {
+    "start": {
+     "dateTime": "2026-11-14T06:07:00+02:00"
+    },
+    "end": {
+     "dateTime": "2026-11-14T06:07:00+02:00"
+    },
+    "summary": "הנץ החמה",
+    "description": "",
+    "location": "",
+    "uid": null,
+    "recurrence_id": null,
+    "rrule": null
+   },
+   {
+    "start": {
+     "dateTime": "2026-11-14T16:41:00+02:00"
+    },
+    "end": {
+     "dateTime": "2026-11-14T16:41:00+02:00"
+    },
+    "summary": "שקיעה",
+    "description": "",
+    "location": "",
+    "uid": null,
+    "recurrence_id": null,
+    "rrule": null
+   },
+   {
+    "start": {
+     "dateTime": "2026-11-14T16:56:00+02:00"
+    },
+    "end": {
+     "dateTime": "2026-11-14T16:56:00+02:00"
+    },
+    "summary": "צאת הכוכבים (18 דק)",
+    "description": "",
+    "location": "",
+    "uid": null,
+    "recurrence_id": null,
+    "rrule": null
+   },
+   {
+    "start": {
+     "date": "2026-11-20"
+    },
+    "end": {
+     "date": "2026-11-21"
+    },
+    "summary": "י' כסלו ה' תשפ\"ז",
+    "description": "",
+    "location": "",
+    "uid": null,
+    "recurrence_id": null,
+    "rrule": null
+   },
+   {
+    "start": {
+     "dateTime": "2026-11-20T06:12:00+02:00"
+    },
+    "end": {
+     "dateTime": "2026-11-20T06:12:00+02:00"
+    },
+    "summary": "הנץ החמה",
+    "description": "",
+    "location": "",
+    "uid": null,
+    "recurrence_id": null,
+    "rrule": null
+   },
+   {
+    "start": {
+     "dateTime": "2026-11-20T16:38:00+02:00"
+    },
+    "end": {
+     "dateTime": "2026-11-20T16:38:00+02:00"
+    },
+    "summary": "שקיעה",
+    "description": "",
+    "location": "",
+    "uid": null,
+    "recurrence_id": null,
+    "rrule": null
+   },
+   {
+    "start": {
+     "dateTime": "2026-11-20T16:53:00+02:00"
+    },
+    "end": {
+     "dateTime": "2026-11-20T16:53:00+02:00"
+    },
+    "summary": "צאת הכוכבים (18 דק׳)",
+    "description": "",
+    "location": "",
+    "uid": null,
+    "recurrence_id": null,
+    "rrule": null
+   },
+   {
+    "start": {
+     "date": "2026-11-21"
+    },
+    "end": {
+     "date": "2026-11-22"
+    },
+    "summary": "י\"א כסלו ה' תשפ\"ז",
+    "description": "",
+    "location": "",
+    "uid": null,
+    "recurrence_id": null,
+    "rrule": null
+   },
+   {
+    "start": {
+     "dateTime": "2026-11-21T16:38:00+02:00"
+    },
+    "end": {
+     "dateTime": "2026-11-21T16:38:00+02:00"
+    },
+    "summary": "שקיעה",
+    "description": "",
+    "location": "",
+    "uid": null,
+    "recurrence_id": null,
+    "rrule": null
+   }
+  ],
+  "calendar.jewish_calendar_yearly_events": [
+   {
+    "start": {
+     "date": "2026-11-10"
+    },
+    "end": {
+     "date": "2026-11-12"
+    },
+    "summary": "ראש חודש כסלו",
+    "description": "",
+    "location": "",
+    "uid": null,
+    "recurrence_id": null,
+    "rrule": null
+   },
+   {
+    "start": {
+     "dateTime": "2026-11-13T16:16:00+02:00"
+    },
+    "end": {
+     "dateTime": "2026-11-13T16:16:00+02:00"
+    },
+    "summary": "הדלקת נרות",
+    "description": "הדלקת נרות שבת",
+    "location": "",
+    "uid": null,
+    "recurrence_id": null,
+    "rrule": null
+   },
+   {
+    "start": {
+     "dateTime": "2026-11-14T17:19:00+02:00"
+    },
+    "end": {
+     "dateTime": "2026-11-14T17:19:00+02:00"
+    },
+    "summary": "הבדלה",
+    "description": "הבדלה",
+    "location": "",
+    "uid": null,
+    "recurrence_id": null,
+    "rrule": null
+   },
+   {
+    "start": {
+     "dateTime": "2026-11-20T16:12:00+02:00"
+    },
+    "end": {
+     "dateTime": "2026-11-20T16:12:00+02:00"
+    },
+    "summary": "הדלקת נרות",
+    "description": "",
+    "location": "",
+    "uid": null,
+    "recurrence_id": null,
+    "rrule": null
+   },
+   {
+    "start": {
+     "dateTime": "2026-11-21T17:16:00+02:00"
+    },
+    "end": {
+     "dateTime": "2026-11-21T17:16:00+02:00"
+    },
+    "summary": "הבדלה",
+    "description": "",
+    "location": "",
+    "uid": null,
+    "recurrence_id": null,
+    "rrule": null
+   }
+  ]
+ }
+}

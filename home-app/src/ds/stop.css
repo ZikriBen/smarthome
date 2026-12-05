@@ -1,0 +1,11 @@
+/* Stop / "עצור ושלח" (kit stop package). Own file so the change applies to any base's patterns.css. */
+.composer .stop-send-btn, .composer .stop-btn.stopping { --h: 48px; min-block-size: 48px; flex-shrink: 0; white-space: nowrap; padding-inline: 14px 16px; border-radius: var(--md-sys-shape-corner-full); }
+.composer .stop-btn.stopping { opacity: 1; color: var(--md-sys-color-on-secondary-container); background: var(--md-sys-color-secondary-container); }
+.composer .stop-btn.stopping .md-icon { animation: hk-stop-spin 1.6s linear infinite; }
+@keyframes hk-stop-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .composer .stop-btn.stopping .md-icon { animation: none; } }
+@media (max-width: 380px) { .composer .stop-send-btn, .composer .stop-btn.stopping { padding-inline: 10px 12px; } }
+.msg-user.waiting { opacity: .8; box-shadow: inset 0 0 0 1.5px var(--md-sys-color-outline-variant); }
+.msg-stopping { color: var(--md-sys-color-tertiary); }
+.msg-stopnote { display: flex; align-items: flex-start; gap: 6px; margin-block-start: 6px; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant); }
+.msg-stopnote .md-icon { flex-shrink: 0; margin-block-start: 1px; }

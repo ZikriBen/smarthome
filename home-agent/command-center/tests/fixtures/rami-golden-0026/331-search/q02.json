@@ -1,0 +1,551 @@
+{
+"data": [
+{
+"id": 351639,
+"barcode": 7290113460607,
+"name": "סוכר לבן 1 ק\"ג רמי לוי",
+"price": {
+"price": 3.3
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1306,
+1307,
+1314,
+1323,
+1329,
+1330,
+1332,
+1333,
+1378,
+1389,
+1401
+],
+"department_id": 54,
+"group_id": 231,
+"sub_group_id": 276,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1,
+16
+],
+"gs": {
+"BrandName": "רמי לוי שיווק השקמה",
+"Net_Content": {
+"UOM": "קג",
+"text": "1 קג",
+"value": "1"
+}
+}
+},
+{
+"id": 2792,
+"barcode": 7290003643387,
+"name": "סוכר לבן צנצנת סוגת 1 ק\"ג",
+"price": {
+"price": 12.9
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 1064,
+"status": 2
+},
+"available_in": [
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1306,
+1307,
+1314,
+1323,
+1329,
+1330,
+1332,
+1333,
+1378,
+1389,
+1401
+],
+"department_id": 54,
+"group_id": 231,
+"sub_group_id": 276,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1
+],
+"gs": {
+"BrandName": "סוגת",
+"Net_Content": {
+"UOM": "קג",
+"text": "1 קג",
+"value": "1"
+}
+}
+},
+{
+"id": 335006,
+"barcode": 7290107647731,
+"name": "קוקומן חום לבן 20%פחות סוכר 375 ג",
+"price": {
+"price": 18.2
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 480,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1306,
+1307,
+1314,
+1323,
+1330,
+1332,
+1333,
+1378,
+1389,
+1401
+],
+"department_id": 55,
+"group_id": 234,
+"sub_group_id": 350,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1,
+19
+],
+"gs": {
+"BrandName": "תלמה",
+"Net_Content": {
+"UOM": "גרם",
+"text": "375 גרם",
+"value": "375"
+}
+}
+},
+{
+"id": 11141,
+"barcode": 7290001990278,
+"name": "סוגת שעועית לבנה סוגת 1 ק\"ג",
+"price": {
+"price": 22.2
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 1006,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1220,
+1221,
+1225,
+1306,
+1307,
+1314,
+1323,
+1329,
+1330,
+1332,
+1333,
+1378,
+1389,
+1401
+],
+"department_id": 55,
+"group_id": 303,
+"sub_group_id": 323,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1
+],
+"gs": {
+"BrandName": "סוגת",
+"Net_Content": {
+"UOM": "קג",
+"text": "1 קג",
+"value": "1"
+}
+}
+},
+{
+"id": 2800,
+"barcode": 7290003643806,
+"name": "סוגת שעועית לבנה 500 גרם",
+"price": {
+"price": 12.9
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 504,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1306,
+1307,
+1314,
+1323,
+1330,
+1332,
+1333,
+1378,
+1401
+],
+"department_id": 55,
+"group_id": 303,
+"sub_group_id": 323,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1
+],
+"gs": {
+"BrandName": "סוגת",
+"Net_Content": {
+"UOM": "גרם",
+"text": "500 גרם",
+"value": "500"
+}
+}
+},
+{
+"id": 421444,
+"barcode": 7290100704936,
+"name": "שימורי שעועית לבנה 240 גר סוגת",
+"price": {
+"price": 5.5
+},
+"prop": {
+"unit": 0,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 335,
+"status": 2
+},
+"available_in": [
+82,
+179,
+331,
+412,
+1198,
+1220,
+1226,
+1306,
+1307,
+1314,
+1323,
+1329,
+1332,
+1378,
+1401
+],
+"department_id": 54,
+"group_id": 225,
+"sub_group_id": 231,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+6,
+55
+],
+"gs": {
+"BrandName": "סוגת",
+"Net_Content": {
+"UOM": "גרם",
+"text": "400 גרם",
+"value": "400"
+}
+}
+},
+{
+"id": 393920,
+"barcode": 7290100704530,
+"name": "קמח מנופה כוסמין",
+"price": {
+"price": 15.1
+},
+"prop": {
+"unit": 0,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1306,
+1307,
+1314,
+1323,
+1329,
+1330,
+1332,
+1333,
+1378,
+1389,
+1401
+],
+"department_id": 54,
+"group_id": 305,
+"sub_group_id": 358,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1
+],
+"gs": {
+"BrandName": "סוגת",
+"Net_Content": {
+"UOM": "קג",
+"text": "1 קג",
+"value": "1"
+}
+}
+},
+{
+"id": 426871,
+"barcode": 7290018249093,
+"name": "דגני בוקר במילוי נוגט",
+"price": {
+"price": 34.5
+},
+"prop": {
+"unit": 0,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+179,
+290,
+306,
+331,
+412,
+1197,
+1198,
+1214,
+1226,
+1306,
+1307,
+1314,
+1323,
+1329,
+1332,
+1401
+],
+"department_id": 55,
+"group_id": 234,
+"sub_group_id": 432,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1
+],
+"gs": {
+"BrandName": "סוויטאנגו",
+"Net_Content": {
+"UOM": "גרם",
+"text": "330 גרם",
+"value": "330"
+}
+}
+},
+{
+"id": 254684,
+"barcode": 7290013268990,
+"name": "מרכך כביסה מרוכז לבן סנו 1 ליטר",
+"price": {
+"price": 15
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 1054,
+"status": 2
+},
+"available_in": [
+82,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1214,
+1220,
+1221,
+1225,
+1306,
+1307,
+1314,
+1323,
+1329,
+1330,
+1333,
+1378,
+1389,
+1401
+],
+"department_id": 59,
+"group_id": 247,
+"sub_group_id": 459,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1
+],
+"gs": {
+"BrandName": "סנו",
+"Net_Content": {
+"UOM": "ליטר",
+"text": "1 ליטר",
+"value": "1"
+}
+}
+},
+{
+"id": 374222,
+"barcode": 7290113763548,
+"name": "זוג בקבוקי פיוז לבן 1ליטר",
+"price": {
+"price": 49.4
+},
+"prop": {
+"unit": 0,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+331,
+1314
+],
+"department_id": 57,
+"group_id": 291,
+"sub_group_id": 822,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [],
+"gs": {
+"BrandName": "סודהסטרים",
+"Net_Content": {
+"UOM": "יחידות",
+"text": "1 יחידות",
+"value": "1"
+}
+}
+}
+]
+}

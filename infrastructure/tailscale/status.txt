@@ -1,0 +1,3 @@
+# `tailscale status` snapshot removed from the public repo (device IPs, names and account emails).
+# Format: <tailscale-ip>  <device>  <account>  <os>  <state>
+100.64.0.10  home-server   user@  linux    -

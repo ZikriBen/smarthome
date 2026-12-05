@@ -1,0 +1,1 @@
+{ "extends": "./tsconfig.json", "compilerOptions": { "lib": ["ES2022", "DOM"], "types": ["node"] }, "include": ["server", "src/chat/fixtures.ts", "src/data/mock.ts", "vite.config.ts"] }

@@ -1,0 +1,18 @@
+# home-app: build output, deps, local env and caches are never committed
+node_modules/
+dist/
+dist-*/
+*.tsbuildinfo
+.vite/
+.cache/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+# local design references / screenshots / test fixtures (kept out of the repo)
+refs/
+screenshots/
+scripts/fixtures/
+# source code (the repo root ignores **/data/ for runtime data; this dir is app source)
+!src/data/

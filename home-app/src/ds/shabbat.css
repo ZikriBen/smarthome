@@ -1,0 +1,108 @@
+/* hidur-shabbat-fe-r1: FINAL styles for the home date block, the holiday/Rosh Chodesh pill, the Shabbat/Yom Tov card, the Friday tasks and «שבת שלום».
+   Design: hidur-shabbat-ui-20261110-r2 (css/shabbat.css, mockup-only parts removed). Tokens only, logical properties (RTL), light + dark + auto. */
+
+/* ---------- 1. date block (replaces «fmtDay · fmtTime»; no clock) ---------- */
+.home-date { display: flex; flex-direction: column; gap: 2px; margin-block-start: 4px; }
+.home-date p { margin: 0; }
+.home-date-he { font: var(--md-sys-typescale-title-large); font-weight: 500; color: var(--md-sys-color-on-surface); }
+.home-date-g { font: var(--md-sys-typescale-body-large); color: var(--md-sys-color-on-surface-variant); }
+.home-date .home-note-chip { margin-block-start: 10px; }
+.home-note-chip { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; align-self: flex-start; min-block-size: 32px; padding: 6px 12px 6px 14px;
+  border-radius: var(--md-sys-shape-corner-medium); background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); font: var(--md-sys-typescale-label-large); }
+.home-note-chip .md-icon { --icon-size: 18px; }
+.home-note-chip.today { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+.home-note-chip .sub { font-weight: 400; opacity: .9; }
+[data-theme="dark"] .home-note-chip:not(.today) { background: color-mix(in srgb, var(--md-sys-color-tertiary) 22%, var(--md-sys-color-surface-container-high)); color: var(--md-sys-color-tertiary); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .home-note-chip:not(.today) { background: color-mix(in srgb, var(--md-sys-color-tertiary) 22%, var(--md-sys-color-surface-container-high)); color: var(--md-sys-color-tertiary); } }
+
+/* ---------- 2. Shabbat / Yom Tov card ---------- */
+.sh-card { display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+.sh-head { display: flex; align-items: center; gap: 14px; }
+.sh-head h2, .sh-head p { margin: 0; }
+.sh-head .shape-badge { --sc-bg: var(--md-sys-color-primary); --sc-fg: var(--md-sys-color-on-primary); flex: none; }
+.sh-title { font: var(--md-sys-typescale-title-large); font-weight: 600; }
+.sh-title:focus-visible { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; border-radius: 4px; }
+.sh-title:focus:not(:focus-visible) { outline: none; }
+.sh-sub { font: var(--md-sys-typescale-body-medium); }   /* no opacity: AA contrast on primary-container */
+.sh-times { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; }
+.sh-time { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: var(--md-sys-shape-corner-large);
+  background: color-mix(in srgb, var(--md-sys-color-surface) 62%, transparent); color: var(--md-sys-color-on-surface); }
+.sh-time dd { margin: 0; }
+.sh-time-l { display: flex; align-items: center; gap: 6px; font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-on-surface-variant); }
+.sh-time-l .md-icon { --icon-size: 18px; color: var(--md-sys-color-primary); }
+.sh-time-v { font: var(--md-sys-typescale-headline-medium); font-weight: 600; font-variant-numeric: tabular-nums; }
+.sh-time-s { font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant); }
+.sh-count { display: flex; align-items: center; gap: 8px; margin: 0; font: var(--md-sys-typescale-body-medium); }
+.sh-count .md-icon { --icon-size: 18px; flex: none; }
+.sh-count.warn, .sh-count.ok { align-self: flex-start; padding: 6px 12px; border-radius: var(--md-sys-shape-corner-full); font-weight: 500; }
+.sh-count.warn { background: var(--md-sys-color-warning-container); color: var(--md-sys-color-on-warning-container); }
+.sh-count.ok { background: var(--md-sys-color-success-container); color: var(--md-sys-color-on-success-container); }
+.sh-card.off { background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface); }
+.sh-card.off .shape-badge { --sc-bg: var(--md-sys-color-surface-container-highest); --sc-fg: var(--md-sys-color-on-surface-variant); }
+.sh-card .sh-retry { align-self: flex-start; }
+
+/* ---------- 3. Friday tasks (rows reuse .shop-row from shopping.css) ---------- */
+.sh-tasks { overflow: clip; }
+.sh-tasks .section-head { min-block-size: 48px; }
+.sh-tasks .section-head .icon-btn { --h: 48px; color: var(--md-sys-color-on-surface-variant); }
+.sh-prog-row { display: flex; align-items: center; gap: 12px; }
+.sh-prog-lbl { font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-on-surface-variant); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sh-prog { flex: 1; display: flex; gap: 4px; block-size: 8px; }
+.sh-prog-ind { flex: 0 0 calc(var(--p, 0) * 100% - 2px); border-radius: 4px; background: var(--md-sys-color-primary); transition: flex-basis var(--md-sys-motion-spring-default-spatial); }
+.sh-prog-ind.full { flex-basis: 100%; }
+.sh-prog-track { position: relative; flex: 1; border-radius: 4px; background: var(--md-sys-color-secondary-container); }
+.sh-prog-track::after { content: ''; position: absolute; inset-inline-end: 2px; inset-block-start: 2px; inline-size: 4px; block-size: 4px; border-radius: 2px; background: var(--md-sys-color-primary); }
+.sh-tasks .shop-row .shop-tap { min-block-size: 56px; }
+.sh-tasks .shop-tap:focus-visible { outline: 3px solid var(--md-sys-color-secondary); outline-offset: -3px; border-radius: inherit; }
+.sh-tasks .shop-row.checked .shop-box { color: var(--md-sys-color-primary); }
+.sh-tasks .shop-row.checked .shop-txt { opacity: 1; }   /* shopping dims checked rows to .72; here who/when must stay readable (AA) */
+.sh-tasks .shop-box { transition: transform var(--md-sys-motion-spring-fast-spatial); }
+.sh-tasks .shop-row.just .shop-box { transform: scale(1.12); }
+.sh-tasks .shop-row.just { background: color-mix(in srgb, var(--md-sys-color-primary-container) 55%, var(--md-sys-color-surface-container)); }
+.sh-tasks.sh-leaving { opacity: 0; margin-block: 0; padding-block: 0;
+  transition: block-size var(--md-sys-motion-spring-slow-effects), opacity var(--md-sys-motion-spring-default-effects), margin var(--md-sys-motion-spring-slow-effects); }
+.sh-empty { flex-direction: column; align-items: stretch; gap: 12px; }
+.sh-empty-row { display: flex; gap: 12px; }
+.sh-empty .btn { align-self: flex-start; }
+.ed-info { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface-container); color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-medium); }
+.ed-info .md-icon { color: var(--md-sys-color-primary); --icon-size: 20px; margin-block-start: 1px; flex: none; }
+.sh-hidden-note { display: flex; align-items: center; gap: 10px; margin: 0; padding: 12px 16px; min-block-size: 48px; box-sizing: border-box; border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container); color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-medium); }
+.sh-hidden-note .md-icon { flex: none; }
+
+/* ---------- «שבת שלום» ---------- */
+.sh-cele { position: fixed; inset-inline: 20px; inset-block-start: 50%; translate: 0 -54%; z-index: 41; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;
+  max-inline-size: 440px; margin-inline: auto; padding: 28px 24px 24px; border-radius: var(--md-sys-shape-corner-extra-extra-large, 48px);
+  background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface); overflow: hidden;
+  animation: sh-cele-in var(--md-sys-motion-spring-slow-spatial) both; }
+.sh-cele h2, .sh-cele p { margin: 0; }
+.sh-cele-art { position: relative; inline-size: 148px; block-size: 148px; display: grid; place-items: center; }
+.sh-cele-art > svg.shape { position: absolute; inset: 0; fill: var(--md-sys-color-primary-container); }
+.sh-cele-candles { position: relative; display: flex; gap: 2px; color: var(--md-sys-color-on-primary-container); }
+.sh-cele h2 { font: var(--md-sys-typescale-display-medium); font-weight: 600; color: var(--md-sys-color-primary); }
+.sh-cele #cele-d { font: var(--md-sys-typescale-body-large); color: var(--md-sys-color-on-surface-variant); max-inline-size: 30ch; }
+.sh-cele .nw { white-space: nowrap; }
+.sh-cele .btn { align-self: stretch; }
+.sh-cele-sent { display: flex; align-items: center; justify-content: center; gap: 6px; margin-block-start: -4px !important; color: var(--md-sys-color-on-surface-variant); }
+.sh-confetti { position: absolute; pointer-events: none; animation: sh-fall 1.2s cubic-bezier(.3, .6, .4, 1) both; }
+.sh-confetti svg { display: block; inline-size: 100%; block-size: 100%; }
+.sh-confetti .f-primary { fill: var(--md-sys-color-primary); } .sh-confetti .f-tertiary { fill: var(--md-sys-color-tertiary); } .sh-confetti .f-warning { fill: var(--md-sys-color-warning); }
+.sh-confetti.c1 { left: 18px; top: 22px; inline-size: 22px; block-size: 22px; rotate: 15deg; }
+.sh-confetti.c2 { left: 70px; top: 8px; inline-size: 16px; block-size: 16px; rotate: -20deg; animation-delay: 60ms; }
+.sh-confetti.c3 { right: 26px; top: 18px; inline-size: 24px; block-size: 24px; animation-delay: 20ms; }
+.sh-confetti.c4 { right: 76px; top: 90px; inline-size: 10px; block-size: 10px; animation-delay: 120ms; }
+.sh-confetti.c5 { left: 36px; top: 120px; inline-size: 18px; block-size: 18px; rotate: 30deg; animation-delay: 90ms; }
+.sh-confetti.c6 { right: 14px; top: 140px; inline-size: 20px; block-size: 20px; animation-delay: 150ms; }
+.sh-confetti.c7 { left: 120px; top: 30px; inline-size: 8px; block-size: 8px; animation-delay: 40ms; }
+.sh-confetti.c8 { right: 104px; top: 12px; inline-size: 14px; block-size: 14px; rotate: 12deg; animation-delay: 100ms; }
+@keyframes sh-cele-in { from { opacity: 0; scale: .85; } to { opacity: 1; scale: 1; } }
+@keyframes sh-fall { from { opacity: 0; transform: translateY(-60px); } 30% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes sh-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sh-cele { animation: sh-fade 150ms linear both; }
+  .sh-confetti { animation: none; }
+  .sh-prog-ind, .sh-tasks .shop-box, .sh-tasks.sh-leaving { transition: none; }
+  .sh-tasks .shop-row.just .shop-box { transform: none; }
+}

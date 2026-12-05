@@ -1,0 +1,604 @@
+{
+"data": [
+{
+"id": 3,
+"barcode": 101,
+"name": "מלפפון",
+"price": {
+"price": 7.9
+},
+"prop": {
+"unit": 0,
+"sw_shakil": 1,
+"by_kilo": 1,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+125,
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1306,
+1307,
+1314,
+1323,
+1329,
+1330,
+1332,
+1333,
+1357,
+1378,
+1389,
+1401
+],
+"department_id": 49,
+"group_id": 197,
+"sub_group_id": 320,
+"multiplication": 0.5,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+66
+],
+"gs": {
+"BrandName": "",
+"Net_Content": null
+}
+},
+{
+"id": 424671,
+"barcode": 7290122180824,
+"name": "מלפפון בייבי אריזה מוגדלת כ-550 גרם רמי לוי",
+"price": {
+"price": 14.7
+},
+"prop": {
+"unit": 0,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 88,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1306,
+1307,
+1314,
+1323,
+1329,
+1330,
+1332,
+1333,
+1378,
+1389,
+1401
+],
+"department_id": 49,
+"group_id": 197,
+"sub_group_id": 386,
+"multiplication": 1,
+"site_id": 1,
+"sale": [
+{
+"code": 910370876,
+"sw_kefel": 0,
+"k_cmt": null,
+"deleted_by": null,
+"k_acz_dis": null,
+"active": 1,
+"created_at": "2026-09-30T21:51:44.000000Z",
+"cmt": 2,
+"label": "מארז מלפפון בייבי 2 יח ב-20 לחברי אשראי",
+"type": 1,
+"is_wallet": 0,
+"deleted_at": null,
+"max_in_doc": 1,
+"is_personal": 1,
+"updated_at": "2026-09-30T21:51:44.000000Z",
+"approved_at": null,
+"name": "מארז מלפפון בייבי 2 יח ב-20 לחברי אשראי",
+"k_scm": null,
+"from": "2026-10-01 00:00:00",
+"id": 817889,
+"to": "2026-10-31 23:59:59",
+"scm": 20,
+"pending_approval": 0,
+"is_club": 0
+}
+],
+"kashruts": [
+19
+],
+"gs": {
+"BrandName": "",
+"Net_Content": null
+}
+},
+{
+"id": 369476,
+"barcode": 7290018554005,
+"name": "מלפפון במלח 7-9 רמי לוי 348 גרם",
+"price": {
+"price": 7.2
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1221,
+1226,
+1307,
+1314,
+1323,
+1329,
+1330,
+1332,
+1378,
+1389,
+1401
+],
+"department_id": 54,
+"group_id": 225,
+"sub_group_id": 55,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+10
+],
+"gs": {
+"BrandName": "רמי לוי שיווק השקמה",
+"Net_Content": {
+"UOM": "גרם",
+"text": "348 גרם",
+"value": "348"
+}
+}
+},
+{
+"id": 362166,
+"barcode": 7290113192539,
+"name": "מלפפון במלח 7-9 320 גרם בית השיטה",
+"price": {
+"price": 8.9
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1306,
+1307,
+1314,
+1323,
+1329,
+1330,
+1332,
+1333,
+1378,
+1389,
+1401
+],
+"department_id": 54,
+"group_id": 225,
+"sub_group_id": 55,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1,
+6
+],
+"gs": {
+"BrandName": "בית השיטה",
+"Net_Content": {
+"UOM": "גרם",
+"text": "320 גרם",
+"value": "320"
+}
+}
+},
+{
+"id": 305881,
+"barcode": 7290015834940,
+"name": "מלפפון במלח 18-25 רמי לוי 320 גרם",
+"price": {
+"price": 11.1
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+179,
+290,
+306,
+331,
+411,
+412,
+1197,
+1214,
+1221,
+1225,
+1226,
+1307,
+1314,
+1323,
+1329,
+1330,
+1332,
+1333,
+1378,
+1389
+],
+"department_id": 54,
+"group_id": 225,
+"sub_group_id": 55,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+11
+],
+"gs": {
+"BrandName": "רמי לוי שיווק השקמה",
+"Net_Content": {
+"UOM": "גרם",
+"text": "320 גרם",
+"value": "320"
+}
+}
+},
+{
+"id": 362159,
+"barcode": 7290113192478,
+"name": "מלפפון מלח 10-12 320 גר בית השיטה",
+"price": {
+"price": 9.9
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1306,
+1307,
+1314,
+1323,
+1329,
+1330,
+1332,
+1333,
+1378,
+1389,
+1401
+],
+"department_id": 54,
+"group_id": 225,
+"sub_group_id": 55,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1,
+6
+],
+"gs": {
+"BrandName": "בית השיטה",
+"Net_Content": {
+"UOM": "גרם",
+"text": "320 גרם",
+"value": "320"
+}
+}
+},
+{
+"id": 362164,
+"barcode": 7290113192515,
+"name": "מלפפון במלח 18-25 320גר בית השיטה",
+"price": {
+"price": 10.2
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1306,
+1307,
+1314,
+1323,
+1329,
+1330,
+1332,
+1333,
+1378,
+1389,
+1401
+],
+"department_id": 54,
+"group_id": 225,
+"sub_group_id": 55,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1,
+6
+],
+"gs": {
+"BrandName": "בית השיטה",
+"Net_Content": {
+"UOM": "גרם",
+"text": "320 גרם",
+"value": "320"
+}
+}
+},
+{
+"id": 2007,
+"barcode": 7290002057376,
+"name": "מלפפון יבנה במלח קטנים 13-17 320 גרם",
+"price": {
+"price": 10.9
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 640,
+"status": 2
+},
+"available_in": [
+279,
+290,
+306,
+331,
+411,
+1197,
+1198,
+1214,
+1221,
+1226,
+1306,
+1307,
+1314,
+1323,
+1329,
+1330,
+1332,
+1378,
+1389,
+1401
+],
+"department_id": 54,
+"group_id": 225,
+"sub_group_id": 55,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+11
+],
+"gs": {
+"BrandName": "קבוצת יבנה",
+"Net_Content": {
+"UOM": "קג",
+"text": "0.32 קג",
+"value": "0.32"
+}
+}
+},
+{
+"id": 2011,
+"barcode": 7290002057468,
+"name": "מלפפון יבנה בחומץ בינוניים 10-12 290 גרם",
+"price": {
+"price": 8.1
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 636,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+1197,
+1198,
+1214,
+1220,
+1221,
+1226,
+1307,
+1314,
+1323,
+1329,
+1330,
+1332,
+1389
+],
+"department_id": 54,
+"group_id": 225,
+"sub_group_id": 55,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+11
+],
+"gs": {
+"BrandName": "קבוצת יבנה",
+"Net_Content": {
+"UOM": "קג",
+"text": "0.29 קג",
+"value": "0.29"
+}
+}
+},
+{
+"id": 362160,
+"barcode": 7290113192485,
+"name": "מלפפון בחומץ 10-12 290 גר בית השיטה",
+"price": {
+"price": 9.9
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1306,
+1307,
+1314,
+1329,
+1330,
+1333,
+1389
+],
+"department_id": 54,
+"group_id": 225,
+"sub_group_id": 55,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1,
+6
+],
+"gs": {
+"BrandName": "בית השיטה",
+"Net_Content": {
+"UOM": "גרם",
+"text": "290 גרם",
+"value": "290"
+}
+}
+}
+]
+}

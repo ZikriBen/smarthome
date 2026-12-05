@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f9fd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f11" media="(prefers-color-scheme: dark)">
+<title>הבית · אין חיבור</title>
+<style>
+@font-face { font-family: Rubik; font-style: normal; font-weight: 300 900; font-display: swap; src: url(/assets/@HEB@) format("woff2");
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: Rubik; font-style: normal; font-weight: 300 900; font-display: swap; src: url(/assets/@LAT@) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root { color-scheme: light; --bg: #f8f9fd; --on: #2c3339; --var: #596066; --pc: #aadaff; --opc: #164e6c; --p: #326483; --onp: #f5f9ff; --card: #eaeef4; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --bg: #0b0f11; --on: #dfe6ee; --var: #a5acb3; --pc: #33566e; --opc: #cae7ff; --p: #a7cbe7; --onp: #1f445b; --card: #151a1e; } }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100dvh; background: var(--bg); color: var(--on); font: 400 16px/1.5 Rubik, system-ui, sans-serif; }
+main { min-height: 100dvh; display: grid; place-items: center; padding: calc(24px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left)); }
+.card { inline-size: min(100%, 420px); text-align: center; background: var(--card); border-radius: 28px; padding: 32px 24px 24px; }
+.shape { inline-size: 96px; block-size: 96px; margin: 0 auto 20px; display: grid; place-items: center; background: var(--pc); color: var(--opc);
+  border-radius: 42% 58% 55% 45% / 48% 42% 58% 52%; }
+.shape svg { inline-size: 48px; block-size: 48px; fill: currentColor; }
+h1 { margin: 0 0 8px; font-size: 28px; line-height: 36px; font-weight: 500; }
+p { margin: 0 0 12px; color: var(--var); }
+.fine { font-size: 14px; line-height: 20px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-block-size: 48px; min-inline-size: 48px; padding: 0 24px; margin-block-start: 12px;
+  border-radius: 24px; background: var(--p); color: var(--onp); font: 500 16px/1 Rubik, system-ui, sans-serif; text-decoration: none; }
+.v-server { display: none; }
+body[data-cause="server"] .v-net { display: none; }
+body[data-cause="server"] .v-server { display: block; }
+body[data-cause="server"] .shape.v-server { display: grid; }
+.btn:focus-visible { outline: 3px solid var(--p); outline-offset: 3px; }
+</style>
+</head>
+<body data-cause="network">
+<main>
+  <div class="card" role="alert" aria-labelledby="t">
+    <div class="shape v-net" aria-hidden="true"><svg viewBox="0 -960 960 960">@ICON@</svg></div>
+    <div class="shape v-server" aria-hidden="true"><svg viewBox="0 -960 960 960">@ICON_SERVER@</svg></div>
+    <h1 id="t"><span class="v-net">אין חיבור לבית</span><span class="v-server">השרת לא זמין כרגע</span></h1>
+    <p class="v-net">לא הצלחנו להגיע לשרת הבית. כנראה שאין כרגע רשת בטלפון.</p>
+    <p class="v-server">הטלפון מחובר, אבל שרת הבית לא עונה. אולי הוא מתעדכן או עולה מחדש. כדאי לנסות שוב בעוד דקה.</p>
+    <p class="fine">כשהחיבור יחזור, הכול יופיע כרגיל. שום מידע אישי לא נשמר במכשיר.</p>
+    <a class="btn" href="/?source=http">לנסות שוב</a>
+  </div>
+</main>
+</body>
+</html>

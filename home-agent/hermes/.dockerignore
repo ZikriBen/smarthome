@@ -1,0 +1,9 @@
+# Build context = home-agent/hermes, which is also the live /opt/data volume
+# (.env, sessions, memories, otp/). Send the builder only what the Dockerfile COPYs.
+*
+!entrypoint-network-guard.sh
+!telegram-adapter.py
+!cc_approvals.py
+!cc_price_alerts.py
+!plugins/otp-relay/__init__.py
+!plugins/otp-relay/otp_inbox.py

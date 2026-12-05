@@ -1,0 +1,501 @@
+{
+"data": [
+{
+"id": 425667,
+"barcode": 742259241901,
+"name": "ביצים 12 יח גדול L",
+"price": {
+"price": 14.2
+},
+"prop": {
+"unit": 0,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+412,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1307,
+1314,
+1329,
+1330,
+1332,
+1378,
+1389,
+1401
+],
+"department_id": 50,
+"group_id": 200,
+"sub_group_id": 295,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [],
+"gs": {
+"BrandName": "",
+"Net_Content": {
+"UOM": "יחידות",
+"text": "12 יחידות",
+"value": 12
+}
+}
+},
+{
+"id": 356184,
+"barcode": 7290017752631,
+"name": "אטריות ביצים רחבות 400ג רמילוי",
+"price": {
+"price": 8
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1306,
+1307,
+1314,
+1323,
+1330,
+1332,
+1333,
+1378,
+1389,
+1401
+],
+"department_id": 55,
+"group_id": 230,
+"sub_group_id": 174,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+16,
+24
+],
+"gs": {
+"BrandName": "רמי לוי שיווק השקמה",
+"Net_Content": {
+"UOM": "גרם",
+"text": "400 גרם",
+"value": "400"
+}
+}
+},
+{
+"id": 356183,
+"barcode": 7290017752648,
+"name": "אטריות ביצים דקות 400ג רמילוי",
+"price": {
+"price": 8
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1221,
+1225,
+1226,
+1306,
+1307,
+1314,
+1323,
+1330,
+1332,
+1378,
+1389,
+1401
+],
+"department_id": 55,
+"group_id": 230,
+"sub_group_id": 174,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+16,
+24
+],
+"gs": {
+"BrandName": "רמי לוי שיווק השקמה",
+"Net_Content": {
+"UOM": "גרם",
+"text": "400 גרם",
+"value": "400"
+}
+}
+},
+{
+"id": 309782,
+"barcode": 7290015603188,
+"name": "איטריות ביצים מזרח ומערב 454 גרם",
+"price": {
+"price": 8.8
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 450,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1220,
+1221,
+1225,
+1226,
+1306,
+1314,
+1323,
+1332,
+1378,
+1389,
+1401
+],
+"department_id": 54,
+"group_id": 306,
+"sub_group_id": 1223,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+16,
+24
+],
+"gs": {
+"BrandName": "מזרח ומערב",
+"Net_Content": {
+"UOM": "גרם",
+"text": "454 גרם",
+"value": "454"
+}
+}
+},
+{
+"id": 426096,
+"barcode": 7290118427520,
+"name": "אסם נודלס אטריות ביצים רחבות 300 ג",
+"price": {
+"price": 11.9
+},
+"prop": {
+"unit": 0,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+331,
+1220,
+1221,
+1225,
+1226,
+1314,
+1323,
+1401
+],
+"department_id": 55,
+"group_id": 230,
+"sub_group_id": 174,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+11
+],
+"gs": {
+"BrandName": "אסם",
+"Net_Content": {
+"UOM": "גרם",
+"text": "350 גרם",
+"value": "350"
+}
+}
+},
+{
+"id": 410808,
+"barcode": 7290117383070,
+"name": "מאסטר שף אטריות ביצים עבות 340 גרם",
+"price": {
+"price": 7.5
+},
+"prop": {
+"unit": 0,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+179,
+331,
+1214,
+1220,
+1314,
+1330,
+1401
+],
+"department_id": 55,
+"group_id": 230,
+"sub_group_id": 174,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+6
+],
+"gs": {
+"BrandName": "מנה-מאסטר שף",
+"Net_Content": {
+"UOM": "גרם",
+"text": "340 גרם",
+"value": "340"
+}
+}
+},
+{
+"id": 161617,
+"barcode": 7290002053088,
+"name": "אטריות ביצים דקיקות מספר 8 אוריינט 200 גרם",
+"price": {
+"price": 7.4
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 202,
+"status": 2
+},
+"available_in": [
+82,
+306,
+331,
+1197,
+1214,
+1221,
+1306,
+1314,
+1329,
+1378,
+1401
+],
+"department_id": 55,
+"group_id": 230,
+"sub_group_id": 174,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1,
+16
+],
+"gs": {
+"BrandName": "אוריינט",
+"Net_Content": {
+"UOM": "גרם",
+"text": "200 גרם",
+"value": "200"
+}
+}
+},
+{
+"id": 5523,
+"barcode": 7290002053101,
+"name": "אטריות ביצים בינוניות מספר 12 אוריינט 200 גרם",
+"price": {
+"price": 7.4
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 206,
+"status": 2
+},
+"available_in": [
+179,
+331,
+1314,
+1323,
+1378,
+1401
+],
+"department_id": 55,
+"group_id": 230,
+"sub_group_id": 174,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+16
+],
+"gs": {
+"BrandName": "אוריינט",
+"Net_Content": {
+"UOM": "גרם",
+"text": "200 גרם",
+"value": "200"
+}
+}
+},
+{
+"id": 328225,
+"barcode": 7290016865943,
+"name": "אטריות ביצים פטוצ'יני",
+"price": {
+"price": 11.8
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+331,
+411,
+412,
+1197,
+1198,
+1221,
+1225,
+1306,
+1314,
+1323,
+1329,
+1389,
+1401
+],
+"department_id": 55,
+"group_id": 230,
+"sub_group_id": 174,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1,
+16
+],
+"gs": {
+"BrandName": "אוריינט",
+"Net_Content": {
+"UOM": "גרם",
+"text": "400 גרם",
+"value": "400"
+}
+}
+},
+{
+"id": 427727,
+"barcode": 7290120870802,
+"name": "פתיתי ביצים ילד",
+"price": {
+"price": 14.7
+},
+"prop": {
+"unit": 0,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+290,
+306,
+331,
+411,
+412,
+1220,
+1221,
+1225,
+1306,
+1314,
+1323,
+1378,
+1401
+],
+"department_id": 55,
+"group_id": 230,
+"sub_group_id": 144,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+55
+],
+"gs": {
+"BrandName": "אוריינט",
+"Net_Content": {
+"UOM": "גרם",
+"text": "426 גרם",
+"value": "426"
+}
+}
+}
+]
+}

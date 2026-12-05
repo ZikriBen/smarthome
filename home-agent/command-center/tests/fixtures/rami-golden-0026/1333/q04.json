@@ -1,0 +1,566 @@
+{
+"data": [
+{
+"id": 2978,
+"barcode": 7290004125738,
+"name": "שמנת מתוקה השף הלבן 32% 250 מ\"ל בד\"צ",
+"price": {
+"price": 7.9
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 268,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+306,
+411,
+412,
+1197,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1306,
+1307,
+1314,
+1323,
+1329,
+1330,
+1332,
+1333,
+1378,
+1389,
+1401
+],
+"department_id": 50,
+"group_id": 201,
+"sub_group_id": 242,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1,
+10,
+19,
+21,
+49
+],
+"gs": {
+"BrandName": "השף הלבן",
+"Net_Content": {
+"UOM": "מל",
+"text": "250 מל",
+"value": "250"
+}
+}
+},
+{
+"id": 269133,
+"barcode": 7290105368904,
+"name": "שמנת מתוקה להקצפה 32% 250 מ\"ל",
+"price": {
+"price": 8.1
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 260,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1306,
+1307,
+1314,
+1323,
+1329,
+1330,
+1332,
+1333,
+1378,
+1389
+],
+"department_id": 50,
+"group_id": 201,
+"sub_group_id": 242,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+15
+],
+"gs": {
+"BrandName": "יטבתה",
+"Net_Content": {
+"UOM": "מל",
+"text": "250 מל",
+"value": "250"
+}
+}
+},
+{
+"id": 268691,
+"barcode": 7290000058047,
+"name": "שמנת להקצפה השף הלבן 38% שומן 500 מ\"ל",
+"price": {
+"price": 15.1
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 516,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1306,
+1307,
+1314,
+1329,
+1330,
+1332,
+1333,
+1378,
+1389,
+1401
+],
+"department_id": 50,
+"group_id": 201,
+"sub_group_id": 242,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+49
+],
+"gs": {
+"BrandName": "השף הלבן",
+"Net_Content": {
+"UOM": "מל",
+"text": "500 מל",
+"value": "500"
+}
+}
+},
+{
+"id": 168,
+"barcode": 7290000043814,
+"name": "שמנת להקצפה השף הלבן 38% שומן 250 מ\"ל",
+"price": {
+"price": 7.5
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 264,
+"status": 2
+},
+"available_in": [
+290,
+306,
+411,
+412,
+1197,
+1214,
+1221,
+1226,
+1306,
+1307,
+1314,
+1323,
+1329,
+1333
+],
+"department_id": 50,
+"group_id": 201,
+"sub_group_id": 242,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+21
+],
+"gs": {
+"BrandName": "השף הלבן",
+"Net_Content": {
+"UOM": "מל",
+"text": "250 מל",
+"value": "250"
+}
+}
+},
+{
+"id": 410731,
+"barcode": 7290019790105,
+"name": "שמנת להקצפה 24% 250 מ\"ל רמת הגולן",
+"price": {
+"price": 7.8
+},
+"prop": {
+"unit": 0,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+179,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1306,
+1314,
+1329,
+1330,
+1332,
+1333,
+1401
+],
+"department_id": 50,
+"group_id": 201,
+"sub_group_id": 242,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+15
+],
+"gs": {
+"BrandName": "מחלבת רמת הגולן",
+"Net_Content": {
+"UOM": "מל",
+"text": "250 מל",
+"value": "250"
+}
+}
+},
+{
+"id": 249903,
+"barcode": 7290104728310,
+"name": "שמנת להקצפה 38% 250 מ\"ל",
+"price": {
+"price": 7.4
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 254,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+412,
+1197,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1306,
+1314,
+1323,
+1329,
+1330,
+1332,
+1333,
+1378,
+1389
+],
+"department_id": 50,
+"group_id": 201,
+"sub_group_id": 242,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+15
+],
+"gs": {
+"BrandName": "יטבתה",
+"Net_Content": {
+"UOM": "מל",
+"text": "250 מל",
+"value": "250"
+}
+}
+},
+{
+"id": 2977,
+"barcode": 7290004125721,
+"name": "שמנת לבישול השף הלבן 15% שומן 250 מ\"ל",
+"price": {
+"price": 9.9
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 272,
+"status": 2
+},
+"available_in": [
+82,
+279,
+411,
+1214,
+1221,
+1226,
+1306,
+1307,
+1314,
+1330,
+1333,
+1401
+],
+"department_id": 50,
+"group_id": 201,
+"sub_group_id": 242,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+21
+],
+"gs": {
+"BrandName": "השף הלבן",
+"Net_Content": {
+"UOM": "מל",
+"text": "250 מל",
+"value": "250"
+}
+}
+},
+{
+"id": 264138,
+"barcode": 7290105362339,
+"name": "שמנת לבישול 15% מהדרין 250 מ\"ל",
+"price": {
+"price": 7.9
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 260,
+"status": 2
+},
+"available_in": [
+82,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1306,
+1307,
+1314,
+1323,
+1329,
+1330,
+1332,
+1333,
+1378,
+1401
+],
+"department_id": 50,
+"group_id": 201,
+"sub_group_id": 242,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+15
+],
+"gs": {
+"BrandName": "יטבתה",
+"Net_Content": {
+"UOM": "מל",
+"text": "250 מל",
+"value": "250"
+}
+}
+},
+{
+"id": 3007,
+"barcode": 7290004129101,
+"name": "גבינת שמנת נפוליאון בטעם טבעי 25% 225 ג'",
+"price": {
+"price": 15.6
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 236,
+"status": 2
+},
+"available_in": [
+82,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1306,
+1307,
+1314,
+1323,
+1329,
+1330,
+1332,
+1333,
+1378,
+1389,
+1401
+],
+"department_id": 50,
+"group_id": 202,
+"sub_group_id": 189,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+19,
+49
+],
+"gs": {
+"BrandName": "נפוליאון",
+"Net_Content": {
+"UOM": "גרם",
+"text": "225 גרם",
+"value": "225"
+}
+}
+},
+{
+"id": 277601,
+"barcode": 7290106520912,
+"name": "שמנת לבישול 9% 250 מ\"ל",
+"price": {
+"price": 7.9
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 266,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1221,
+1225,
+1226,
+1306,
+1307,
+1314,
+1323,
+1329,
+1330,
+1332,
+1333,
+1401
+],
+"department_id": 50,
+"group_id": 201,
+"sub_group_id": 242,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+15,
+19,
+21
+],
+"gs": {
+"BrandName": "יטבתה",
+"Net_Content": {
+"UOM": "מל",
+"text": "250 מל",
+"value": "250"
+}
+}
+}
+]
+}

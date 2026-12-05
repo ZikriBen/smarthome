@@ -1,0 +1,497 @@
+{
+"data": [
+{
+"id": 10147,
+"barcode": 7290000048185,
+"name": "גבינה לבנה תנובה 5% שומן 250 גרם",
+"price": {
+"price": 5.8
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 260,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1306,
+1307,
+1314,
+1323,
+1330,
+1332,
+1333,
+1378,
+1389
+],
+"department_id": 50,
+"group_id": 202,
+"sub_group_id": 394,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+19,
+49
+],
+"gs": {
+"BrandName": "תנובה",
+"Net_Content": {
+"UOM": "גרם",
+"text": "250 גרם",
+"value": "250"
+}
+}
+},
+{
+"id": 2991,
+"barcode": 7290004127800,
+"name": "גבינה לבנה תנובה 5% שומן 500 גרם",
+"price": {
+"price": 11.6
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 512,
+"status": 2
+},
+"available_in": [
+179,
+279,
+290,
+411,
+1197,
+1198,
+1214,
+1225,
+1226,
+1306,
+1314,
+1323,
+1329,
+1330,
+1333
+],
+"department_id": 50,
+"group_id": 202,
+"sub_group_id": 394,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+19,
+49
+],
+"gs": {
+"BrandName": "תנובה",
+"Net_Content": {
+"UOM": "גרם",
+"text": "500 גרם",
+"value": "500"
+}
+}
+},
+{
+"id": 10148,
+"barcode": 7290000048192,
+"name": "גבינה לבנה תנובה 9% שומן 250 גרם",
+"price": {
+"price": 5.8
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 262,
+"status": 2
+},
+"available_in": [
+82,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1220,
+1221,
+1225,
+1307,
+1314,
+1323,
+1329,
+1330,
+1332,
+1333,
+1378,
+1389
+],
+"department_id": 50,
+"group_id": 202,
+"sub_group_id": 394,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+19,
+49
+],
+"gs": {
+"BrandName": "תנובה",
+"Net_Content": {
+"UOM": "גרם",
+"text": "250 גרם",
+"value": "250"
+}
+}
+},
+{
+"id": 2430,
+"barcode": 7290002824640,
+"name": "גבינה לבנה סקי 5% שומן 250 גרם",
+"price": {
+"price": 5.8
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 270,
+"status": 2
+},
+"available_in": [
+179,
+290,
+306,
+411,
+1214,
+1221,
+1306,
+1314,
+1323,
+1330,
+1333,
+1378
+],
+"department_id": 50,
+"group_id": 202,
+"sub_group_id": 394,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+15
+],
+"gs": {
+"BrandName": "שטראוס",
+"Net_Content": {
+"UOM": "גרם",
+"text": "250 גרם",
+"value": "250"
+}
+}
+},
+{
+"id": 2427,
+"barcode": 7290002824183,
+"name": "גבינה לבנה סקי 5% שומן 500 גרם",
+"price": {
+"price": 11.6
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 530,
+"status": 2
+},
+"available_in": [
+179,
+290,
+306,
+411,
+1197,
+1198,
+1214,
+1221,
+1225,
+1314,
+1329,
+1333
+],
+"department_id": 50,
+"group_id": 202,
+"sub_group_id": 394,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+15
+],
+"gs": {
+"BrandName": "שטראוס",
+"Net_Content": {
+"UOM": "גרם",
+"text": "500 גרם",
+"value": "500"
+}
+}
+},
+{
+"id": 2993,
+"barcode": 7290004127862,
+"name": "גבינה לבנה תנובה 5% שומן 750 גרם",
+"price": {
+"price": 17.4
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 764,
+"status": 2
+},
+"available_in": [
+279,
+290,
+306,
+411,
+412,
+1197,
+1214,
+1225,
+1226,
+1306,
+1314,
+1323,
+1329,
+1330,
+1332,
+1333,
+1389
+],
+"department_id": 50,
+"group_id": 202,
+"sub_group_id": 394,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+19,
+49
+],
+"gs": {
+"BrandName": "תנובה",
+"Net_Content": {
+"UOM": "גרם",
+"text": "750 גרם",
+"value": "750"
+}
+}
+},
+{
+"id": 2992,
+"barcode": 7290004127817,
+"name": "גבינה לבנה תנובה 9% שומן 500 גרם",
+"price": {
+"price": 12.3
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 516,
+"status": 2
+},
+"available_in": [
+279,
+290,
+411,
+412,
+1197,
+1198,
+1214,
+1225,
+1226,
+1306,
+1307,
+1314,
+1330,
+1332,
+1333,
+1378,
+1389
+],
+"department_id": 50,
+"group_id": 202,
+"sub_group_id": 394,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+19,
+49
+],
+"gs": {
+"BrandName": "תנובה",
+"Net_Content": {
+"UOM": "גרם",
+"text": "500 גרם",
+"value": "500"
+}
+}
+},
+{
+"id": 20921,
+"barcode": 7290000474502,
+"name": "גבינה לבנה 5% טרה 250 גרם",
+"price": {
+"price": 5.9
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 270,
+"status": 2
+},
+"available_in": [
+290,
+1314,
+1333
+],
+"department_id": 50,
+"group_id": 202,
+"sub_group_id": 394,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1
+],
+"gs": {
+"BrandName": "טרה",
+"Net_Content": {
+"UOM": "גרם",
+"text": "250 גרם",
+"value": "250"
+}
+}
+},
+{
+"id": 152050,
+"barcode": 7290102393268,
+"name": "גבינה לבנה 5% טרה 750 גרם",
+"price": {
+"price": 17.6
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 770,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+412,
+1214,
+1221,
+1226,
+1306,
+1314,
+1323,
+1329,
+1332,
+1333,
+1378,
+1389
+],
+"department_id": 50,
+"group_id": 202,
+"sub_group_id": 394,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1
+],
+"gs": {
+"BrandName": "טרה",
+"Net_Content": {
+"UOM": "מל",
+"text": "750 מל",
+"value": "750"
+}
+}
+},
+{
+"id": 194,
+"barcode": 7290000047621,
+"name": "גבינה לבנה תנובה 5% שומן 250 גרם עד\"ח",
+"price": {
+"price": 5.8
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 258,
+"status": 2
+},
+"available_in": [
+306,
+1198,
+1221,
+1314,
+1332,
+1333
+],
+"department_id": 50,
+"group_id": 202,
+"sub_group_id": 394,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1,
+16,
+19
+],
+"gs": {
+"BrandName": "תנובה",
+"Net_Content": {
+"UOM": "גרם",
+"text": "250 גרם",
+"value": "250"
+}
+}
+}
+]
+}

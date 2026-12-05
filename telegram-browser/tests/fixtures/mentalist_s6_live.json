@@ -1,0 +1,481 @@
+{
+ "source": "live read-only session 2026-10-25 (Mentalist S6), sanitized: titles/sizes/query/page only; no ids, callbacks, audit ids or user data",
+ "assumptions": [
+  "q1 'המנטליסט עונה 6' pages 1 and the first 9 rows of page 2 are other seasons (not in the export): synthetic_noise rows",
+  "the live export stops at q1 page 6 (cap); page 7 is ASSUMED to hold E22 twice (each episode appears twice) and page 8 noise",
+  "q2 'המנטליסט ע6' has exactly the 2 exported pages"
+ ],
+ "pages": {
+  "המנטליסט עונה 6": [
+   [
+    {
+     "title": "המנטליסט עונה 5 פרק 1",
+     "size": "340 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 5 פרק 2",
+     "size": "341 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 5 פרק 3",
+     "size": "342 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 5 פרק 4",
+     "size": "343 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 5 פרק 5",
+     "size": "344 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 5 פרק 6",
+     "size": "345 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 5 פרק 7",
+     "size": "346 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 5 פרק 8",
+     "size": "347 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 5 פרק 9",
+     "size": "348 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 5 פרק 10",
+     "size": "349 MB",
+     "synthetic_noise": true
+    }
+   ],
+   [
+    {
+     "title": "המנטליסט עונה 7 פרק 11",
+     "size": "350 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 7 פרק 12",
+     "size": "351 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 7 פרק 13",
+     "size": "352 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 7 פרק 14",
+     "size": "353 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 7 פרק 15",
+     "size": "354 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 7 פרק 16",
+     "size": "355 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 7 פרק 17",
+     "size": "356 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 7 פרק 18",
+     "size": "357 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 7 פרק 19",
+     "size": "358 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 1",
+     "size": "340 MB"
+    }
+   ],
+   [
+    {
+     "title": "המנטליסט עונה 6 פרק 1",
+     "size": "340 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 2",
+     "size": "341 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 2",
+     "size": "341 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 3",
+     "size": "338 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 3",
+     "size": "338 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 4",
+     "size": "348 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 4",
+     "size": "348 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 5",
+     "size": "342 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 5",
+     "size": "342 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 6",
+     "size": "339 MB"
+    }
+   ],
+   [
+    {
+     "title": "המנטליסט עונה 6 פרק 6",
+     "size": "339 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 7",
+     "size": "333 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 7",
+     "size": "333 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 8",
+     "size": "357 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 8",
+     "size": "357 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 9",
+     "size": "348 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 9",
+     "size": "348 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 10",
+     "size": "339 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 10",
+     "size": "339 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 11",
+     "size": "348 MB"
+    }
+   ],
+   [
+    {
+     "title": "המנטליסט עונה 6 פרק 11",
+     "size": "348 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 12",
+     "size": "382 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 12",
+     "size": "382 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 13",
+     "size": "348 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 13",
+     "size": "348 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 14",
+     "size": "347 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 14",
+     "size": "347 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 15",
+     "size": "348 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 15",
+     "size": "348 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 16",
+     "size": "331 MB"
+    }
+   ],
+   [
+    {
+     "title": "המנטליסט עונה 6 פרק 16",
+     "size": "331 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 17",
+     "size": "340 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 17",
+     "size": "340 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 18",
+     "size": "349 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 18",
+     "size": "349 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 19",
+     "size": "349 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 19",
+     "size": "349 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 20",
+     "size": "348 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 20",
+     "size": "348 MB"
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 21",
+     "size": "346 MB"
+    }
+   ],
+   [
+    {
+     "title": "המנטליסט עונה 6 פרק 22",
+     "size": "349 MB",
+     "assumed": true
+    },
+    {
+     "title": "המנטליסט עונה 6 פרק 22",
+     "size": "349 MB",
+     "assumed": true
+    },
+    {
+     "title": "המנטליסט עונה 7 פרק 8",
+     "size": "370 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 7 פרק 9",
+     "size": "371 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 7 פרק 10",
+     "size": "372 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 7 פרק 11",
+     "size": "373 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 7 פרק 12",
+     "size": "374 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 7 פרק 13",
+     "size": "375 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 7 פרק 14",
+     "size": "376 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 7 פרק 15",
+     "size": "377 MB",
+     "synthetic_noise": true
+    }
+   ],
+   [
+    {
+     "title": "המנטליסט עונה 5 פרק 18",
+     "size": "340 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 5 פרק 19",
+     "size": "341 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 5 פרק 20",
+     "size": "342 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 5 פרק 21",
+     "size": "343 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 5 פרק 22",
+     "size": "344 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 5 פרק 23",
+     "size": "345 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 5 פרק 1",
+     "size": "346 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 5 פרק 2",
+     "size": "347 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 5 פרק 3",
+     "size": "348 MB",
+     "synthetic_noise": true
+    },
+    {
+     "title": "המנטליסט עונה 5 פרק 4",
+     "size": "349 MB",
+     "synthetic_noise": true
+    }
+   ]
+  ],
+  "המנטליסט ע6": [
+   [
+    {
+     "title": "לולו_סרטים_המנטליסט_ע6פ2_ת.מ_720P",
+     "size": "927 MB"
+    },
+    {
+     "title": "לולו_סרטים_המנטליסט_ע6פ3_ת.מ_720P",
+     "size": "993 MB"
+    },
+    {
+     "title": "לולו_סרטים_המנטליסט_ע6פ4_ת.מ_720P",
+     "size": "932 MB"
+    },
+    {
+     "title": "לולו_סרטים_המנטליסט_ע6פ5_ת.מ_720P",
+     "size": "995 MB"
+    },
+    {
+     "title": "לולו_סרטים_המנטליסט_ע6פ6_ת.מ_720P",
+     "size": "909 MB"
+    },
+    {
+     "title": "לולו_סרטים_המנטליסט_ע6פ7_ת.מ_720P",
+     "size": "871 MB"
+    },
+    {
+     "title": "לולו_סרטים_המנטליסט_ע6פ8_ת.מ_720P",
+     "size": "1.05 GB"
+    },
+    {
+     "title": "לולו_סרטים_המנטליסט_ע6פ9_ת.מ_720P",
+     "size": "1006 MB"
+    },
+    {
+     "title": "לולו_סרטים_המנטליסט_ע6פ10_ת.מ_720P",
+     "size": "927 MB"
+    },
+    {
+     "title": "לולו_סרטים_המנטליסט_ע6פ11_ת.מ_720P",
+     "size": "865 MB"
+    }
+   ],
+   [
+    {
+     "title": "לולו_סרטים_המנטליסט_ע6פ12_ת.מ_720P",
+     "size": "883 MB"
+    },
+    {
+     "title": "לולו_סרטים_המנטליסט_ע6פ13_ת.מ_720P",
+     "size": "1.01 GB"
+    },
+    {
+     "title": "לולו_סרטים_המנטליסט_ע6פ14_ת.מ_720P",
+     "size": "892 MB"
+    },
+    {
+     "title": "לולו_סרטים_המנטליסט_ע6פ15_ת.מ_720P",
+     "size": "1.02 GB"
+    },
+    {
+     "title": "לולו_סרטים_המנטליסט_ע6פ16_ת.מ_720P",
+     "size": "926 MB"
+    },
+    {
+     "title": "לולו_סרטים_המנטליסט_ע6פ17_ת.מ_720P",
+     "size": "918 MB"
+    },
+    {
+     "title": "לולו_סרטים_המנטליסט_ע6פ18_ת.מ_720P",
+     "size": "1021 MB"
+    },
+    {
+     "title": "לולו_סרטים_המנטליסט_ע6פ19_ת.מ_720P",
+     "size": "931 MB"
+    },
+    {
+     "title": "לולו_סרטים_המנטליסט_ע6פ20_ת.מ_720P",
+     "size": "914 MB"
+    },
+    {
+     "title": "לולו_סרטים_המנטליסט_ע6פ21_ת.מ_720P",
+     "size": "806 MB"
+    }
+   ]
+  ],
+  "המנטליסט עונה 6 פרק 22": [
+   [
+    {
+     "title": "המנטליסט עונה 6 פרק 22",
+     "size": "349 MB"
+    }
+   ]
+  ]
+ }
+}

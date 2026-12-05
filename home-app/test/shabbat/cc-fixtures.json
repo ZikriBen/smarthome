@@ -1,0 +1,1375 @@
+{
+ "asara_betevet_ha": {
+  "daf_yomi": null,
+  "date": "2026-12-20",
+  "fetched_at": "2026-11-11T10:49:50+02:00",
+  "gregorian_he": "20 בדצמבר 2026",
+  "ha_available": true,
+  "hebrew": {
+   "day": 10,
+   "month": "טבת",
+   "year": 5787
+  },
+  "hebrew_date": "י׳ בטבת תשפ״ז",
+  "hebrew_date_source": "local",
+  "holiday_source": "ha",
+  "holiday_today": {
+   "day": 1,
+   "kind": "fast",
+   "name": "צום עשרה בטבת",
+   "of": 1,
+   "source": "ha"
+  },
+  "holidays_today": [
+   {
+    "day": 1,
+    "kind": "fast",
+    "name": "צום עשרה בטבת",
+    "of": 1,
+    "source": "ha"
+   }
+  ],
+  "is_erev": false,
+  "is_friday": false,
+  "is_shabbat": false,
+  "is_today": true,
+  "issur_melacha": null,
+  "location": null,
+  "parasha": null,
+  "shabbat": null,
+  "upcoming": null,
+  "weekday": 1,
+  "weekday_he": "יום ראשון",
+  "zmanim": {
+   "alot": null,
+   "candles": null,
+   "chatzot": null,
+   "havdalah": null,
+   "netz": null,
+   "shkia": null,
+   "sof_zman_shma": null,
+   "tzeit": null
+  },
+  "zmanim_source": "none",
+  "zmanim_sources": {
+   "alot": null,
+   "candles": null,
+   "chatzot": null,
+   "havdalah": null,
+   "netz": null,
+   "shkia": null,
+   "sof_zman_shma": null,
+   "tzeit": null
+  }
+ },
+ "before_hanukkah": {
+  "daf_yomi": null,
+  "date": "2026-11-30",
+  "fetched_at": "2026-11-11T10:49:50+02:00",
+  "gregorian_he": "30 בנובמבר 2026",
+  "ha_available": false,
+  "hebrew": {
+   "day": 20,
+   "month": "כסלו",
+   "year": 5787
+  },
+  "hebrew_date": "כ׳ בכסלו תשפ״ז",
+  "hebrew_date_source": "local",
+  "holiday_source": "local",
+  "holiday_today": null,
+  "holidays_today": [],
+  "is_erev": false,
+  "is_friday": false,
+  "is_shabbat": false,
+  "is_today": true,
+  "issur_melacha": null,
+  "location": null,
+  "parasha": null,
+  "shabbat": null,
+  "upcoming": {
+   "date": "2026-12-05",
+   "days": 4,
+   "first_candle": "2026-12-04",
+   "kind": "hanukkah",
+   "name": "חנוכה",
+   "source": "local"
+  },
+  "weekday": 2,
+  "weekday_he": "יום שני",
+  "zmanim": {
+   "alot": null,
+   "candles": null,
+   "chatzot": null,
+   "havdalah": null,
+   "netz": null,
+   "shkia": null,
+   "sof_zman_shma": null,
+   "tzeit": null
+  },
+  "zmanim_source": "unavailable",
+  "zmanim_sources": {
+   "alot": null,
+   "candles": null,
+   "chatzot": null,
+   "havdalah": null,
+   "netz": null,
+   "shkia": null,
+   "sof_zman_shma": null,
+   "tzeit": null
+  }
+ },
+ "before_tisha_bav_ha": {
+  "daf_yomi": null,
+  "date": "2027-08-11",
+  "fetched_at": "2026-11-11T10:49:50+02:00",
+  "gregorian_he": "11 באוגוסט 2027",
+  "ha_available": true,
+  "hebrew": {
+   "day": 8,
+   "month": "אב",
+   "year": 5787
+  },
+  "hebrew_date": "ח׳ באב תשפ״ז",
+  "hebrew_date_source": "local",
+  "holiday_source": "local",
+  "holiday_today": null,
+  "holidays_today": [],
+  "is_erev": false,
+  "is_friday": false,
+  "is_shabbat": false,
+  "is_today": true,
+  "issur_melacha": null,
+  "location": null,
+  "parasha": null,
+  "shabbat": null,
+  "upcoming": {
+   "date": "2027-08-12",
+   "days": 1,
+   "kind": "fast",
+   "name": "תשעה באב",
+   "source": "local",
+   "starts": "2027-08-11T19:41:00+03:00"
+  },
+  "weekday": 4,
+  "weekday_he": "יום רביעי",
+  "zmanim": {
+   "alot": null,
+   "candles": null,
+   "chatzot": null,
+   "havdalah": null,
+   "netz": null,
+   "shkia": "19:41",
+   "sof_zman_shma": null,
+   "tzeit": null
+  },
+  "zmanim_source": "ha",
+  "zmanim_sources": {
+   "alot": null,
+   "candles": null,
+   "chatzot": null,
+   "havdalah": null,
+   "netz": null,
+   "shkia": "ha_calendar",
+   "sof_zman_shma": null,
+   "tzeit": null
+  }
+ },
+ "before_tisha_bav_local": {
+  "daf_yomi": null,
+  "date": "2027-08-11",
+  "fetched_at": "2026-11-11T10:49:50+02:00",
+  "gregorian_he": "11 באוגוסט 2027",
+  "ha_available": false,
+  "hebrew": {
+   "day": 8,
+   "month": "אב",
+   "year": 5787
+  },
+  "hebrew_date": "ח׳ באב תשפ״ז",
+  "hebrew_date_source": "local",
+  "holiday_source": "local",
+  "holiday_today": null,
+  "holidays_today": [],
+  "is_erev": false,
+  "is_friday": false,
+  "is_shabbat": false,
+  "is_today": true,
+  "issur_melacha": null,
+  "location": null,
+  "parasha": null,
+  "shabbat": null,
+  "upcoming": {
+   "date": "2027-08-12",
+   "days": 1,
+   "kind": "fast",
+   "name": "תשעה באב",
+   "source": "local",
+   "starts": null
+  },
+  "weekday": 4,
+  "weekday_he": "יום רביעי",
+  "zmanim": {
+   "alot": null,
+   "candles": null,
+   "chatzot": null,
+   "havdalah": null,
+   "netz": null,
+   "shkia": null,
+   "sof_zman_shma": null,
+   "tzeit": null
+  },
+  "zmanim_source": "unavailable",
+  "zmanim_sources": {
+   "alot": null,
+   "candles": null,
+   "chatzot": null,
+   "havdalah": null,
+   "netz": null,
+   "shkia": null,
+   "sof_zman_shma": null,
+   "tzeit": null
+  }
+ },
+ "before_tu_bishvat_ha": {
+  "daf_yomi": null,
+  "date": "2027-01-19",
+  "fetched_at": "2026-11-11T10:49:50+02:00",
+  "gregorian_he": "19 בינואר 2027",
+  "ha_available": true,
+  "hebrew": {
+   "day": 11,
+   "month": "שבט",
+   "year": 5787
+  },
+  "hebrew_date": "י״א בשבט תשפ״ז",
+  "hebrew_date_source": "local",
+  "holiday_source": "ha",
+  "holiday_today": null,
+  "holidays_today": [],
+  "is_erev": false,
+  "is_friday": false,
+  "is_shabbat": false,
+  "is_today": true,
+  "issur_melacha": null,
+  "location": null,
+  "parasha": null,
+  "shabbat": null,
+  "upcoming": {
+   "date": "2027-01-23",
+   "days": 4,
+   "kind": "minor",
+   "name": "ט״ו בשבט",
+   "source": "ha"
+  },
+  "weekday": 3,
+  "weekday_he": "יום שלישי",
+  "zmanim": {
+   "alot": null,
+   "candles": null,
+   "chatzot": null,
+   "havdalah": null,
+   "netz": null,
+   "shkia": null,
+   "sof_zman_shma": null,
+   "tzeit": null
+  },
+  "zmanim_source": "none",
+  "zmanim_sources": {
+   "alot": null,
+   "candles": null,
+   "chatzot": null,
+   "havdalah": null,
+   "netz": null,
+   "shkia": null,
+   "sof_zman_shma": null,
+   "tzeit": null
+  }
+ },
+ "check_response_for_a": {
+  "announced_now": false,
+  "list": {
+   "candle_lighting": "2026-11-13T16:16:00+02:00",
+   "candle_lighting_hm": "16:16",
+   "candle_lighting_source": "ha",
+   "counts": {
+    "done": 2,
+    "total": 3
+   },
+   "instance": {
+    "announced": false,
+    "announced_at": null,
+    "date": "2026-11-13",
+    "items": [
+     {
+      "done": true,
+      "done_at": "2026-11-13T08:00:00+02:00",
+      "done_by": {
+       "kind": "web",
+       "me": false
+      },
+      "id": "t_7ae3d5e6bf38",
+      "text": "חלות"
+     },
+     {
+      "done": true,
+      "done_at": "2026-11-13T08:00:00+02:00",
+      "done_by": {
+       "kind": "web",
+       "me": true
+      },
+      "id": "t_c04c457fdb47",
+      "text": "נרות"
+     },
+     {
+      "done": false,
+      "done_at": null,
+      "done_by": null,
+      "id": "t_d48eb32b894a",
+      "text": "פלטה"
+     }
+    ]
+   },
+   "is_friday": true,
+   "issur_melacha": false,
+   "rev": 4,
+   "template": [
+    {
+     "id": "t_7ae3d5e6bf38",
+     "text": "חלות"
+    },
+    {
+     "id": "t_c04c457fdb47",
+     "text": "נרות"
+    },
+    {
+     "id": "t_d48eb32b894a",
+     "text": "פלטה"
+    }
+   ],
+   "template_rev": 1,
+   "today": "2026-11-13"
+  },
+  "ok": true,
+  "rev": 4
+ },
+ "clean_text_vectors": [
+  [
+   "  חלות   לשבת ",
+   "חלות לשבת"
+  ],
+  [
+   "é",
+   "é"
+  ],
+  [
+   "נרות‏שבת",
+   "נרותשבת"
+  ],
+  [
+   "a\tb\nc",
+   "abc"
+  ],
+  [
+   "‮אבג",
+   "אבג"
+  ],
+  [
+   "ששששששששששששששששששששששששששששששששששששששששששששששששששששששששששששש",
+   "ששששששששששששששששששששששששששששששששששששששששששששששששששששששששששששש"
+  ],
+  [
+   "x\u0000y",
+   "xy"
+  ],
+  [
+   "﻿טלית",
+   "טלית"
+  ]
+ ],
+ "erev_hanukkah": {
+  "daf_yomi": null,
+  "date": "2026-12-04",
+  "fetched_at": "2026-11-11T10:49:50+02:00",
+  "gregorian_he": "4 בדצמבר 2026",
+  "ha_available": false,
+  "hebrew": {
+   "day": 24,
+   "month": "כסלו",
+   "year": 5787
+  },
+  "hebrew_date": "כ״ד בכסלו תשפ״ז",
+  "hebrew_date_source": "local",
+  "holiday_source": "local",
+  "holiday_today": null,
+  "holidays_today": [],
+  "is_erev": true,
+  "is_friday": true,
+  "is_shabbat": false,
+  "is_today": true,
+  "issur_melacha": null,
+  "location": null,
+  "parasha": null,
+  "shabbat": {
+   "candle_lighting": null,
+   "candle_lighting_hm": null,
+   "havdalah": null,
+   "havdalah_hm": null,
+   "hebrew_range": "כ״ד–כ״ה בכסלו",
+   "kind": "shabbat",
+   "source": null,
+   "title": "שבת · חנוכה"
+  },
+  "upcoming": {
+   "candle_tonight": 1,
+   "date": "2026-12-05",
+   "days": 0,
+   "first_candle": "2026-12-04",
+   "kind": "hanukkah",
+   "name": "חנוכה",
+   "source": "local"
+  },
+  "weekday": 6,
+  "weekday_he": "יום שישי",
+  "zmanim": {
+   "alot": null,
+   "candles": null,
+   "chatzot": null,
+   "havdalah": null,
+   "netz": null,
+   "shkia": null,
+   "sof_zman_shma": null,
+   "tzeit": null
+  },
+  "zmanim_source": "unavailable",
+  "zmanim_sources": {
+   "alot": null,
+   "candles": null,
+   "chatzot": null,
+   "havdalah": null,
+   "netz": null,
+   "shkia": null,
+   "sof_zman_shma": null,
+   "tzeit": null
+  }
+ },
+ "first_touch_404": {
+  "body": {
+   "error": "not_found",
+   "list": {
+    "candle_lighting": "2026-11-20T16:12:00+02:00",
+    "candle_lighting_hm": "16:12",
+    "candle_lighting_source": "ha",
+    "counts": {
+     "done": 0,
+     "total": 3
+    },
+    "instance": {
+     "announced": false,
+     "announced_at": null,
+     "date": "2026-11-20",
+     "items": [
+      {
+       "done": false,
+       "done_at": null,
+       "done_by": null,
+       "id": "t_c04c457fdb47",
+       "text": "נרות"
+      },
+      {
+       "done": false,
+       "done_at": null,
+       "done_by": null,
+       "id": "t_7ae3d5e6bf38",
+       "text": "חלות לשבת"
+      },
+      {
+       "done": false,
+       "done_at": null,
+       "done_by": null,
+       "id": "t_fc32b380e68f",
+       "text": "יין לקידוש"
+      }
+     ]
+    },
+    "is_friday": true,
+    "issur_melacha": false,
+    "rev": 6,
+    "template": [
+     {
+      "id": "t_c04c457fdb47",
+      "text": "נרות"
+     },
+     {
+      "id": "t_7ae3d5e6bf38",
+      "text": "חלות לשבת"
+     },
+     {
+      "id": "t_fc32b380e68f",
+      "text": "יין לקידוש"
+     }
+    ],
+    "template_rev": 2,
+    "today": "2026-11-20"
+   }
+  },
+  "status": 404
+ },
+ "friday": {
+  "daf_yomi": "ברכות ב'",
+  "date": "2026-11-13",
+  "fetched_at": "2026-11-11T10:49:50+02:00",
+  "gregorian_he": "13 בנובמבר 2026",
+  "ha_available": true,
+  "hebrew": {
+   "day": 3,
+   "month": "כסלו",
+   "year": 5787
+  },
+  "hebrew_date": "ג' כסלו ה' תשפ\"ז",
+  "hebrew_date_source": "ha",
+  "holiday_source": "ha",
+  "holiday_today": null,
+  "holidays_today": [],
+  "is_erev": true,
+  "is_friday": true,
+  "is_shabbat": false,
+  "is_today": true,
+  "issur_melacha": false,
+  "location": null,
+  "parasha": "תולדות",
+  "shabbat": {
+   "candle_lighting": "2026-11-13T16:16:00+02:00",
+   "candle_lighting_hm": "16:16",
+   "havdalah": "2026-11-14T17:19:00+02:00",
+   "havdalah_hm": "17:19",
+   "hebrew_range": "ג׳–ד׳ בכסלו",
+   "kind": "shabbat",
+   "source": "ha",
+   "title": "שבת פרשת תולדות"
+  },
+  "upcoming": null,
+  "weekday": 6,
+  "weekday_he": "יום שישי",
+  "zmanim": {
+   "alot": null,
+   "candles": "16:16",
+   "chatzot": "11:23",
+   "havdalah": null,
+   "netz": "06:06",
+   "shkia": "16:41",
+   "sof_zman_shma": null,
+   "tzeit": "16:56"
+  },
+  "zmanim_source": "ha",
+  "zmanim_sources": {
+   "alot": null,
+   "candles": "ha_calendar",
+   "chatzot": "ha_state",
+   "havdalah": null,
+   "netz": "ha_state",
+   "shkia": "ha_state",
+   "sof_zman_shma": null,
+   "tzeit": "ha_state"
+  }
+ },
+ "friday_ha_down": {
+  "daf_yomi": null,
+  "date": "2026-11-13",
+  "fetched_at": "2026-11-11T10:49:50+02:00",
+  "gregorian_he": "13 בנובמבר 2026",
+  "ha_available": false,
+  "hebrew": {
+   "day": 3,
+   "month": "כסלו",
+   "year": 5787
+  },
+  "hebrew_date": "ג׳ בכסלו תשפ״ז",
+  "hebrew_date_source": "local",
+  "holiday_source": "local",
+  "holiday_today": null,
+  "holidays_today": [],
+  "is_erev": true,
+  "is_friday": true,
+  "is_shabbat": false,
+  "is_today": true,
+  "issur_melacha": null,
+  "location": null,
+  "parasha": null,
+  "shabbat": {
+   "candle_lighting": "2026-11-13T16:16:00+02:00",
+   "candle_lighting_hm": "16:16",
+   "havdalah": null,
+   "havdalah_hm": null,
+   "hebrew_range": "ג׳–ד׳ בכסלו",
+   "kind": "shabbat",
+   "source": "cache",
+   "title": "שבת"
+  },
+  "upcoming": null,
+  "weekday": 6,
+  "weekday_he": "יום שישי",
+  "zmanim": {
+   "alot": null,
+   "candles": null,
+   "chatzot": null,
+   "havdalah": null,
+   "netz": null,
+   "shkia": null,
+   "sof_zman_shma": null,
+   "tzeit": null
+  },
+  "zmanim_source": "unavailable",
+  "zmanim_sources": {
+   "alot": null,
+   "candles": null,
+   "chatzot": null,
+   "havdalah": null,
+   "netz": null,
+   "shkia": null,
+   "sof_zman_shma": null,
+   "tzeit": null
+  }
+ },
+ "hanukkah_day3": {
+  "daf_yomi": null,
+  "date": "2026-12-07",
+  "fetched_at": "2026-11-11T10:49:50+02:00",
+  "gregorian_he": "7 בדצמבר 2026",
+  "ha_available": false,
+  "hebrew": {
+   "day": 27,
+   "month": "כסלו",
+   "year": 5787
+  },
+  "hebrew_date": "כ״ז בכסלו תשפ״ז",
+  "hebrew_date_source": "local",
+  "holiday_source": "local",
+  "holiday_today": {
+   "candle_tonight": 4,
+   "day": 3,
+   "kind": "hanukkah",
+   "name": "חנוכה",
+   "of": 8,
+   "source": "local"
+  },
+  "holidays_today": [
+   {
+    "candle_tonight": 4,
+    "day": 3,
+    "kind": "hanukkah",
+    "name": "חנוכה",
+    "of": 8,
+    "source": "local"
+   }
+  ],
+  "is_erev": false,
+  "is_friday": false,
+  "is_shabbat": false,
+  "is_today": true,
+  "issur_melacha": null,
+  "location": null,
+  "parasha": null,
+  "shabbat": null,
+  "upcoming": {
+   "date": "2026-12-10",
+   "days": 3,
+   "kind": "rosh_chodesh",
+   "name": "ראש חודש טבת",
+   "source": "local"
+  },
+  "weekday": 2,
+  "weekday_he": "יום שני",
+  "zmanim": {
+   "alot": null,
+   "candles": null,
+   "chatzot": null,
+   "havdalah": null,
+   "netz": null,
+   "shkia": null,
+   "sof_zman_shma": null,
+   "tzeit": null
+  },
+  "zmanim_source": "unavailable",
+  "zmanim_sources": {
+   "alot": null,
+   "candles": null,
+   "chatzot": null,
+   "havdalah": null,
+   "netz": null,
+   "shkia": null,
+   "sof_zman_shma": null,
+   "tzeit": null
+  }
+ },
+ "hanukkah_day6_rc": {
+  "daf_yomi": null,
+  "date": "2026-12-10",
+  "fetched_at": "2026-11-11T10:49:50+02:00",
+  "gregorian_he": "10 בדצמבר 2026",
+  "ha_available": false,
+  "hebrew": {
+   "day": 30,
+   "month": "כסלו",
+   "year": 5787
+  },
+  "hebrew_date": "ל׳ בכסלו תשפ״ז",
+  "hebrew_date_source": "local",
+  "holiday_source": "local",
+  "holiday_today": {
+   "candle_tonight": 7,
+   "day": 6,
+   "kind": "hanukkah",
+   "name": "חנוכה",
+   "of": 8,
+   "source": "local"
+  },
+  "holidays_today": [
+   {
+    "candle_tonight": 7,
+    "day": 6,
+    "kind": "hanukkah",
+    "name": "חנוכה",
+    "of": 8,
+    "source": "local"
+   },
+   {
+    "day": 1,
+    "kind": "rosh_chodesh",
+    "name": "ראש חודש טבת",
+    "of": 2,
+    "source": "local"
+   }
+  ],
+  "is_erev": false,
+  "is_friday": false,
+  "is_shabbat": false,
+  "is_today": true,
+  "issur_melacha": null,
+  "location": null,
+  "parasha": null,
+  "shabbat": null,
+  "upcoming": null,
+  "weekday": 5,
+  "weekday_he": "יום חמישי",
+  "zmanim": {
+   "alot": null,
+   "candles": null,
+   "chatzot": null,
+   "havdalah": null,
+   "netz": null,
+   "shkia": null,
+   "sof_zman_shma": null,
+   "tzeit": null
+  },
+  "zmanim_source": "unavailable",
+  "zmanim_sources": {
+   "alot": null,
+   "candles": null,
+   "chatzot": null,
+   "havdalah": null,
+   "netz": null,
+   "shkia": null,
+   "sof_zman_shma": null,
+   "tzeit": null
+  }
+ },
+ "hanukkah_day8": {
+  "daf_yomi": null,
+  "date": "2026-12-12",
+  "fetched_at": "2026-11-11T10:49:50+02:00",
+  "gregorian_he": "12 בדצמבר 2026",
+  "ha_available": false,
+  "hebrew": {
+   "day": 2,
+   "month": "טבת",
+   "year": 5787
+  },
+  "hebrew_date": "ב׳ בטבת תשפ״ז",
+  "hebrew_date_source": "local",
+  "holiday_source": "local",
+  "holiday_today": {
+   "candle_tonight": null,
+   "day": 8,
+   "kind": "hanukkah",
+   "name": "חנוכה",
+   "of": 8,
+   "source": "local"
+  },
+  "holidays_today": [
+   {
+    "candle_tonight": null,
+    "day": 8,
+    "kind": "hanukkah",
+    "name": "חנוכה",
+    "of": 8,
+    "source": "local"
+   }
+  ],
+  "is_erev": false,
+  "is_friday": false,
+  "is_shabbat": true,
+  "is_today": true,
+  "issur_melacha": null,
+  "location": null,
+  "parasha": null,
+  "shabbat": {
+   "candle_lighting": null,
+   "candle_lighting_hm": null,
+   "havdalah": null,
+   "havdalah_hm": null,
+   "hebrew_range": "א׳–ב׳ בטבת",
+   "kind": "shabbat",
+   "source": null,
+   "title": "שבת · חנוכה"
+  },
+  "upcoming": null,
+  "weekday": 7,
+  "weekday_he": "שבת",
+  "zmanim": {
+   "alot": null,
+   "candles": null,
+   "chatzot": null,
+   "havdalah": null,
+   "netz": null,
+   "shkia": null,
+   "sof_zman_shma": null,
+   "tzeit": null
+  },
+  "zmanim_source": "unavailable",
+  "zmanim_sources": {
+   "alot": null,
+   "candles": null,
+   "chatzot": null,
+   "havdalah": null,
+   "netz": null,
+   "shkia": null,
+   "sof_zman_shma": null,
+   "tzeit": null
+  }
+ },
+ "lag_baomer_local": {
+  "daf_yomi": null,
+  "date": "2027-05-25",
+  "fetched_at": "2026-11-11T10:49:50+02:00",
+  "gregorian_he": "25 במאי 2027",
+  "ha_available": false,
+  "hebrew": {
+   "day": 18,
+   "month": "אייר",
+   "year": 5787
+  },
+  "hebrew_date": "י״ח באייר תשפ״ז",
+  "hebrew_date_source": "local",
+  "holiday_source": "local",
+  "holiday_today": {
+   "day": 1,
+   "kind": "minor",
+   "name": "ל״ג בעומר",
+   "of": 1,
+   "source": "local"
+  },
+  "holidays_today": [
+   {
+    "day": 1,
+    "kind": "minor",
+    "name": "ל״ג בעומר",
+    "of": 1,
+    "source": "local"
+   }
+  ],
+  "is_erev": false,
+  "is_friday": false,
+  "is_shabbat": false,
+  "is_today": true,
+  "issur_melacha": null,
+  "location": null,
+  "parasha": null,
+  "shabbat": null,
+  "upcoming": null,
+  "weekday": 3,
+  "weekday_he": "יום שלישי",
+  "zmanim": {
+   "alot": null,
+   "candles": null,
+   "chatzot": null,
+   "havdalah": null,
+   "netz": null,
+   "shkia": null,
+   "sof_zman_shma": null,
+   "tzeit": null
+  },
+  "zmanim_source": "unavailable",
+  "zmanim_sources": {
+   "alot": null,
+   "candles": null,
+   "chatzot": null,
+   "havdalah": null,
+   "netz": null,
+   "shkia": null,
+   "sof_zman_shma": null,
+   "tzeit": null
+  }
+ },
+ "list_for_a": {
+  "candle_lighting": "2026-11-13T16:16:00+02:00",
+  "candle_lighting_hm": "16:16",
+  "candle_lighting_source": "ha",
+  "counts": {
+   "done": 2,
+   "total": 3
+  },
+  "instance": {
+   "announced": false,
+   "announced_at": null,
+   "date": "2026-11-13",
+   "items": [
+    {
+     "done": true,
+     "done_at": "2026-11-13T08:00:00+02:00",
+     "done_by": {
+      "kind": "web",
+      "me": false
+     },
+     "id": "t_7ae3d5e6bf38",
+     "text": "חלות"
+    },
+    {
+     "done": true,
+     "done_at": "2026-11-13T08:00:00+02:00",
+     "done_by": {
+      "kind": "web",
+      "me": true
+     },
+     "id": "t_c04c457fdb47",
+     "text": "נרות"
+    },
+    {
+     "done": false,
+     "done_at": null,
+     "done_by": null,
+     "id": "t_d48eb32b894a",
+     "text": "פלטה"
+    }
+   ]
+  },
+  "is_friday": true,
+  "issur_melacha": false,
+  "rev": 4,
+  "template": [
+   {
+    "id": "t_7ae3d5e6bf38",
+    "text": "חלות"
+   },
+   {
+    "id": "t_c04c457fdb47",
+    "text": "נרות"
+   },
+   {
+    "id": "t_d48eb32b894a",
+    "text": "פלטה"
+   }
+  ],
+  "template_rev": 1,
+  "today": "2026-11-13"
+ },
+ "rc_day1": {
+  "daf_yomi": null,
+  "date": "2026-11-10",
+  "fetched_at": "2026-11-11T10:49:50+02:00",
+  "gregorian_he": "10 בנובמבר 2026",
+  "ha_available": false,
+  "hebrew": {
+   "day": 30,
+   "month": "חשוון",
+   "year": 5787
+  },
+  "hebrew_date": "ל׳ בחשוון תשפ״ז",
+  "hebrew_date_source": "local",
+  "holiday_source": "local",
+  "holiday_today": {
+   "day": 1,
+   "kind": "rosh_chodesh",
+   "name": "ראש חודש כסלו",
+   "of": 2,
+   "source": "local"
+  },
+  "holidays_today": [
+   {
+    "day": 1,
+    "kind": "rosh_chodesh",
+    "name": "ראש חודש כסלו",
+    "of": 2,
+    "source": "local"
+   }
+  ],
+  "is_erev": false,
+  "is_friday": false,
+  "is_shabbat": false,
+  "is_today": true,
+  "issur_melacha": null,
+  "location": null,
+  "parasha": null,
+  "shabbat": null,
+  "upcoming": null,
+  "weekday": 3,
+  "weekday_he": "יום שלישי",
+  "zmanim": {
+   "alot": null,
+   "candles": null,
+   "chatzot": null,
+   "havdalah": null,
+   "netz": null,
+   "shkia": null,
+   "sof_zman_shma": null,
+   "tzeit": null
+  },
+  "zmanim_source": "unavailable",
+  "zmanim_sources": {
+   "alot": null,
+   "candles": null,
+   "chatzot": null,
+   "havdalah": null,
+   "netz": null,
+   "shkia": null,
+   "sof_zman_shma": null,
+   "tzeit": null
+  }
+ },
+ "rc_day2": {
+  "daf_yomi": null,
+  "date": "2026-11-11",
+  "fetched_at": "2026-11-11T10:49:50+02:00",
+  "gregorian_he": "11 בנובמבר 2026",
+  "ha_available": false,
+  "hebrew": {
+   "day": 1,
+   "month": "כסלו",
+   "year": 5787
+  },
+  "hebrew_date": "א׳ בכסלו תשפ״ז",
+  "hebrew_date_source": "local",
+  "holiday_source": "local",
+  "holiday_today": {
+   "day": 2,
+   "kind": "rosh_chodesh",
+   "name": "ראש חודש כסלו",
+   "of": 2,
+   "source": "local"
+  },
+  "holidays_today": [
+   {
+    "day": 2,
+    "kind": "rosh_chodesh",
+    "name": "ראש חודש כסלו",
+    "of": 2,
+    "source": "local"
+   }
+  ],
+  "is_erev": false,
+  "is_friday": false,
+  "is_shabbat": false,
+  "is_today": true,
+  "issur_melacha": null,
+  "location": null,
+  "parasha": null,
+  "shabbat": null,
+  "upcoming": null,
+  "weekday": 4,
+  "weekday_he": "יום רביעי",
+  "zmanim": {
+   "alot": null,
+   "candles": null,
+   "chatzot": null,
+   "havdalah": null,
+   "netz": null,
+   "shkia": null,
+   "sof_zman_shma": null,
+   "tzeit": null
+  },
+  "zmanim_source": "unavailable",
+  "zmanim_sources": {
+   "alot": null,
+   "candles": null,
+   "chatzot": null,
+   "havdalah": null,
+   "netz": null,
+   "shkia": null,
+   "sof_zman_shma": null,
+   "tzeit": null
+  }
+ },
+ "template_conflict_409": {
+  "body": {
+   "conflict": {
+    "kind": "template"
+   },
+   "error": "conflict",
+   "list": {
+    "candle_lighting": "2026-11-13T16:16:00+02:00",
+    "candle_lighting_hm": "16:16",
+    "candle_lighting_source": "ha",
+    "counts": {
+     "done": 2,
+     "total": 3
+    },
+    "instance": {
+     "announced": false,
+     "announced_at": null,
+     "date": "2026-11-13",
+     "items": [
+      {
+       "done": true,
+       "done_at": "2026-11-13T08:00:00+02:00",
+       "done_by": {
+        "kind": "web",
+        "me": false
+       },
+       "id": "t_7ae3d5e6bf38",
+       "text": "חלות"
+      },
+      {
+       "done": true,
+       "done_at": "2026-11-13T08:00:00+02:00",
+       "done_by": {
+        "kind": "web",
+        "me": true
+       },
+       "id": "t_c04c457fdb47",
+       "text": "נרות"
+      },
+      {
+       "done": false,
+       "done_at": null,
+       "done_by": null,
+       "id": "t_d48eb32b894a",
+       "text": "פלטה"
+      }
+     ]
+    },
+    "is_friday": true,
+    "issur_melacha": false,
+    "rev": 5,
+    "template": [
+     {
+      "id": "t_c04c457fdb47",
+      "text": "נרות"
+     },
+     {
+      "id": "t_7ae3d5e6bf38",
+      "text": "חלות לשבת"
+     },
+     {
+      "id": "t_fc32b380e68f",
+      "text": "יין לקידוש"
+     }
+    ],
+    "template_rev": 2,
+    "today": "2026-11-13"
+   }
+  },
+  "status": 409
+ },
+ "template_save_ok": {
+  "list": {
+   "candle_lighting": "2026-11-13T16:16:00+02:00",
+   "candle_lighting_hm": "16:16",
+   "candle_lighting_source": "ha",
+   "counts": {
+    "done": 2,
+    "total": 3
+   },
+   "instance": {
+    "announced": false,
+    "announced_at": null,
+    "date": "2026-11-13",
+    "items": [
+     {
+      "done": true,
+      "done_at": "2026-11-13T08:00:00+02:00",
+      "done_by": {
+       "kind": "web",
+       "me": false
+      },
+      "id": "t_7ae3d5e6bf38",
+      "text": "חלות"
+     },
+     {
+      "done": true,
+      "done_at": "2026-11-13T08:00:00+02:00",
+      "done_by": {
+       "kind": "web",
+       "me": true
+      },
+      "id": "t_c04c457fdb47",
+      "text": "נרות"
+     },
+     {
+      "done": false,
+      "done_at": null,
+      "done_by": null,
+      "id": "t_d48eb32b894a",
+      "text": "פלטה"
+     }
+    ]
+   },
+   "is_friday": true,
+   "issur_melacha": false,
+   "rev": 5,
+   "template": [
+    {
+     "id": "t_c04c457fdb47",
+     "text": "נרות"
+    },
+    {
+     "id": "t_7ae3d5e6bf38",
+     "text": "חלות לשבת"
+    },
+    {
+     "id": "t_fc32b380e68f",
+     "text": "יין לקידוש"
+    }
+   ],
+   "template_rev": 2,
+   "today": "2026-11-13"
+  },
+  "ok": true,
+  "rev": 5
+ },
+ "tisha_bav_ha": {
+  "daf_yomi": null,
+  "date": "2027-08-12",
+  "fetched_at": "2026-11-11T10:49:50+02:00",
+  "gregorian_he": "12 באוגוסט 2027",
+  "ha_available": true,
+  "hebrew": {
+   "day": 9,
+   "month": "אב",
+   "year": 5787
+  },
+  "hebrew_date": "ט׳ באב תשפ״ז",
+  "hebrew_date_source": "local",
+  "holiday_source": "local",
+  "holiday_today": {
+   "day": 1,
+   "kind": "fast",
+   "name": "תשעה באב",
+   "of": 1,
+   "source": "local",
+   "starts": "2027-08-11T19:41:00+03:00"
+  },
+  "holidays_today": [
+   {
+    "day": 1,
+    "kind": "fast",
+    "name": "תשעה באב",
+    "of": 1,
+    "source": "local",
+    "starts": "2027-08-11T19:41:00+03:00"
+   }
+  ],
+  "is_erev": false,
+  "is_friday": false,
+  "is_shabbat": false,
+  "is_today": true,
+  "issur_melacha": null,
+  "location": null,
+  "parasha": null,
+  "shabbat": null,
+  "upcoming": null,
+  "weekday": 5,
+  "weekday_he": "יום חמישי",
+  "zmanim": {
+   "alot": null,
+   "candles": null,
+   "chatzot": null,
+   "havdalah": null,
+   "netz": null,
+   "shkia": null,
+   "sof_zman_shma": null,
+   "tzeit": null
+  },
+  "zmanim_source": "none",
+  "zmanim_sources": {
+   "alot": null,
+   "candles": null,
+   "chatzot": null,
+   "havdalah": null,
+   "netz": null,
+   "shkia": null,
+   "sof_zman_shma": null,
+   "tzeit": null
+  }
+ },
+ "tu_bishvat_ha": {
+  "daf_yomi": null,
+  "date": "2027-01-23",
+  "fetched_at": "2026-11-11T10:49:50+02:00",
+  "gregorian_he": "23 בינואר 2027",
+  "ha_available": true,
+  "hebrew": {
+   "day": 15,
+   "month": "שבט",
+   "year": 5787
+  },
+  "hebrew_date": "ט״ו בשבט תשפ״ז",
+  "hebrew_date_source": "local",
+  "holiday_source": "ha",
+  "holiday_today": {
+   "day": 1,
+   "kind": "minor",
+   "name": "ט״ו בשבט",
+   "of": 1,
+   "source": "ha"
+  },
+  "holidays_today": [
+   {
+    "day": 1,
+    "kind": "minor",
+    "name": "ט״ו בשבט",
+    "of": 1,
+    "source": "ha"
+   }
+  ],
+  "is_erev": false,
+  "is_friday": false,
+  "is_shabbat": true,
+  "is_today": true,
+  "issur_melacha": null,
+  "location": null,
+  "parasha": null,
+  "shabbat": {
+   "candle_lighting": null,
+   "candle_lighting_hm": null,
+   "havdalah": null,
+   "havdalah_hm": null,
+   "hebrew_range": "י״ד–ט״ו בשבט",
+   "kind": "shabbat",
+   "source": null,
+   "title": "שבת"
+  },
+  "upcoming": null,
+  "weekday": 7,
+  "weekday_he": "שבת",
+  "zmanim": {
+   "alot": null,
+   "candles": null,
+   "chatzot": null,
+   "havdalah": null,
+   "netz": null,
+   "shkia": null,
+   "sof_zman_shma": null,
+   "tzeit": null
+  },
+  "zmanim_source": "none",
+  "zmanim_sources": {
+   "alot": null,
+   "candles": null,
+   "chatzot": null,
+   "havdalah": null,
+   "netz": null,
+   "shkia": null,
+   "sof_zman_shma": null,
+   "tzeit": null
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "_note": "THE one place for the בית launcher links (Ben 07:24). Server IP over plain http (never the HTTPS host name with http: it may be HSTS-preloaded). Never localhost / 127.x. Empty url = tile hidden. lan_only = reachable only on the home Wi-Fi (badge). note = optional one short line under the subtitle (e.g. the route). Source: גבאי, read-only, 26 Oct 07:25. Change = edit this file + rebuild the app.",
+  "links": [
+    { "id": "catalog",   "name": "קטלוג",          "sub": "Zikri Media · קטלוג הטלגרם", "icon": "movie",         "url": "http://home-server.tailnet.example:8788" },
+    { "id": "jellyfin",  "name": "Jellyfin",       "sub": "סרטים וסדרות",                "icon": "tv",            "url": "http://home-server.tailnet.example:8096" },
+    { "id": "ha",        "name": "Home Assistant", "sub": "הבית החכם",                   "icon": "home",          "url": "https://home-server.tailnet.example:8443", "note": "גישה מבחוץ, פורט 8443" },
+    { "id": "kuma",      "name": "Uptime Kuma",    "sub": "ניטור זמינות",                "icon": "monitor_heart", "url": "http://home-server.tailnet.example:3001" },
+    { "id": "beszel",    "name": "Beszel",         "sub": "מדדי השרת",                   "icon": "dns",           "url": "http://home-server.tailnet.example:8090" },
+    { "id": "adguard",   "name": "AdGuard",        "sub": "חסימת פרסומות ו-DNS",          "icon": "shield",        "url": "http://10.0.0.13:8080", "lan_only": true },
+    { "id": "homarr",    "name": "Homarr",         "sub": "לוח השירותים",                 "icon": "grid_view",     "url": "http://home-server.tailnet.example:7575" },
+    { "id": "speedtest", "name": "Speedtest",      "sub": "מהירות האינטרנט",              "icon": "speed",         "url": "http://home-server.tailnet.example:8765" }
+  ]
+}

@@ -1,0 +1,1888 @@
+{
+"data": [
+{
+"id": 425667,
+"barcode": 742259241901,
+"name": "ביצים 12 יח גדול L",
+"price": {
+"price": 14.2
+},
+"prop": {
+"unit": 0,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+412,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1307,
+1314,
+1323,
+1329,
+1330,
+1332,
+1378,
+1389,
+1401
+],
+"department_id": 50,
+"group_id": 200,
+"sub_group_id": 295,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [],
+"gs": {
+"BrandName": "",
+"Net_Content": {
+"UOM": "יחידות",
+"text": "12 יחידות",
+"value": 12
+}
+}
+},
+{
+"id": 425669,
+"barcode": 742259241932,
+"name": "ביצים 18יח גדול L",
+"price": {
+"price": 21.3
+},
+"prop": {
+"unit": 0,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+279,
+290,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1221,
+1225,
+1226,
+1306,
+1314,
+1323,
+1329,
+1378,
+1401
+],
+"department_id": 50,
+"group_id": 200,
+"sub_group_id": 295,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [],
+"gs": {
+"BrandName": "",
+"Net_Content": {
+"UOM": "יחידות",
+"text": "18 יחידות",
+"value": 18
+}
+}
+},
+{
+"id": 354598,
+"barcode": 7290111933998,
+"name": "קוקי תבנית אינגליש עם נייר אפיה 4 יח",
+"price": {
+"price": 12.1
+},
+"prop": {
+"unit": 0,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+279,
+290,
+306,
+331,
+412,
+1214,
+1220,
+1221,
+1225,
+1306,
+1314,
+1329,
+1332,
+1389,
+1401
+],
+"department_id": 58,
+"group_id": 242,
+"sub_group_id": 205,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [],
+"gs": {
+"BrandName": "קוקי",
+"Net_Content": null
+}
+},
+{
+"id": 306141,
+"barcode": 7290108273656,
+"name": "תבניות אלומניום צרות רמי לוי 5 יח",
+"price": {
+"price": 6.9
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 100,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1306,
+1307,
+1314,
+1323,
+1329,
+1330,
+1333,
+1378,
+1389
+],
+"department_id": 58,
+"group_id": 242,
+"sub_group_id": 205,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [],
+"gs": {
+"BrandName": "רמי לוי שיווק השקמה",
+"Net_Content": {
+"UOM": "יחידות",
+"text": "5 יחידות",
+"value": "5"
+}
+}
+},
+{
+"id": 328225,
+"barcode": 7290016865943,
+"name": "אטריות ביצים פטוצ'יני",
+"price": {
+"price": 11.8
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+290,
+331,
+412,
+1197,
+1198,
+1221,
+1225,
+1306,
+1314,
+1323,
+1329,
+1389,
+1401
+],
+"department_id": 55,
+"group_id": 230,
+"sub_group_id": 174,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1,
+16
+],
+"gs": {
+"BrandName": "אוריינט",
+"Net_Content": {
+"UOM": "גרם",
+"text": "400 גרם",
+"value": "400"
+}
+}
+},
+{
+"id": 427727,
+"barcode": 7290120870802,
+"name": "פתיתי ביצים ילד",
+"price": {
+"price": 14.7
+},
+"prop": {
+"unit": 0,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+290,
+306,
+331,
+411,
+412,
+1220,
+1221,
+1225,
+1306,
+1314,
+1323,
+1378,
+1401
+],
+"department_id": 55,
+"group_id": 230,
+"sub_group_id": 144,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+55
+],
+"gs": {
+"BrandName": "אוריינט",
+"Net_Content": {
+"UOM": "גרם",
+"text": "426 גרם",
+"value": "426"
+}
+}
+},
+{
+"id": 427728,
+"barcode": 7290120870796,
+"name": "פתיתי ביצים כוכ",
+"price": {
+"price": 14.7
+},
+"prop": {
+"unit": 0,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+179,
+306,
+331,
+412,
+1214,
+1225,
+1226,
+1306,
+1307,
+1314,
+1329,
+1332,
+1389,
+1401
+],
+"department_id": 55,
+"group_id": 230,
+"sub_group_id": 144,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+55
+],
+"gs": {
+"BrandName": "אוריינט",
+"Net_Content": {
+"UOM": "גרם",
+"text": "426 גרם",
+"value": "426"
+}
+}
+},
+{
+"id": 408143,
+"barcode": 7290118669395,
+"name": "תבנית פאי זכוכית לאפייה",
+"price": {
+"price": 29.9
+},
+"prop": {
+"unit": 0,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+331,
+1220,
+1226,
+1306,
+1307,
+1314,
+1323,
+1330,
+1332
+],
+"department_id": 59,
+"group_id": 283,
+"sub_group_id": 534,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [],
+"gs": {
+"BrandName": "",
+"Net_Content": null
+}
+},
+{
+"id": 300739,
+"barcode": 7290000189079,
+"name": "תבנית אלומניום 5יח ניקול",
+"price": {
+"price": 10
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+279,
+290,
+331,
+412,
+1198,
+1221,
+1306,
+1307,
+1314,
+1323,
+1329,
+1333,
+1389,
+1401
+],
+"department_id": 58,
+"group_id": 242,
+"sub_group_id": 205,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1
+],
+"gs": {
+"BrandName": "ניקול",
+"Net_Content": {
+"UOM": "יחידות",
+"text": "5 יחידות",
+"value": "5"
+}
+}
+},
+{
+"id": 417932,
+"barcode": 7290111347795,
+"name": "תבנית אלומניום 10 יח'",
+"price": {
+"price": 18.8
+},
+"prop": {
+"unit": 0,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+179,
+290,
+306,
+331,
+412,
+1197,
+1198,
+1214,
+1225,
+1306,
+1307,
+1314,
+1323,
+1330,
+1333,
+1401
+],
+"department_id": 58,
+"group_id": 242,
+"sub_group_id": 205,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [],
+"gs": {
+"BrandName": "ניקול",
+"Net_Content": {
+"UOM": "יחידות",
+"text": "10 יחידות",
+"value": "10"
+}
+}
+},
+{
+"id": 381163,
+"barcode": 7290116058979,
+"name": "תבניות אלומניום",
+"price": {
+"price": 36.9
+},
+"prop": {
+"unit": 0,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+125,
+179,
+279,
+290,
+306,
+331,
+411,
+1197,
+1198,
+1220,
+1221,
+1225,
+1226,
+1306,
+1314,
+1323,
+1329,
+1330,
+1332,
+1333,
+1378
+],
+"department_id": 58,
+"group_id": 242,
+"sub_group_id": 205,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [],
+"gs": {
+"BrandName": "",
+"Net_Content": {
+"UOM": "יחידות",
+"text": "20 יחדיות",
+"value": 20
+}
+}
+},
+{
+"id": 319623,
+"barcode": 7290108272574,
+"name": "תבנית אפייה מרובעת 2 יח'",
+"price": {
+"price": 5.9
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+331,
+411,
+412,
+1198,
+1214,
+1220,
+1221,
+1225,
+1306,
+1307,
+1314,
+1323,
+1330,
+1332,
+1333,
+1378,
+1389,
+1401
+],
+"department_id": 58,
+"group_id": 242,
+"sub_group_id": 205,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [],
+"gs": {
+"BrandName": "",
+"Net_Content": {
+"UOM": "יחידות",
+"text": "2 יחידות",
+"value": 2
+}
+}
+},
+{
+"id": 356183,
+"barcode": 7290017752648,
+"name": "אטריות ביצים דקות 400ג רמילוי",
+"price": {
+"price": 8
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1221,
+1225,
+1226,
+1306,
+1307,
+1314,
+1323,
+1330,
+1332,
+1333,
+1378,
+1389,
+1401
+],
+"department_id": 55,
+"group_id": 230,
+"sub_group_id": 174,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+16,
+24
+],
+"gs": {
+"BrandName": "רמי לוי שיווק השקמה",
+"Net_Content": {
+"UOM": "גרם",
+"text": "400 גרם",
+"value": "400"
+}
+}
+},
+{
+"id": 356184,
+"barcode": 7290017752631,
+"name": "אטריות ביצים רחבות 400ג רמילוי",
+"price": {
+"price": 8
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1221,
+1225,
+1226,
+1306,
+1307,
+1314,
+1323,
+1330,
+1332,
+1333,
+1378,
+1389,
+1401
+],
+"department_id": 55,
+"group_id": 230,
+"sub_group_id": 174,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+16,
+24
+],
+"gs": {
+"BrandName": "רמי לוי שיווק השקמה",
+"Net_Content": {
+"UOM": "גרם",
+"text": "400 גרם",
+"value": "400"
+}
+}
+},
+{
+"id": 319624,
+"barcode": 7290108272581,
+"name": "תבנית אפייה נייר אינגליש 2 יח'",
+"price": {
+"price": 4.9
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+412,
+1198,
+1214,
+1220,
+1225,
+1226,
+1307,
+1314,
+1323,
+1329,
+1332,
+1333,
+1389
+],
+"department_id": 58,
+"group_id": 242,
+"sub_group_id": 205,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [],
+"gs": {
+"BrandName": "",
+"Net_Content": {
+"UOM": "יחידות",
+"text": "2 יחידות",
+"value": 2
+}
+}
+},
+{
+"id": 355397,
+"barcode": 5566774569853,
+"name": "תבנית פיירקס 3 ליטר מכסה ירוק",
+"price": {
+"price": 39.9
+},
+"prop": {
+"unit": 0,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+331,
+1220,
+1221,
+1225,
+1226,
+1306,
+1314,
+1323,
+1330
+],
+"department_id": 59,
+"group_id": 283,
+"sub_group_id": 1065,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [],
+"gs": {
+"BrandName": "",
+"Net_Content": null
+}
+},
+{
+"id": 309782,
+"barcode": 7290015603188,
+"name": "איטריות ביצים מזרח ומערב 454 גרם",
+"price": {
+"price": 8.8
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 450,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+331,
+411,
+412,
+1197,
+1220,
+1221,
+1225,
+1226,
+1306,
+1314,
+1323,
+1332,
+1378,
+1389,
+1401
+],
+"department_id": 54,
+"group_id": 306,
+"sub_group_id": 1223,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+16,
+24
+],
+"gs": {
+"BrandName": "מזרח ומערב",
+"Net_Content": {
+"UOM": "גרם",
+"text": "454 גרם",
+"value": "454"
+}
+}
+},
+{
+"id": 248820,
+"barcode": 4260147890513,
+"name": "אטריות ביצים רצועות דקות 500 גר",
+"price": {
+"price": 9.8
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 510,
+"status": 2
+},
+"available_in": [
+82,
+179,
+331,
+1221,
+1306,
+1314,
+1329,
+1332,
+1378,
+1389
+],
+"department_id": 55,
+"group_id": 230,
+"sub_group_id": 174,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+16,
+11
+],
+"gs": {
+"BrandName": "אותנטי",
+"Net_Content": {
+"UOM": "גרם",
+"text": "500 גרם",
+"value": "500"
+}
+}
+},
+{
+"id": 4729,
+"barcode": 8076809514774,
+"name": "פסטה פפרדלה ביצים ברילה 250 גרם",
+"price": {
+"price": 18.2
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 288,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+331,
+411,
+1225,
+1306,
+1314,
+1329,
+1332,
+1333
+],
+"department_id": 55,
+"group_id": 230,
+"sub_group_id": 190,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+16,
+39
+],
+"gs": {
+"BrandName": "ברילה",
+"Net_Content": {
+"UOM": "גרם",
+"text": "250 גרם",
+"value": "250"
+}
+}
+},
+{
+"id": 337364,
+"barcode": 7290107280082,
+"name": "סנו סושי תבנית אלומיניום אינגליש 7 יח",
+"price": {
+"price": 6.8
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+279,
+290,
+306,
+331,
+412,
+1197,
+1214,
+1221,
+1225,
+1306,
+1314,
+1323,
+1330,
+1378,
+1389
+],
+"department_id": 58,
+"group_id": 242,
+"sub_group_id": 205,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [],
+"gs": {
+"BrandName": "סנו סושי",
+"Net_Content": {
+"UOM": "גרם,",
+"text": "88 גרם,",
+"value": "88"
+}
+}
+},
+{
+"id": 306140,
+"barcode": 7290108273694,
+"name": "תבנית אינגליש קייק רמי לוי 10 יח",
+"price": {
+"price": 7.9
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 100,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1306,
+1307,
+1314,
+1323,
+1329,
+1332,
+1333,
+1378,
+1389
+],
+"department_id": 58,
+"group_id": 242,
+"sub_group_id": 205,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [],
+"gs": {
+"BrandName": "רמי לוי שיווק השקמה",
+"Net_Content": {
+"UOM": "יחידות",
+"text": "10 יחידות",
+"value": "10"
+}
+}
+},
+{
+"id": 148591,
+"barcode": 7290000189505,
+"name": "תבנית אפיה מקרטון אינגליש ניקול 4 יחידות",
+"price": {
+"price": 10
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 134,
+"status": 2
+},
+"available_in": [
+82,
+290,
+306,
+331,
+412,
+1197,
+1198,
+1221,
+1226,
+1306,
+1314,
+1333,
+1389,
+1401
+],
+"department_id": 58,
+"group_id": 242,
+"sub_group_id": 205,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1
+],
+"gs": {
+"BrandName": "ניקול",
+"Net_Content": {
+"UOM": "יחידות",
+"text": "4 יחידות",
+"value": "4"
+}
+}
+},
+{
+"id": 300736,
+"barcode": 7290000189260,
+"name": "תבניות אלומניום 4יח ניקול",
+"price": {
+"price": 10
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 200,
+"status": 2
+},
+"available_in": [
+82,
+179,
+290,
+306,
+331,
+411,
+412,
+1198,
+1214,
+1226,
+1306,
+1307,
+1314,
+1323,
+1333,
+1378,
+1401
+],
+"department_id": 58,
+"group_id": 242,
+"sub_group_id": 205,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1
+],
+"gs": {
+"BrandName": "ניקול",
+"Net_Content": {
+"UOM": "יחידות",
+"text": "4 יחידות",
+"value": "4"
+}
+}
+},
+{
+"id": 410808,
+"barcode": 7290117383070,
+"name": "מאסטר שף אטריות ביצים עבות 340 גרם",
+"price": {
+"price": 7.5
+},
+"prop": {
+"unit": 0,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+179,
+331,
+1214,
+1220,
+1314,
+1330,
+1401
+],
+"department_id": 55,
+"group_id": 230,
+"sub_group_id": 174,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+6
+],
+"gs": {
+"BrandName": "מנה-מאסטר שף",
+"Net_Content": {
+"UOM": "גרם",
+"text": "340 גרם",
+"value": "340"
+}
+}
+},
+{
+"id": 426096,
+"barcode": 7290118427520,
+"name": "אסם נודלס אטריות ביצים רחבות 300 ג",
+"price": {
+"price": 11.9
+},
+"prop": {
+"unit": 0,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+331,
+1220,
+1221,
+1225,
+1226,
+1314,
+1323,
+1330,
+1401
+],
+"department_id": 55,
+"group_id": 230,
+"sub_group_id": 174,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+11
+],
+"gs": {
+"BrandName": "אסם",
+"Net_Content": {
+"UOM": "גרם",
+"text": "350 גרם",
+"value": "350"
+}
+}
+},
+{
+"id": 307348,
+"barcode": 7290108273748,
+"name": "תבנית חלה גדולה חגיגית רמי לוי 4 יחידות",
+"price": {
+"price": 9.9
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+279,
+306,
+331,
+411,
+412,
+1198,
+1220,
+1225,
+1306,
+1307,
+1314,
+1323,
+1329,
+1330,
+1333,
+1389
+],
+"department_id": 58,
+"group_id": 242,
+"sub_group_id": 205,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [],
+"gs": {
+"BrandName": "חגיגית\n",
+"Net_Content": {
+"UOM": "יחידות",
+"text": "4 יחידות",
+"value": "4"
+}
+}
+},
+{
+"id": 335177,
+"barcode": 7290016255812,
+"name": "מסיר אבנית 1ליטר רמי לוי",
+"price": {
+"price": 11.8
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+279,
+290,
+306,
+331,
+412,
+1214,
+1221,
+1226,
+1306,
+1307,
+1314,
+1323,
+1329,
+1332,
+1378,
+1401
+],
+"department_id": 59,
+"group_id": 245,
+"sub_group_id": 193,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [],
+"gs": {
+"BrandName": "רמי לוי",
+"Net_Content": {
+"UOM": "ליטר",
+"text": "1 ליטר",
+"value": "1"
+}
+}
+},
+{
+"id": 406976,
+"barcode": 7290118669845,
+"name": "תבניות אלומניום עבות עם ידיות",
+"price": {
+"price": 8.9
+},
+"prop": {
+"unit": 0,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+279,
+331,
+412,
+1220,
+1314,
+1401
+],
+"department_id": 58,
+"group_id": 242,
+"sub_group_id": 205,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [],
+"gs": {
+"BrandName": "",
+"Net_Content": null
+}
+},
+{
+"id": 410034,
+"barcode": 7290109923352,
+"name": "דורגול מסיר אבנית פי 7",
+"price": {
+"price": 26.6
+},
+"prop": {
+"unit": 0,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 392,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1214,
+1221,
+1226,
+1314,
+1323,
+1330,
+1389,
+1401
+],
+"department_id": 59,
+"group_id": 245,
+"sub_group_id": 27,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [],
+"gs": {
+"BrandName": "יעקבי",
+"Net_Content": {
+"UOM": "מל",
+"text": "750 מל",
+"value": "750"
+}
+}
+},
+{
+"id": 148589,
+"barcode": 7290000189482,
+"name": "תבניות נייר מלבניות 3יח ניקול",
+"price": {
+"price": 10
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 216,
+"status": 2
+},
+"available_in": [
+82,
+279,
+306,
+331,
+411,
+1198,
+1221,
+1225,
+1306,
+1307,
+1314,
+1323,
+1329,
+1378,
+1389,
+1401
+],
+"department_id": 58,
+"group_id": 242,
+"sub_group_id": 205,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1
+],
+"gs": {
+"BrandName": "ניקול",
+"Net_Content": {
+"UOM": "יחידות",
+"text": "3 יחידות",
+"value": "3"
+}
+}
+},
+{
+"id": 148590,
+"barcode": 7290000189499,
+"name": "תבניות נייר עגולות 2יח ניקול",
+"price": {
+"price": 10
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 110,
+"status": 2
+},
+"available_in": [
+82,
+290,
+306,
+331,
+412,
+1197,
+1198,
+1225,
+1307,
+1314,
+1323,
+1329,
+1333,
+1378,
+1389,
+1401
+],
+"department_id": 58,
+"group_id": 242,
+"sub_group_id": 205,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1
+],
+"gs": {
+"BrandName": "ניקול",
+"Net_Content": {
+"UOM": "יחידות",
+"text": "2 יחידות",
+"value": "2"
+}
+}
+},
+{
+"id": 6750,
+"barcode": 7290002053095,
+"name": "אטריות ביצים דקות מספר 10 אוריינט 200 גרם",
+"price": {
+"price": 7.4
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 202,
+"status": 2
+},
+"available_in": [
+82,
+279,
+331,
+1197,
+1198,
+1221,
+1225,
+1306,
+1307,
+1314,
+1389
+],
+"department_id": 55,
+"group_id": 230,
+"sub_group_id": 174,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1,
+16
+],
+"gs": {
+"BrandName": "אוריינט",
+"Net_Content": {
+"UOM": "גרם",
+"text": "200 גרם",
+"value": "200"
+}
+}
+},
+{
+"id": 5523,
+"barcode": 7290002053101,
+"name": "אטריות ביצים בינוניות מספר 12 אוריינט 200 גרם",
+"price": {
+"price": 7.4
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 206,
+"status": 2
+},
+"available_in": [
+179,
+331,
+1314,
+1323,
+1378,
+1401
+],
+"department_id": 55,
+"group_id": 230,
+"sub_group_id": 174,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+16
+],
+"gs": {
+"BrandName": "אוריינט",
+"Net_Content": {
+"UOM": "גרם",
+"text": "200 גרם",
+"value": "200"
+}
+}
+},
+{
+"id": 161617,
+"barcode": 7290002053088,
+"name": "אטריות ביצים דקיקות מספר 8 אוריינט 200 גרם",
+"price": {
+"price": 7.4
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 202,
+"status": 2
+},
+"available_in": [
+82,
+306,
+331,
+1197,
+1214,
+1221,
+1306,
+1314,
+1329,
+1378,
+1389,
+1401
+],
+"department_id": 55,
+"group_id": 230,
+"sub_group_id": 174,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1,
+16
+],
+"gs": {
+"BrandName": "אוריינט",
+"Net_Content": {
+"UOM": "גרם",
+"text": "200 גרם",
+"value": "200"
+}
+}
+},
+{
+"id": 334803,
+"barcode": 5201347160326,
+"name": "קלגון ג'ל למניעת אבנית 750 מ\"ל",
+"price": {
+"price": 22.9
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 904,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+331,
+411,
+412,
+1198,
+1214,
+1220,
+1225,
+1226,
+1306,
+1314,
+1330,
+1333,
+1378,
+1401
+],
+"department_id": 59,
+"group_id": 247,
+"sub_group_id": 141,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [],
+"gs": {
+"BrandName": "קלגון",
+"Net_Content": {
+"UOM": "מל",
+"text": "750 מל",
+"value": "750"
+}
+}
+},
+{
+"id": 358101,
+"barcode": 7290108353020,
+"name": "סנו סושי 4 תבניות אפייה מנייר",
+"price": {
+"price": 13.3
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+279,
+290,
+306,
+331,
+1221,
+1314,
+1330,
+1332,
+1378,
+1401
+],
+"department_id": 58,
+"group_id": 242,
+"sub_group_id": 205,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1
+],
+"gs": {
+"BrandName": "סנו סושי",
+"Net_Content": {
+"UOM": "יחידות",
+"text": "5 יחידות",
+"value": "5"
+}
+}
+},
+{
+"id": 358102,
+"barcode": 7290108353037,
+"name": "סנו סושי 4 תבניות אפייה עגולה",
+"price": {
+"price": 13.3
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+279,
+306,
+331,
+411,
+412,
+1197,
+1214,
+1221,
+1306,
+1307,
+1314,
+1323,
+1330,
+1332,
+1333,
+1389,
+1401
+],
+"department_id": 58,
+"group_id": 242,
+"sub_group_id": 205,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1
+],
+"gs": {
+"BrandName": "סנו סושי",
+"Net_Content": {
+"UOM": "יחידות",
+"text": "4 יחידות",
+"value": "4"
+}
+}
+},
+{
+"id": 364079,
+"barcode": 835811000396,
+"name": "נייר אפייה לתבנית מאורכת 30 יח",
+"price": {
+"price": 8.6
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 0,
+"status": 2
+},
+"available_in": [
+82,
+331,
+1221,
+1225,
+1306,
+1307,
+1314,
+1333,
+1401
+],
+"department_id": 58,
+"group_id": 242,
+"sub_group_id": 546,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [],
+"gs": {
+"BrandName": "הנמל ",
+"Net_Content": {
+"UOM": "יחידות",
+"text": "30 יחידות",
+"value": "30"
+}
+}
+},
+{
+"id": 49909,
+"barcode": 7290000197883,
+"name": "תבניות אלומיניום גדולות ניקול 5 יחידות",
+"price": {
+"price": 10
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 145,
+"status": 2
+},
+"available_in": [
+82,
+279,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1225,
+1226,
+1306,
+1307,
+1314,
+1329,
+1330,
+1333
+],
+"department_id": 58,
+"group_id": 242,
+"sub_group_id": 205,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1
+],
+"gs": {
+"BrandName": "ניקול",
+"Net_Content": {
+"UOM": "יחידות",
+"text": "5 יחידות",
+"value": "5"
+}
+}
+}
+]
+}

@@ -1,0 +1,60 @@
+/* settings-r1 v2: account avatar + menu (M3 Expressive, RTL by logical properties, 48dp targets). */
+.btn.acct-btn { --h: 48px; inline-size: 48px; padding: 0; display: inline-grid; place-items: center; }
+.acct-av { --av-size: 32px; inline-size: var(--av-size); block-size: var(--av-size); border-radius: 50%; display: inline-grid; place-items: center; overflow: hidden; flex: none;
+  /* colour from the name: the same hue in both themes, tone 32 (light) / 78 (dark) keeps the initial >= 4.5:1 */
+  background: hsl(var(--av-h, 210) 45% 32%); color: #fff; font: 500 16px/1 var(--md-ref-typeface-brand, inherit); }
+.acct-av.anon { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+.acct-av img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.acct-ini { font-size: calc(var(--av-size) * .5); font-weight: 600; }
+[data-theme="dark"] .acct-av:not(.anon) { background: hsl(var(--av-h, 210) 50% 78%); color: #0b0f11; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .acct-av:not(.anon) { background: hsl(var(--av-h, 210) 50% 78%); color: #0b0f11; } }
+.acct-btn[aria-expanded="true"] .acct-av { box-shadow: 0 0 0 2px var(--md-sys-color-surface), 0 0 0 4px var(--md-sys-color-primary); }
+.menu.acct-menu { min-inline-size: 264px; max-inline-size: min(320px, calc(100vw - 16px)); }
+.acct-head { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px 10px; }
+.acct-name { font: var(--md-sys-typescale-title-small); color: var(--md-sys-color-on-surface); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acct-sub { font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant); }
+.acct-menu .menu-sep[data-item] { margin-block: 6px; }
+/* r3: «מראה» = sun/moon segmented switch row (label at the start = right in RTL, the pill at the end = left); the whole row is the control */
+.acct-sw-row { display: flex; align-items: center; gap: 12px; inline-size: 100%; min-block-size: 56px; border: 0; background: transparent; color: var(--md-sys-color-on-surface);
+  padding-inline: 12px; border-radius: var(--md-sys-shape-corner-medium, 12px); text-align: start; cursor: pointer; font: var(--md-sys-typescale-body-large); }
+.acct-sw-l { flex: 1; min-inline-size: 0; }
+.acct-sw-row:focus-visible { outline: 3px solid var(--md-sys-color-secondary); outline-offset: -3px; }
+.sunmoon { position: relative; flex: none; box-sizing: border-box; inline-size: 84px; block-size: 44px; border-radius: 22px; display: flex; align-items: center;
+  padding: 4px; background: var(--md-sys-color-surface-container-lowest); box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant); }
+.sm-knob { position: absolute; inset-block-start: 4px; inset-inline-start: 5px; inline-size: 36px; block-size: 36px; border-radius: 50%;
+  background: var(--md-sys-color-primary); transition: inset-inline-start 200ms cubic-bezier(0.2, 0, 0, 1); }
+.sunmoon.dark .sm-knob { inset-inline-start: 43px; }
+.sm-ic { position: relative; z-index: 1; flex: 1; display: grid; place-items: center; block-size: 36px; color: var(--md-sys-color-on-surface-variant); transition: color 200ms; }
+.sm-ic svg { display: block; }
+.sm-ic.sel { color: var(--md-sys-color-on-primary); }
+@media (prefers-reduced-motion: reduce) { .sm-knob, .sm-ic { transition: none; } }
+/* push-r1: «התראות» = M3 switch row (same as settings-r2's switch; the thumb grows and shows a check when on) + a note line under it */
+.m3-switch { flex: none; box-sizing: border-box; inline-size: 52px; block-size: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: flex-start;
+  padding-inline: 6px; background: var(--md-sys-color-surface-container-highest); box-shadow: inset 0 0 0 2px var(--md-sys-color-outline); transition: background 120ms, box-shadow 120ms; }
+.m3-switch-thumb { display: grid; place-items: center; inline-size: 16px; block-size: 16px; border-radius: 50%; background: var(--md-sys-color-outline);
+  transition: inline-size 120ms, block-size 120ms, background 120ms; }
+.acct-sw-row.on .m3-switch { justify-content: flex-end; padding-inline: 4px; background: var(--md-sys-color-primary); box-shadow: none; }
+.acct-sw-row.on .m3-switch-thumb { inline-size: 24px; block-size: 24px; background: var(--md-sys-color-on-primary); color: var(--md-sys-color-on-primary-container); }
+.acct-sw-row.on .m3-switch-thumb .md-icon { color: var(--md-sys-color-primary); }
+.acct-sw-row:not([aria-disabled="true"]):active .m3-switch-thumb { inline-size: 28px; block-size: 28px; }
+.acct-sw-row[aria-busy="true"] { cursor: progress; opacity: 0.7; }
+/* push-r1.1: blocked (permission denied) = M3 disabled: 38% content, no state layer (the row drops .state), no press growth, no pointer */
+.acct-sw-row[aria-disabled="true"] { cursor: default; }
+.acct-sw-row[aria-disabled="true"] .m3-switch, .acct-sw-row[aria-disabled="true"] .acct-sw-l { opacity: .38; }
+/* the status line (always) + the error line (only when set); wrapped inside the menu width (the long hint must not widen it at 384px) */
+.acct-sw-note { display: block; box-sizing: border-box; contain: inline-size; max-inline-size: 32ch; padding: 0 12px 8px;
+  font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant); overflow-wrap: anywhere; }
+.acct-sw-err { color: var(--md-sys-color-error); }
+.acct-sw-err:empty { padding: 0; margin: 0; }
+@media (prefers-reduced-motion: reduce) { .m3-switch, .m3-switch-thumb { transition: none; } }
+.acct-menu .menu-item { min-block-size: 48px; }
+.sheet.acct-ios { display: flex; flex-direction: column; gap: 16px; }
+.acct-ios-t { font: var(--md-sys-typescale-headline-small); margin: 0; padding-inline-end: 48px; }
+.acct-ios .icon-btn.sheet-close { --h: 48px; }
+.acct-ios .pwa-ios-steps { margin: 0; }
+.acct-hint { margin: 0; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant); }
+.acct-err { display: flex; align-items: center; gap: 6px; margin-block-start: 12px; color: var(--md-sys-color-error); }
+@media (min-width: 840px) {
+  .sheet.acct-ios { inset: 0; margin: auto; inline-size: min(480px, calc(100vw - 48px)); block-size: fit-content; border-radius: var(--md-sys-shape-corner-extra-large); padding: 8px 24px 24px; }
+  .acct-ios .sheet-handle { visibility: hidden; }
+}

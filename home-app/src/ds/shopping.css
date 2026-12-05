@@ -1,0 +1,90 @@
+/* קניות screen (shopping package). Mobile first (390 px), RTL (logical properties), M3 Expressive tokens only. */
+.shop-page { gap: 20px; }
+.shop-add { display: flex; gap: 8px; align-items: flex-start; }
+.shop-add .tf { flex: 1; min-inline-size: 0; }
+.shop-add-btn { block-size: 56px; flex: none; }
+.shop-sec { display: flex; flex-direction: column; gap: 8px; }
+.shop-count { font-weight: 400; color: var(--md-sys-color-on-surface-variant); }
+.shop-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.shop-row { position: relative; display: flex; align-items: center; border-radius: var(--md-sys-shape-corner-medium); background: var(--md-sys-color-surface-container); }
+.shop-row:first-child { border-start-start-radius: var(--md-sys-shape-corner-large); border-start-end-radius: var(--md-sys-shape-corner-large); }
+.shop-row:last-child { border-end-start-radius: var(--md-sys-shape-corner-large); border-end-end-radius: var(--md-sys-shape-corner-large); }
+.shop-tap { flex: 1; min-inline-size: 0; display: flex; align-items: center; gap: 14px; min-block-size: 56px; padding: 8px 16px; padding-inline-end: 4px; border: 0;
+  background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; border-radius: inherit; }
+.shop-tap:disabled { cursor: default; }
+.shop-box { --icon-size: 24px; color: var(--md-sys-color-primary); flex: none; }
+.shop-txt { flex: 1; min-inline-size: 0; display: flex; flex-direction: column; gap: 2px; }
+.shop-name { font: var(--md-sys-typescale-body-large); color: var(--md-sys-color-on-surface); overflow-wrap: anywhere; }
+.shop-qty { color: var(--md-sys-color-on-surface-variant); font-variant-numeric: tabular-nums; }
+.shop-src { flex: none; padding: 2px 8px; border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-surface-container-highest); }
+.shop-del { flex: none; margin-inline-end: 4px; color: var(--md-sys-color-on-surface-variant); }
+.shop-del:hover, .shop-del:focus-visible { color: var(--md-sys-color-error); }
+.shop-row.checked { background: var(--md-sys-color-surface-container-low); }
+.shop-row.checked .shop-name { text-decoration: line-through; color: var(--md-sys-color-on-surface-variant); }
+.shop-row.checked .shop-box { color: var(--md-sys-color-on-surface-variant); }
+.shop-row.checked .shop-txt { opacity: .72; }
+.shop-empty { padding-block: 24px; gap: 8px; }
+.shop-empty .md-icon { color: var(--md-sys-color-primary); }
+.shop-more { align-self: center; }
+.shop-cmp-card { display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
+.shop-cmp-row { flex-wrap: nowrap; align-items: flex-start; }
+.shop-cmp-row > .md-icon { color: var(--md-sys-color-primary); flex: none; }
+.shop-cmp-row p { margin: 0; }
+.shop-cmp-btn { align-self: flex-start; }
+.shop-cmp-run { display: flex; flex-direction: column; gap: 6px; }
+.shop-results { display: flex; flex-direction: column; gap: 16px; }
+.shop-best { display: flex; flex-direction: column; gap: 2px; margin: 0; }
+.shop-best p { margin: 0; display: flex; align-items: center; gap: 6px; }
+.shop-best .md-icon { color: var(--md-sys-color-tertiary); }
+.shop-save { font: var(--md-sys-typescale-body-large); color: var(--md-sys-color-on-surface-variant); }
+.shop-sites { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@media (min-width: 840px) { .shop-sites { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.shop-site { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.shop-site.best { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+.shop-site.best .c-variant { color: inherit; opacity: .85; }
+.shop-site-head { display: flex; align-items: center; gap: 8px; }
+.shop-site-head h4 { margin: 0; }
+.shop-site-total { font: var(--md-sys-typescale-headline-medium); font-weight: 600; }
+.shop-site-cov, .shop-site-note { margin: 0; }
+.shop-cart-btn { align-self: flex-start; }
+.shop-links { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+a.shop-link { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+.shop-sh-pending { display: flex; flex-direction: column; gap: 8px; }
+.shop-sh-note { margin: 0; }
+.shop-differs, .shop-tocheck, .shop-subst, .shop-missing { display: flex; flex-direction: column; gap: 6px; }
+.shop-differs h3, .shop-tocheck h3, .shop-subst h3, .shop-missing h3, .shop-differs p, .shop-tocheck p { margin: 0; }
+.shop-subst .shop-chk, .shop-missing .shop-chk { background: var(--md-sys-color-surface-container); color: var(--md-sys-color-on-surface); }
+.shop-dif-list, .shop-chk-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.shop-dif { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-radius: var(--md-sys-shape-corner-medium); background: var(--md-sys-color-surface-container); }
+.shop-dif-name { font: var(--md-sys-typescale-body-large); }
+.shop-dif-prices { display: flex; flex-wrap: wrap; gap: 4px 14px; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant); }
+.shop-dif-p.best { color: var(--md-sys-color-on-surface); font-weight: 600; }
+.shop-chk { display: flex; gap: 8px; align-items: flex-start; padding: 8px 14px; border-radius: var(--md-sys-shape-corner-medium); background: var(--md-sys-color-warning-container, var(--md-sys-color-surface-container));
+  color: var(--md-sys-color-on-warning-container, var(--md-sys-color-on-surface)); }
+.shop-foot { margin: 0; }
+.shop-rec { display: flex; gap: 6px; align-items: flex-start; margin: 0; }
+.shop-rec .md-icon { color: var(--md-sys-color-tertiary); flex: none; }
+.shop-stale { display: flex; gap: 6px; align-items: center; margin: 0; color: var(--md-sys-color-on-surface-variant); }
+.shop-site.off { background: var(--md-sys-color-surface-container-low); }
+.shop-sh { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.shop-sh > .btn { align-self: flex-start; }
+.shop-items { border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface-container); padding: 4px 14px; }
+.shop-items > summary { cursor: pointer; min-block-size: 48px; display: flex; align-items: center; }
+.shop-it-list { list-style: none; margin: 0; padding: 0 0 10px; display: flex; flex-direction: column; gap: 10px; }
+/* shopping-r3.1: a CLOSED <details> keeps its body laid out in Chrome (::details-content is only content-visibility:hidden), so the per-product
+   list sat past its 56 px box and past the page end (בודק: "rows behind the nav / past the scroll height"). Closed = no layout box at all. */
+.shop-items:not([open]) > :not(summary) { display: none; }
+.shop-it { display: flex; flex-direction: column; gap: 2px; }
+.shop-it-name { font: var(--md-sys-typescale-body-large); }
+.shop-it-cells { display: flex; flex-wrap: wrap; gap: 2px 14px; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant); }
+.shop-cell.missing { opacity: .7; }
+/* loading skeleton (same look as the calendar's .cal-skel) */
+.shop-page[aria-busy="true"] { display: flex; flex-direction: column; gap: 8px; }
+.shop-page .sk { border-radius: 12px; background: linear-gradient(90deg, var(--md-sys-color-surface-container) 0%, var(--md-sys-color-surface-container-highest) 50%, var(--md-sys-color-surface-container) 100%);
+  background-size: 200% 100%; animation: shop-sk 1.4s ease-in-out infinite; }
+.shop-page .sk-h { inline-size: 40%; block-size: 24px; margin-block-end: 8px; }
+.shop-page .sk-row { block-size: 56px; }
+@keyframes shop-sk { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) { .shop-page .sk { animation: none; } }
+.shop-cool .num, .shop-cmp-btn .num { font-variant-numeric: tabular-nums; }
+.shop-sh-elsewhere { display: flex; align-items: center; gap: 6px; margin-block-start: 8px; }

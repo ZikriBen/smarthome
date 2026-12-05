@@ -1,0 +1,34 @@
+/* hidur-shabbat-fe-r2: Friday-template editor (UI-PLAN r2 §3; mock css/shabbat.css «template editor»). Logical properties only (RTL). */
+.ed-screen { position: fixed; inset: 0; z-index: 30; overflow: auto; background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); --bottom-ui: 0px; overscroll-behavior: contain; }
+.ed-top { background: var(--md-sys-color-surface); }
+.ed-top .ed-save { flex: none; margin-inline-end: 8px; }
+.ed-page { display: flex; flex-direction: column; gap: 16px; padding: 8px 16px 120px; max-inline-size: 720px; margin-inline: auto; }
+.ed-page > .ed-info { margin: 0; }   /* .ed-info itself: shabbat.css (shared with the Friday empty state) */
+.ed-conflict { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.ed-conflict > .status { align-self: stretch; }
+.ed-empty { display: flex; gap: 12px; align-items: center; margin: 0; padding: 16px; border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface-container); font: var(--md-sys-typescale-body-large); }
+.ed-empty .md-icon { color: var(--md-sys-color-primary); flex: none; }
+.ed-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.ed-row { display: flex; align-items: center; min-block-size: 56px; padding-inline: 0 4px; background: var(--md-sys-color-surface-container); border-radius: var(--md-sys-shape-corner-extra-small); }
+.ed-list > .ed-row:first-child { border-start-start-radius: var(--md-sys-shape-corner-large); border-start-end-radius: var(--md-sys-shape-corner-large); }
+.ed-list > .ed-row:last-child { border-end-start-radius: var(--md-sys-shape-corner-large); border-end-end-radius: var(--md-sys-shape-corner-large); }
+.ed-row .icon-btn { --h: 48px; min-inline-size: 48px; min-block-size: 48px; color: var(--md-sys-color-on-surface-variant); flex: none; }
+.ed-handle { cursor: grab; touch-action: none; }
+.ed-handle[aria-pressed="true"] { color: var(--md-sys-color-primary) !important; }
+.ed-num { inline-size: 22px; text-align: center; font: var(--md-sys-typescale-label-medium); color: var(--md-sys-color-on-surface-variant); flex: none; font-variant-numeric: tabular-nums; }
+.ed-txt { flex: 1; min-inline-size: 0; min-block-size: 56px; font: var(--md-sys-typescale-body-large); padding-block: 14px; padding-inline: 4px 8px; border: 0; background: none; text-align: start; color: var(--md-sys-color-on-surface); cursor: text; overflow-wrap: anywhere; }
+.ed-txt:focus-visible { outline: 2px solid var(--md-sys-color-primary); outline-offset: -2px; border-radius: var(--md-sys-shape-corner-small); }
+.ed-row.drag { position: relative; z-index: 2; background: var(--md-sys-color-surface-container-highest); box-shadow: var(--md-sys-elevation-3); border-radius: var(--md-sys-shape-corner-large) !important; transform: translateY(-2px) scale(1.01); transition: transform var(--md-sys-motion-duration-short4, 200ms) ease; }
+.ed-row.drag .ed-handle { color: var(--md-sys-color-primary); cursor: grabbing; }
+.ed-row.renaming { background: var(--md-sys-color-surface-container-high); padding-block: 6px; padding-inline: 8px 4px; gap: 4px; align-items: flex-start; }
+.ed-row.renaming .tf { flex: 1; min-inline-size: 0; }
+.ed-row.renaming .tf-box { box-shadow: inset 0 0 0 2px var(--md-sys-color-primary); background: var(--md-sys-color-surface); }
+.ed-row.renaming .tf.error .tf-box { box-shadow: inset 0 0 0 2px var(--md-sys-color-error); }
+.ed-row.renaming .icon-btn { margin-block-start: 4px; }
+.ed-add { display: flex; gap: 8px; align-items: flex-start; }
+.ed-add .tf { flex: 1; min-inline-size: 0; }
+.ed-add .ed-add-btn { block-size: 56px; min-inline-size: 56px; }
+.ed-foot { margin: 0; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant); padding-inline: 4px; }
+.ed-dirty { display: inline-flex; align-items: center; gap: 6px; }
+.ed-dirty::before { content: ''; inline-size: 8px; block-size: 8px; border-radius: 4px; background: var(--md-sys-color-tertiary); }
+@media (prefers-reduced-motion: reduce) { .ed-row.drag { transform: none; transition: none; } }

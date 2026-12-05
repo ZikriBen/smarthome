@@ -1,0 +1,560 @@
+{
+"data": [
+{
+"id": 10147,
+"barcode": 7290000048185,
+"name": "גבינה לבנה תנובה 5% שומן 250 גרם",
+"price": {
+"price": 5.8
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 260,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1306,
+1307,
+1314,
+1323,
+1330,
+1332,
+1333,
+1378,
+1389
+],
+"department_id": 50,
+"group_id": 202,
+"sub_group_id": 394,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+19,
+49
+],
+"gs": {
+"BrandName": "תנובה",
+"Net_Content": {
+"UOM": "גרם",
+"text": "250 גרם",
+"value": "250"
+}
+}
+},
+{
+"id": 10148,
+"barcode": 7290000048192,
+"name": "גבינה לבנה תנובה 9% שומן 250 גרם",
+"price": {
+"price": 5.8
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 262,
+"status": 2
+},
+"available_in": [
+82,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1220,
+1221,
+1225,
+1307,
+1314,
+1323,
+1329,
+1330,
+1332,
+1333,
+1378,
+1389
+],
+"department_id": 50,
+"group_id": 202,
+"sub_group_id": 394,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+19,
+49
+],
+"gs": {
+"BrandName": "תנובה",
+"Net_Content": {
+"UOM": "גרם",
+"text": "250 גרם",
+"value": "250"
+}
+}
+},
+{
+"id": 152050,
+"barcode": 7290102393268,
+"name": "גבינה לבנה 5% טרה 750 גרם",
+"price": {
+"price": 17.6
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 770,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+412,
+1214,
+1221,
+1226,
+1306,
+1314,
+1323,
+1329,
+1332,
+1333,
+1378,
+1389
+],
+"department_id": 50,
+"group_id": 202,
+"sub_group_id": 394,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1
+],
+"gs": {
+"BrandName": "טרה",
+"Net_Content": {
+"UOM": "מל",
+"text": "750 מל",
+"value": "750"
+}
+}
+},
+{
+"id": 2043,
+"barcode": 7290002107491,
+"name": "גבינה לבנה מחלב עיזים למריחה 5% משק צוריאל 250 גרם",
+"price": {
+"price": 21.3
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 280,
+"status": 2
+},
+"available_in": [
+82,
+179,
+290,
+306,
+331,
+412,
+1197,
+1214,
+1221,
+1225,
+1306,
+1314,
+1323,
+1329,
+1333,
+1389,
+1401
+],
+"department_id": 50,
+"group_id": 202,
+"sub_group_id": 69,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+19,
+23
+],
+"gs": {
+"BrandName": "משק צוריאל",
+"Net_Content": {
+"UOM": "גרם",
+"text": "250 גרם",
+"value": "250"
+}
+}
+},
+{
+"id": 31164,
+"barcode": 7290002868996,
+"name": "גבינת קוטג' מועשר 5% טרה 250 גרם",
+"price": {
+"price": 6.2
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 265,
+"status": 2
+},
+"available_in": [
+279,
+290,
+306,
+331,
+412,
+1198,
+1214,
+1220,
+1221,
+1225,
+1306,
+1314,
+1323,
+1329,
+1330,
+1333,
+1378,
+1389
+],
+"department_id": 50,
+"group_id": 202,
+"sub_group_id": 394,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1
+],
+"gs": {
+"BrandName": "טרה",
+"Net_Content": {
+"UOM": "גרם",
+"text": "250 גרם",
+"value": "250"
+}
+}
+},
+{
+"id": 261851,
+"barcode": 7290000057118,
+"name": "גבינה צהובה עמק 28% שומן 400 גרם ואקום",
+"price": {
+"price": 26.1
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 400,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1198,
+1214,
+1220,
+1221,
+1225,
+1226,
+1306,
+1307,
+1314,
+1323,
+1329,
+1330,
+1332,
+1333,
+1389,
+1401
+],
+"department_id": 50,
+"group_id": 202,
+"sub_group_id": 339,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1,
+10,
+16,
+19,
+49
+],
+"gs": {
+"BrandName": "עמק",
+"Net_Content": {
+"UOM": "גרם",
+"text": "400 גרם",
+"value": "400"
+}
+}
+},
+{
+"id": 1377,
+"barcode": 7290000474540,
+"name": "טוב טעם גבינה לבנה 3% טרה 250 גרם",
+"price": {
+"price": 15.3
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 260,
+"status": 2
+},
+"available_in": [
+290,
+306,
+331,
+411,
+412,
+1198,
+1214,
+1225,
+1226,
+1314,
+1329,
+1330,
+1333,
+1378,
+1389
+],
+"department_id": 50,
+"group_id": 202,
+"sub_group_id": 394,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1
+],
+"gs": {
+"BrandName": "טרה",
+"Net_Content": {
+"UOM": "גרם",
+"text": "250 גרם",
+"value": "250"
+}
+}
+},
+{
+"id": 92227,
+"barcode": 7290004122683,
+"name": "גבינה צהובה אצבעות עמק 28% שומן 172 גרם",
+"price": {
+"price": 15.3
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 208,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1221,
+1225,
+1226,
+1306,
+1307,
+1314,
+1323,
+1329,
+1330,
+1332,
+1333,
+1378,
+1389,
+1401
+],
+"department_id": 50,
+"group_id": 202,
+"sub_group_id": 339,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+1,
+10,
+16,
+19,
+49
+],
+"gs": {
+"BrandName": "עמק",
+"Net_Content": {
+"UOM": "גרם,",
+"text": "172 גרם,",
+"value": "172"
+}
+}
+},
+{
+"id": 46728,
+"barcode": 7290004125776,
+"name": "גבינה צהובה עמק 28% שומן 400 גרם",
+"price": {
+"price": 33.3
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 422,
+"status": 2
+},
+"available_in": [
+82,
+179,
+279,
+290,
+306,
+331,
+411,
+412,
+1197,
+1198,
+1214,
+1225,
+1226,
+1306,
+1307,
+1314,
+1323,
+1329,
+1332,
+1333,
+1378,
+1389,
+1401
+],
+"department_id": 50,
+"group_id": 202,
+"sub_group_id": 339,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+16,
+49
+],
+"gs": {
+"BrandName": "עמק",
+"Net_Content": {
+"UOM": "גרם",
+"text": "400 גרם",
+"value": "400"
+}
+}
+},
+{
+"id": 90803,
+"barcode": 7290011499129,
+"name": "גבינה בולגרית מעודנת קוביות קטנות 5% גד 200 גרם",
+"price": {
+"price": 26.4
+},
+"prop": {
+"unit": null,
+"sw_shakil": 0,
+"by_kilo": 0,
+"by_kilo_content": 616,
+"status": 2
+},
+"available_in": [
+82,
+179,
+290,
+331,
+1197,
+1198,
+1214,
+1220,
+1221,
+1225,
+1307,
+1314,
+1323,
+1329,
+1330,
+1332,
+1378,
+1389
+],
+"department_id": 50,
+"group_id": 202,
+"sub_group_id": 69,
+"multiplication": 1,
+"site_id": 1,
+"sale": [],
+"kashruts": [
+21
+],
+"gs": {
+"BrandName": "גד",
+"Net_Content": {
+"UOM": "גרם",
+"text": "200 גרם",
+"value": "200"
+}
+}
+}
+]
+}

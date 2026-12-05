@@ -1,0 +1,82 @@
+/* הוצאות screen (expenses package). Mobile first (390 px), RTL, M3 Expressive tokens only. */
+.exp-page { gap: 20px; }
+.exp-example { margin-inline: 16px; }
+.exp-month { gap: 4px; align-items: center; }
+.exp-month-name { text-align: center; }
+.exp-hero { align-items: flex-start; }
+.exp-total { font: var(--md-sys-typescale-display-medium); font-weight: 600; line-height: 1.1; }
+.exp-total.exp-nodata { font: var(--md-sys-typescale-headline-small); }
+.exp-cov { gap: 6px; flex-wrap: wrap; }
+.exp-hero .inline-status { background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); }
+.exp-hero .inline-status.role-warning { background: var(--md-sys-color-warning-container); color: var(--md-sys-color-on-warning-container); }
+.exp-formula { opacity: .9; }
+.exp-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.exp-fig { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface-container); min-inline-size: 0; }
+.exp-fig .kpi-label { gap: 6px; font: var(--md-sys-typescale-label-medium); }
+.exp-fig-v { font: var(--md-sys-typescale-title-large); color: var(--md-sys-color-on-surface); }
+@media (max-width: 599px) { .exp-figs { grid-template-columns: minmax(0, 1fr); } .exp-fig { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; }
+  .exp-fig > .t-body-s { grid-column: 1 / -1; } }
+.exp-actions { gap: 8px 12px; flex-wrap: wrap; align-items: center; }
+.exp-fetch-wrap { display: inline-flex; align-items: center; gap: 8px; }
+.exp-fetch-note { flex-basis: 100%; margin: 0; }
+.exp-pending-tag { background: var(--md-sys-color-warning-container); color: var(--md-sys-color-on-warning-container); }
+/* charts */
+.exp-bars { --plot: 1; --lab: 22px; position: relative; margin: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; block-size: 196px; }
+.exp-bar { display: grid; grid-template-rows: auto 1fr auto; gap: 4px; justify-items: center; min-inline-size: 0; padding: 4px 0 0; border: 0; background: none; color: inherit;
+  font: inherit; cursor: pointer; border-radius: var(--md-sys-shape-corner-small); }
+.exp-bar-v { font: var(--md-sys-typescale-label-small); color: var(--md-sys-color-on-surface-variant); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.exp-bar-col { inline-size: 100%; max-inline-size: 36px; display: flex; align-items: flex-end; }
+.exp-bar-col > span { display: block; inline-size: 100%; border-radius: var(--md-sys-shape-corner-small) var(--md-sys-shape-corner-small) 2px 2px; background: var(--md-sys-color-secondary-container); }
+.exp-bar.cur .exp-bar-col > span { background: repeating-linear-gradient(135deg, var(--md-sys-color-secondary-container) 0 6px, var(--md-sys-color-surface-container-highest) 6px 10px); }
+.exp-bar.sel .exp-bar-col > span { background: var(--md-sys-color-primary); }
+.exp-bar.sel .exp-bar-v, .exp-bar.sel .exp-bar-l { color: var(--md-sys-color-primary); font-weight: 700; }
+.exp-bar.nodata .exp-bar-col > span { background: none; box-shadow: inset 0 0 0 1.5px var(--md-sys-color-outline-variant); border-style: dashed; opacity: .7; }
+.exp-bar-l { font: var(--md-sys-typescale-label-small); color: var(--md-sys-color-on-surface-variant); white-space: nowrap; }
+@media (max-width: 599px) { .exp-bar .exp-bar-v { visibility: hidden; } .exp-bars { gap: 3px; } }   /* phones: the hero shows the selected month; values in the aria-label */
+@media (min-width: 600px) { .exp-bar-l, .exp-bar-v { font: var(--md-sys-typescale-label-medium); } }
+.exp-src .exp-bar { grid-template-rows: 1fr auto; }
+.exp-src .stack-col { flex-direction: column; justify-content: flex-end; gap: 2px; }
+.exp-src .stack-col > .chk { background: var(--md-sys-color-primary); border-radius: 2px; }
+.exp-src .stack-col > .cre { background: var(--md-sys-color-tertiary); }
+/* §7.3 3rd segment (card_not_itemized, only when > 0): neutral, hatched so it reads apart from both sources without a 3rd hue */
+.exp-src .stack-col > .cni { background: repeating-linear-gradient(135deg, var(--md-sys-color-outline) 0 3px, var(--md-sys-color-surface-container-highest) 3px 6px); }
+.exp-src .exp-bar:not(.sel) .stack-col > span:not(.nd) { opacity: .7; }
+.exp-src .stack-col > .nd { background: none; box-shadow: inset 0 0 0 1.5px var(--md-sys-color-outline-variant); opacity: .7; }
+.exp-legend { display: inline-flex; align-items: center; gap: 6px; color: var(--md-sys-color-on-surface-variant); }
+.exp-dot { inline-size: 10px; block-size: 10px; border-radius: 50%; display: inline-block; margin-inline-start: 6px; }
+.exp-dot.chk { background: var(--md-sys-color-primary); } .exp-dot.cre { background: var(--md-sys-color-tertiary); }
+.exp-dot.cni { background: repeating-linear-gradient(135deg, var(--md-sys-color-outline) 0 2px, var(--md-sys-color-surface-container-highest) 2px 4px); }
+.exp-legend { flex-wrap: wrap; justify-content: flex-end; }
+/* transactions */
+.exp-tx .seg { align-self: flex-start; }
+.exp-day { display: flex; flex-direction: column; gap: 6px; }
+.exp-day-h { margin: 6px 4px 0; }
+.exp-tx-name { margin-inline-end: 6px; }
+.exp-kind { margin-inline-end: 6px; }
+.exp-acc-sup { display: flex; flex-direction: column; white-space: normal; }
+.exp-amt { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font: var(--md-sys-typescale-title-small); white-space: nowrap; }
+.exp-amt.in { color: var(--md-sys-color-success); }
+.exp-amt.excl > bdi { opacity: .6; text-decoration: none; }
+.exp-hidden-note { display: flex; align-items: center; gap: 6px; margin: 0; }
+.exp-more { align-self: center; }
+.exp-missing { color: var(--md-sys-color-warning); }
+.exp-status .section-head .inline-status { white-space: nowrap; }
+/* OTP card (mock only) */
+.exp-otp { display: flex; flex-direction: column; gap: 12px; border-radius: var(--md-sys-shape-corner-extra-large); padding: 16px 18px; background: var(--md-sys-color-surface-container-high); }
+.exp-otp-head { display: flex; gap: 12px; align-items: flex-start; }
+.exp-otp-head > .md-icon { color: var(--md-sys-color-primary); margin-block-start: 2px; }
+.exp-otp-head p { margin: 2px 0 0; }
+.exp-otp-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: end; }
+.exp-otp-field { display: flex; flex-direction: column; gap: 4px; }
+.exp-otp-input { block-size: 56px; padding: 0 16px; border-radius: var(--md-sys-shape-corner-small); border: 1px solid var(--md-sys-color-outline); background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface); font: var(--md-sys-typescale-headline-small); letter-spacing: .35em; text-align: center; inline-size: 100%; }
+.exp-otp-input:focus { outline: 2px solid var(--md-sys-color-primary); outline-offset: -1px; border-color: transparent; }
+.exp-otp-input[aria-invalid="true"] { border-color: var(--md-sys-color-error); }
+.exp-otp-input:disabled { opacity: .5; }
+.exp-otp-send { block-size: 56px; }
+.exp-otp-timer { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; margin: 0; color: var(--md-sys-color-on-surface-variant); }
+.exp-otp-timer.soon { color: var(--md-sys-color-error); }
+@media (max-width: 399px) { .exp-otp-form { grid-template-columns: minmax(0, 1fr); } .exp-otp-send { inline-size: 100%; } }
+/* v1.1: the 3-item legend gets its own line on phones (keeps "עו״ש מול אשראי" on one line) */
+.exp-chart-src .section-head { flex-wrap: wrap; row-gap: 4px; }
+@media (max-width: 599px) { .exp-chart-src .exp-legend { flex-basis: 100%; justify-content: flex-start; } }

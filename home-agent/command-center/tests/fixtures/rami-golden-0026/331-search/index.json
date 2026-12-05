@@ -1,0 +1,9 @@
+{
+ "_source": "REAL raw GET /api/search store=331 size=10, NUC read-only 2026-10-19 ~15:05 IL; trimmed to the fields the matcher reads (no images, no tokens, no PII)",
+ "_store": "331",
+ "מלפפון": "q01.json",
+ "סוכר לבן": "q02.json",
+ "חלב": "q03.json",
+ "ביצים": "q04.json",
+ "מלפפונים": "q90.json"
+}
