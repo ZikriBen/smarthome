@@ -285,8 +285,12 @@ def month_path(archive_dir: Path, acct4: str, ym: str) -> Path:
 
 def read_month_rows(path: Path) -> list[dict]:
     """Rows of one month file. Stored v2 keys are kept as-is (stable even for superseded rows);
-    legacy keys (id:/h:/missing) are re-keyed with v2, numbering repeats after any v2 key already
-    present in the file for the same group."""
+    legacy keys (id:/h:/missing) are re-keyed with v2.
+    r3.4b-r2 (איפכא, legacy rekey double count): multiset/max semantics, like a re-pull. The i-th legacy row of a group
+    (same acct4+ref+date+amount+description, file order) IS occurrence i of that group. If the file already holds that v2
+    key, the legacy row is the same transaction (an old copy) and is dropped, never re-numbered after it (that counted it
+    twice). Only legacy rows beyond the group's v2 occurrences get new keys, so a group yields max(#v2, #legacy) rows.
+    (The host copy hapoalim-sync/host/archive.py still numbers after v2: a host-side follow-up, see OPEN-QUESTIONS.)"""
     if not path.is_file():
         return []
     text = path.read_text(encoding="utf-8")
@@ -304,14 +308,15 @@ def read_month_rows(path: Path) -> list[dict]:
             out.append(n)
         else:
             legacy.append(n)
+    nth: dict[str, int] = {}
     for r in legacy:
-        occ = 0
-        while True:
-            key = dedupe_key(r["account"], identifier=r.get("reference"), date_s=r["date"],
-                             amount=r["amount"], description=r["description"], occurrence=occ)
-            if key not in used:
-                break
-            occ += 1
+        g = _row_group(r)
+        occ = nth.get(g, 0)
+        nth[g] = occ + 1
+        key = dedupe_key(r["account"], identifier=r.get("reference"), date_s=r["date"],
+                         amount=r["amount"], description=r["description"], occurrence=occ)
+        if key in used:
+            continue        # the same transaction as the stored v2 row with this occurrence: never counted twice
         r["occurrence"] = occ
         r["dedupe_key"] = key
         r["_rekeyed"] = True
@@ -729,14 +734,14 @@ def import_csv_file(
     masked = any("*" in str(r.get("account") or "") for r in raw)
     if masked:
         if not account_suffix_override or not re.fullmatch(r"\d{4}", str(account_suffix_override)):
-            raise ValueError("masked account column; pass the real last-4 digits (--account-suffix NNNN)")
+            raise ValueError("masked account column; pass the real last-4 digits (hapoalim-archive-import --ask-account-suffix)")
         tail = str(account_suffix_override)
         for r in raw:
             acc = str(r.get("account") or "")
             if "*" in acc:
                 vis = re.sub(r"\D", "", acc)
                 if vis and not tail.endswith(vis):
-                    raise ValueError("--account-suffix does not match the visible digits of the masked account")
+                    raise ValueError("the given account suffix does not match the visible digits of the masked account")
                 r["account"] = tail
     rows = [n for n in (normalize_row(r) for r in raw) if n]
     if not rows:
@@ -770,7 +775,8 @@ def import_csv_file(
 
 def _csv_rows_for_repair(path: Path, suffix: Optional[str], known_acct4: list[str]) -> tuple[list[dict], str]:
     """Rows of one out/ CSV keyed with v2 keys; masked accounts mapped to the real last-4 (explicit
-    --account-suffix, or the single archive account whose suffix ends with the visible digits)."""
+    --ask-account-suffix / --account-suffix-stdin, or the single archive account whose suffix ends with the visible
+    digits)."""
     raw = list(csv.DictReader(io.StringIO(Path(path).read_text(encoding="utf-8"))))
     used = None
     for r in raw:
@@ -782,10 +788,11 @@ def _csv_rows_for_repair(path: Path, suffix: Optional[str], known_acct4: list[st
         if not tail:
             cands = [a for a in known_acct4 if a.endswith(vis)] if vis else []
             if len(cands) != 1:
-                raise ValueError(f"{Path(path).name}: masked account; pass --account-suffix NNNN")
+                raise ValueError(f"{Path(path).name}: masked account; give the real last 4 digits with --ask-account-suffix "
+                                 "(hidden prompt) or --account-suffix-stdin")
             tail = cands[0]
         if vis and not tail.endswith(vis):
-            raise ValueError(f"{Path(path).name}: --account-suffix does not match the visible digits")
+            raise ValueError(f"{Path(path).name}: the given account suffix does not match the visible digits")
         r["account"] = tail
         used = tail
     rows = key_rows([n for n in (normalize_row(r) for r in raw) if n])
@@ -812,7 +819,7 @@ def repair_archive(
     now = time.time() if now is None else now
     archive_dir = Path(archive_dir)
     if account_suffix_override and not re.fullmatch(r"\d{4}", str(account_suffix_override)):
-        raise ValueError("--account-suffix must be 4 digits")
+        raise ValueError("the account suffix must be exactly 4 digits (value not shown)")
     with ArchiveLock(archive_dir) if not dry_run else _NoLock():
         coverage = load_coverage(archive_dir)
         known = list_acct4(coverage, archive_dir)

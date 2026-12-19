@@ -1,0 +1,5 @@
+# 0028: the rules DB and other runtime state never enter the build context (the Dockerfile copies explicit paths anyway)
+data/
+**/__pycache__/
+tests/
+*.sqlite3*

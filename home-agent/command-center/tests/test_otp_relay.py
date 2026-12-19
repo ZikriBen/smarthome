@@ -196,7 +196,9 @@ class PluginTests(unittest.TestCase):
     def test_register_and_manifest(self):
         hooks = []
         PLUGIN.register(types.SimpleNamespace(register_hook=lambda name, fn: hooks.append((name, fn))))
-        self.assertEqual(hooks, [("pre_gateway_dispatch", PLUGIN.on_pre_gateway_dispatch)])
+        # hapoalim-fix-r1: + the server-clock pre_llm_call hook (clock_context.py), relay hook first.
+        self.assertEqual(hooks[0], ("pre_gateway_dispatch", PLUGIN.on_pre_gateway_dispatch))
+        self.assertEqual([h[0] for h in hooks], ["pre_gateway_dispatch", "pre_llm_call"])
         manifest = (PLUGIN_DIR / "plugin.yaml").read_text()
         self.assertIn("name: otp-relay", manifest)
         self.assertIn("pre_gateway_dispatch", manifest)

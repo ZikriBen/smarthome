@@ -1,4 +1,4 @@
-"""Rami Levy store + search endpoint (live NUC capture 2026-10-20): the household's delivery area is store 1333;
+"""Rami Levy store + search endpoint (live NUC capture 2026-10-20): Ben's address <town> is store 1333;
 the site's own search is POST /api/catalog. Offline on real responses."""
 import json
 import os

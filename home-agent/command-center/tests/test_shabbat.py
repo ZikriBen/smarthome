@@ -96,7 +96,9 @@ class Template(Base):
         j = self.set_template("חלות", "  נרות \u200f", "פלטה")["list"]
         self.assertEqual([t["text"] for t in j["template"]], ["חלות", "נרות", "פלטה"])
         self.assertEqual(j["template_rev"], 1)
-        self.assertEqual(j["instance"]["items"], [])          # today's instance does NOT change (from next Friday)
+        self.assertEqual([e["text"] for e in j["instance"]["items"]], ["חלות", "נרות", "פלטה"])   # v0.4: today's list follows
+        self.assertTrue(all(e["done"] is False for e in j["instance"]["items"]))
+        self.assertIs(j["template_applies_today"], True)
 
     def test_ids_kept_reorder_and_validation(self):
         t = self.set_template("א", "ב")["list"]["template"]
@@ -147,10 +149,10 @@ class Instance(Base):
         self.assertEqual((cm.exception.status, cm.exception.data["error"]), (409, "not_friday"))
         self.assertIn("list", cm.exception.data)
 
-    def test_template_edit_on_friday_applies_next_friday(self):
+    def test_template_edit_on_friday_applies_today(self):   # v0.4 (Ben 5.12): was ..._applies_next_friday
         j = self.prepare("חלות")
         S.w_template_save({"base_rev": j["template_rev"], "items": [{"text": "חלות"}, {"text": "יין"}]}, {})
-        self.assertEqual(S.w_list({}, {})["counts"]["total"], 1)
+        self.assertEqual(S.w_list({}, {})["counts"]["total"], 2)
         self.clock.t = NEXT_FRI
         self.assertEqual(S.w_list({}, {})["counts"]["total"], 2)
 
@@ -512,9 +514,10 @@ class Mcp(Base):
         self.assertIn("שבת שלום", S._t_set(True)({"item": "נרות"}, {})["text"])
         self.assertIn("לא נמצאה", S._t_set(True)({"item": "יין"}, {})["text"])
         r = S.t_template({"action": "rename", "item": "חלות", "new_text": "חלות ויין"}, {})
-        self.assertEqual(r["text"], "שונה בתבנית: חלות ויין (הרשימה של היום לא משתנה; חל משישי הבא)")
-        self.assertEqual(S.t_template({"action": "remove", "item": "1"}, {})["text"],
-                         "הוסר מהתבנית: נרות שבת (הרשימה של היום לא משתנה; חל משישי הבא)")
+        self.assertEqual(r["text"], "שונה בתבנית: חלות ויין")          # v0.4: no «חל משישי הבא» suffix
+        self.assertIn("1. ✓ נרות שבת · 2. ✓ חלות ויין", S.t_view()["text"])   # v0.4: rename reaches today's list, ✓ kept
+        self.assertEqual(S.t_template({"action": "remove", "item": "1"}, {})["text"], "הוסר מהתבנית: נרות שבת")
+        self.assertNotIn("נרות שבת", S.t_view()["text"])
         with self.assertRaises(HTTPResult):
             S.t_template({"action": "nuke"}, {})
 

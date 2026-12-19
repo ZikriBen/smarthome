@@ -7,6 +7,9 @@ TOKEN = os.environ["COMMAND_CENTER_TOKEN"]
 CALLBACK_TOKEN = os.environ.get("COMMAND_CENTER_CALLBACK_TOKEN", "")
 # pricewatch r1: narrow token held by pricewatch-worker; valid ONLY on POST /v1/notify/price (empty = route closed to it).
 PRICE_NOTIFY_TOKEN = os.environ.get("COMMAND_CENTER_PRICE_NOTIFY_TOKEN", "")
+# 0028 expenses-classify: the kit-only write token (env_file of this service only; never in hermes / command-center-mcp).
+# Stripped of ASCII whitespace only (identical on the kit side); < 32 bytes = writes disabled (503 writes_disabled).
+EXPENSES_WRITE_TOKEN = os.environ.get("COMMAND_CENTER_EXPENSES_WRITE_TOKEN", "").strip(" \t\r\n\x0b\x0c")
 
 KUMA_URL = os.environ.get("UPTIME_KUMA_URL", "").rstrip("/")
 KUMA_API_KEY = os.environ.get("UPTIME_KUMA_API_KEY", "")

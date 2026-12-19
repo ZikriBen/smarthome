@@ -1,0 +1,39 @@
+# pkg-a3 — חבילה A: override לאימות נכנס של command-center-mcp ולטוקן של Hermes בלבד.
+# מותאם להגדרה החיה ב-NUC (בדיקת צעד 0 של גבאי, 17/12):
+#   hermes רץ בלי secrets-env-shim ובלי SECRETS_FROM_FILES.
+#   המשתנים שלו נמצאים ב-Config.Env, ולכן MCP_HERMES_TOKEN נמסר דרך env_file.
+# אין כאן חשיפה: אין ports, אין tailscale serve, אין ACL, ואין לקוח נוסף.
+# MCP_EXTRA_ALLOWED_HOSTS לא מוגדר בכוונה, ולכן allowed_hosts נשאר
+# ["command-center-mcp:8000"] בלבד.
+#
+# הקובץ נטען אחרון, אחרי קובצי ה-compose החיים של כל שירות:
+#   command-center-mcp: compose.yaml + compose.secrets.searxng.yaml
+#   hermes:             compose.yaml + compose.secrets.searxng.yaml
+#                       + /opt/pricewatch-stageb/deploy/compose.pricewatch.hermes.yaml
+# הוא לא משנה entrypoint, command, networks או volumes של אף שירות.
+#
+# נתיבי env_file ו-secrets יחסיים לתיקיית הפרויקט
+# (/home/ben/smarthome/home-agent), כי compose.yaml הוא הקובץ הראשון.
+#
+# קובצי הסוד (בן יוצר בעצמו, לא ב-git, לא מודפסים):
+#   ./secrets/mcp/hermes.token         — הטוקן עצמו (64 hex)
+#   ./secrets/mcp/hermes-mcp.env       — שורה אחת: MCP_HERMES_TOKEN=<token>
+#   ./secrets/mcp/mcp_client_tokens    — שורה אחת: hermes:<token>
+
+services:
+  command-center-mcp:
+    environment:
+      MCP_CLIENT_TOKENS_FILE: /run/secrets/mcp_client_tokens
+    secrets:
+      - source: mcp_client_tokens
+        target: mcp_client_tokens
+
+  hermes:
+    # נוסף לרשימת ה-env_file הקיימת (אם יש), ולא מחליף אותה.
+    env_file:
+      - path: ./secrets/mcp/hermes-mcp.env
+        required: true
+
+secrets:
+  mcp_client_tokens:
+    file: ./secrets/mcp/mcp_client_tokens

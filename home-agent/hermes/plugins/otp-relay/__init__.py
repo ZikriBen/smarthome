@@ -24,6 +24,13 @@ try:
     from . import otp_inbox
 except ImportError:  # loaded as a plain module (tests)
     import otp_inbox  # type: ignore
+try:  # hapoalim-fix-r2: Telegram liveness file for the Command Center (relay_health.py)
+    try:
+        from . import relay_health as _health
+    except ImportError:  # loaded as a plain module (tests)
+        import relay_health as _health  # type: ignore
+except Exception:  # noqa: BLE001 - the relay works without it
+    _health = None
 
 logger = logging.getLogger(__name__)
 # `#OTP <site>` then at least one whitespace (space/newline) and the free text; nothing before `#OTP`.
@@ -214,6 +221,8 @@ def consume(user_id, chat_id, is_private, text, message_id=None):
     bot, chat, path = _config()
     if not bot.isdigit() or str(user_id if user_id is not None else "") != bot:
         return None
+    if _health is not None:
+        _health.stamp("relay")          # time only: "a forward-bot message reached the relay"
     text = str(text or "").strip()
     if not is_private or str(chat_id if chat_id is not None else "") != chat:
         logger.info("otp-relay: dropped a forward-bot message (not its allowlisted private chat)")
@@ -266,6 +275,8 @@ def on_pre_gateway_dispatch(event=None, **_kwargs):
     source = getattr(event, "source", None)
     if source is None or _platform_name(source) != "telegram":
         return None
+    if _health is not None:
+        _health.stamp("inbound")        # time only: "Telegram delivered an event to the gateway"
     is_private = str(getattr(source, "chat_type", "") or "").lower() in ("dm", "private")
     message_id = getattr(event, "message_id", None) or getattr(source, "message_id", None)
     out = consume(getattr(source, "user_id", None), getattr(source, "chat_id", None), is_private,
@@ -275,3 +286,19 @@ def on_pre_gateway_dispatch(event=None, **_kwargs):
 
 def register(ctx):
     ctx.register_hook("pre_gateway_dispatch", on_pre_gateway_dispatch)
+    # hapoalim-fix-r1 (bug A): the server clock on every LLM turn (clock_context.py). Riding on this already-enabled
+    # plugin avoids a config.yaml plugins.enabled change. A failure here never disables the OTP relay above.
+    try:
+        try:
+            from . import clock_context as _clock
+        except ImportError:  # loaded as a plain module (tests)
+            import clock_context as _clock  # type: ignore
+        _clock.register(ctx)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("otp-relay: clock-context not registered (%s)", type(exc).__name__)
+    # hapoalim-fix-r2: Telegram liveness file (writes only inside the gateway process; see relay_health.py).
+    try:
+        if _health is not None:
+            _health.start()
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("otp-relay: relay health not started (%s)", type(exc).__name__)

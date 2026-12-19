@@ -41,6 +41,10 @@ from . import cal
 from . import cal_archive
 from . import hapoalim
 from . import hapoalim_archive
+from . import expenses_rules
+from . import expenses_v2
+from . import expenses_insights
+from . import expenses_r34 as R34
 from .router import HTTPResult
 
 TZ = ZoneInfo("Asia/Jerusalem")
@@ -54,13 +58,16 @@ ILS = {"ILS", "NIS", "₪", ""}
 SETTLEMENT_KEYWORDS = ("כאל", "כ.א.ל", "ויזה", "visa", "cal ", "ישראכרט", "isracard", "מקס", "max it", "max ",
                        "לאומי קארד", "לאומי ויזה", "אמריקן אקספרס", "אמקס", "amex", "דיינרס", "diners",
                        "כרטיסי אשראי", "כרטיס אשראי", "כרטיסי אשר", "חיוב כרטיס", "מסטרקארד", "mastercard")
-TRANSFER_KEYWORDS = ("פקדון", "פיקדון", "חסכון", "חיסכון", "קופת גמל", "קרן השתלמות", "השקעה", "ני\"ע", "ניע ")
+TRANSFER_KEYWORDS = ("פקדון", "פיקדון", "חסכון", "חיסכון", "קופת גמל", "קרן השתלמות", "השקעה", "ני\"ע", "ניע ",
+                     # r3.4 (live finding 08:33: 2,400 ₪ of «הפקדות קופ"ג» counted as spend in 09/2026; «= savings»: Ben via בלבוסטע's card, 22:51): savings, never spend
+                     "קופ\"ג", "קופ״ג", "קופג ", "ני״ע", "ניירות ערך")   # r3.4b-r1 (איפכא): only «קרן השתלמות», never «השתלמות» alone (a course)
 CHECKING_CATEGORY = "עו״ש — כללי"
 CHECKING_LABEL = "עו״ש הפועלים"
 MAX_MONTHS = 24
 _lock = threading.Lock()
 _cache = {"sig": None, "data": None}
 _cfg_cache = {"sig": None, "cfg": {}}
+_DEDUP = {"checking": 0, "credit": 0}     # r3.4: rows the read-time dedup collapsed in the last build (counts only)
 
 
 # ------------------------------------------------------------------------------------------------- config
@@ -117,20 +124,15 @@ def _mask(s):
     return re.sub(r"\d{3,}", "…", s or "")
 
 
-# 0021.1: a config label may end in ONE 4-digit group after a word (a card's last 4, e.g. "כאל 0000"); nothing else
-# may carry digits of 3+.
+# r3.4 (CONTRACT-ANSWERS א.1, Ben 09:40 «account_label must not end in 4 digits»): the 0021.1 exception (a config label could keep
+# a card's last 4, "כאל 0000") is GONE. No label carries a run of 3+ digits; a trailing number group is dropped («כאל 0000» -> «כאל»).
 LABEL_MAX = 40
-_LABEL_LAST4 = re.compile(r"[^\d]*[^\W\d_][^\d]*\s\d{4}")
 
 
 def _mask_label(s):
-    """Labels from Ben's own config file: kept as is when they are words + exactly one trailing 4-digit group and no other
-    digit; otherwise every run of 3+ digits becomes '…' like _mask (5+ digits, two groups, a bare number…).
-    Registry labels and merchant names always use _mask."""
-    s = s or ""
-    # Only a label that already fits LABEL_MAX may keep its last 4. A longer one is masked like any other text, so cutting
-    # it later can never turn part of a longer number into a passing "<words> dddd" (_mask leaves no run of 3+ digits).
-    return s if len(s) <= LABEL_MAX and _LABEL_LAST4.fullmatch(s) else _mask(s)
+    """Labels from Ben's own config file and the registry: R34.clean_label (3+ digits masked, a trailing masked group dropped).
+    Cut to LABEL_MAX only AFTER cleaning, so a cut can never expose part of a number."""
+    return R34.clean_label(s or "") or "—"
 
 
 def _r2(x):
@@ -274,12 +276,18 @@ def _load_checking(labels):
                 row = {"source": "checking", "account_id": aid, "date": r["date"], "month": r["date"][:7],
                        "amount": amt, "desc": r.get("description") or "", "key": r.get("dedupe_key") or "",
                        "category": None, "ils": cur in ILS, "currency": cur, "status": st,
-                       "card": None, "installment": None, "charge_date": None}
+                       "card": None, "installment": None, "charge_date": None,
+                       # r3.4: internal only, never published (the memo may name a person): the «עבור:» marker + dedup
+                       "memo": r.get("memo") or "", "ref": str(r.get("reference") or "").strip()}
                 if st == "pending":
                     pending.append(row)
                 else:
                     rows.append(row)
-                    accts[aid]["rows"] += 1
+    # r3.4 (REPORT #3, Ben: stable key + occurrence): the same transaction under a drifting raw key is counted once
+    rows, dropped = R34.dedup_rows(rows, R34.checking_k3, lambda r: r["ref"])
+    for a in accts.values():
+        a["rows"] = sum(1 for r in rows if r["account_id"] == a["account_id"])
+    _DEDUP["checking"] = dropped
     return accts, rows, pending, True
 
 
@@ -292,7 +300,7 @@ def _load_cards(labels, cal_month):
         cards = sorted({m.group(1) for p in d.glob("cal-card-*.csv")
                         for m in [cal_archive.MONTH_NAME_RE.match(p.name) or cal_archive.PENDING_NAME_RE.match(p.name)] if m})
         card_alias = {c: f"card-{i}" for i, c in enumerate(cards, 1)}
-        label = labels.get(aid) or ("כאל" if reg_label in ("Cal", aid) and aid == "cal-main" else _mask(reg_label))
+        label = labels.get(aid) or ("כאל" if reg_label in ("Cal", aid) and aid == "cal-main" else _mask_label(reg_label))
         node = {"account_id": aid, "account_label": label, "source": "credit", "dir": d, "months": set(), "rows": 0,
                 "cards": {card_alias[c]: labels.get(f"{aid}/{card_alias[c]}") or f"כרטיס {i}"
                           for i, c in enumerate(cards, 1)}}
@@ -325,7 +333,7 @@ def _load_cards(labels, cal_month):
                        "month": month, "billing_month": bm, "charge_date": cd or None, "amount": amt,
                        "desc": r.get("description") or "", "key": r.get("dedupe_key") or "",
                        "category": (r.get("category") or "").strip() or None, "ils": cur in ILS, "currency": cur,
-                       "status": st, "installment": inst}
+                       "status": st, "installment": inst, "ident": str(r.get("identifier") or "").strip()}
                 if st == "pending" or pm:
                     row["status"] = "pending"
                     pending.append(row)
@@ -333,6 +341,11 @@ def _load_cards(labels, cal_month):
                     rows.append(row)
                     node["rows"] += 1
         node["months"] = sorted(node["months"])
+    # r3.4 (REPORT #10): Cal keys hold the raw description too; same stable-key collapse (identifier = the reference)
+    rows, dropped = R34.dedup_rows(rows, R34.card_k3, lambda r: r.get("ident") or "")
+    for a in accts.values():
+        a["rows"] = sum(1 for r in rows if r["account_id"] == a["account_id"])
+    _DEDUP["credit"] = dropped
     return accts, rows, pending, any_dir
 
 
@@ -422,7 +435,7 @@ def classify(checking, cards):
     return stats
 
 
-COUNTED = {"spend", "refund", "card_not_itemized"}
+COUNTED = {"spend", "refund", "card_not_itemized", "cal_delta", "cal_no_detail", "cal_refund"}   # 0028: + the ledger's system rows
 
 
 def _contrib(r):
@@ -438,8 +451,42 @@ def _build():
     chk_accts, chk, chk_pend, has_h = _load_checking(s["labels"])
     card_accts, crd, crd_pend, has_c = _load_cards(s["labels"], s["cal_month"])
     stats = classify(chk, crd)
-    return {"settings": s, "checking_accounts": chk_accts, "card_accounts": card_accts, "rows": chk + crd,
-            "pending": chk_pend + crd_pend, "has_checking": has_h, "has_cards": has_c, "match": stats}
+    stats["reversed_pairs"] = R34.mark_reversals(chk)        # r3.4 (Ben via בלבוסטע's card, 22:51): a debit the bank returned = net 0
+    stats["dedup_dropped"] = dict(_DEDUP)
+    # 0028: the B1-r6 card ledger replaces 0021's settlement labels (incl. the 20% fallback); system rows for the gaps
+    tmp = {"card_accounts": card_accts}
+    gmonths = {}
+    for r in crd:
+        if r["ils"] and r["status"] != "pending" and ISO.fullmatch(r.get("charge_date") or ""):
+            gmonths.setdefault(r["charge_date"][:7], set()).add(r["account_id"])
+    partial, missing, seen = set(), set(), set()
+    for m in sorted(gmonths):
+        if seen - gmonths[m]:
+            missing.add(m)
+        seen |= gmonths[m]
+        try:
+            if _card_coverage(m, tmp) != "complete":
+                partial.add(m)
+        except Exception:
+            partial.add(m)
+    led = expenses_v2.apply_ledger(chk, crd, _synced_through(chk), frozenset(partial), frozenset(missing))
+    stats["ledger"] = led["stats"]
+    return {"settings": s, "checking_accounts": chk_accts, "card_accounts": card_accts, "rows": chk + crd + led["synthetic"],
+            "pending": chk_pend + crd_pend, "has_checking": has_h, "has_cards": has_c, "match": stats,
+            "ledger": {"months": led["months"], "recon": led["recon"]}}
+
+
+def _synced_through(chk):
+    """0028: last date the checking archive covers = the newer of the newest completed row and the last OK fetch day."""
+    best = max((r["date"] for r in chk), default=None)
+    try:
+        last = hapoalim._read_json(Path(hapoalim.SPOOL_DIR) / "last-status.json") or {}
+        if str(last.get("status") or "") in ("DONE", "COVERED") and _f(last.get("finishedAt")):
+            d = datetime.fromtimestamp(_f(last["finishedAt"]), TZ).date().isoformat()
+            best = max(best or d, min(d, _today()))
+    except Exception:
+        pass
+    return best
 
 
 def dataset():
@@ -458,6 +505,10 @@ def _require():
     ds = dataset()
     if not ds["has_checking"] and not ds["has_cards"]:
         raise HTTPResult(503, {"error": "archive_unavailable"})
+    try:
+        expenses_v2.annotate(ds)      # 0028: categories (rules/overrides) are part of every total
+    except expenses_rules.StoreError:
+        raise HTTPResult(503, {"error": "rules_store_unreadable"})
     return ds
 
 
@@ -508,7 +559,7 @@ def _card_coverage(ym, ds, now=None):
 # ------------------------------------------------------------------------------------------------- aggregation
 def _month_totals(ds, ym):
     t = {"checking": 0.0, "credit": 0.0, "card_not_itemized": 0.0, "income": 0.0, "transfers_excluded": 0.0,
-         "settlements_excluded": 0.0, "non_ils_count": 0, "count": 0}
+         "settlements_excluded": 0.0, "non_ils_count": 0, "count": 0, "user_excluded": 0.0}
     for r in ds["rows"]:
         if r["month"] != ym:
             continue
@@ -516,6 +567,18 @@ def _month_totals(ds, ym):
             t["non_ils_count"] += 1
             continue
         k = r["kind"]
+        if k in COUNTED and r["status"] != "pending" and (r.get("cat") or "").startswith("x_"):
+            t["user_excluded"] += -r["amount"]      # 0028: moved out of spend by a rule / override (x_savings, x_own_transfer, x_loan_repayment)
+            continue
+        if k in ("cal_delta", "cal_no_detail", "cal_refund"):
+            t["card_not_itemized"] += -r["amount"]  # 0028: cards_unitemized system rows (Cal gap / no-detail month / Cal refund)
+            t["count"] += 1
+            continue
+        if k == "card_refund_settled":
+            t["settlements_excluded"] += -r["amount"]
+            continue
+        if k == "reversed":                         # r3.4: a returned debit and its return, net 0: not spend, not income
+            continue
         if k == "income":
             t["income"] += r["amount"]
         elif k == "transfer":
@@ -536,14 +599,14 @@ def _month_totals(ds, ym):
             "by_source": {"checking": _r2(t["checking"]), "credit": _r2(t["credit"])},
             "card_not_itemized": _r2(t["card_not_itemized"]), "income": _r2(t["income"]),
             "transfers_excluded": _r2(t["transfers_excluded"]), "settlements_excluded": _r2(t["settlements_excluded"]),
-            "transactions": t["count"], "non_ils_count": t["non_ils_count"],
+            "transactions": t["count"], "non_ils_count": t["non_ils_count"], "user_excluded": _r2(t["user_excluded"]),
             "pending": {"count": len(pend), "ils": _r2(sum(-r["amount"] for r in pend))}}
 
 
 def _month_entry(ds, ym, now=None):
     out = {"month": ym, **_month_totals(ds, ym),
            "coverage": {"checking": _checking_coverage(ym, ds, now), "credit": _card_coverage(ym, ds, now)},
-           "upcoming": ym > _ym_now(now)}
+           "upcoming": ym > _ym_now(now), "partial": ym >= _ym_now(now), **expenses_v2.month_flags(ds, ym)}   # 0028 (r6 §5 + R6-1)
     return out
 
 
@@ -557,11 +620,24 @@ def _show(ds, name):
 
 
 def _category(r):
+    """r1 (REPORT §4B): the TAXONOMY label (sub label for a row) — no longer Cal's raw sector (that stays in issuer_category)."""
+    ref = expenses_v2._ref(r.get("cat"))
+    if ref:
+        return ref["label"]
     return r["category"] or (CHECKING_CATEGORY if r["source"] == "checking" else "ללא קטגוריה")
 
 
+def _group_of(r):
+    """r1: (group id, group label) of a counted row from the taxonomy; x_* / uncategorized-less rows -> the "other" group."""
+    cat = r.get("cat") or ""
+    if cat in expenses_v2.T.SUBS:
+        g = expenses_v2.T.SUBS[cat][0]
+        return g, expenses_v2.T.GROUP_LABEL[g]
+    return "other", expenses_v2.T.GROUP_LABEL["other"]
+
+
 def _rows_in(ds, ym):
-    return [r for r in ds["rows"] if r["month"] == ym and _contrib(r) is not None]
+    return [r for r in ds["rows"] if r["month"] == ym and expenses_v2.contrib(r) is not None]
 
 
 def _recurring(ds, now=None):
@@ -608,7 +684,7 @@ def _anomalies(ds, ym):
         c = _contrib(r)
         if c is None:
             continue
-        name = _category(r)
+        name = _group_of(r)[1]                     # r1: taxonomy groups (was Cal's raw sector)
         if r["month"] == ym:
             cur[name] = cur.get(name, 0.0) + c
             srcs.setdefault(name, set()).add(r["source"])
@@ -684,20 +760,20 @@ def month(_payload=None, query=None):
     avg6 = sum(hist) / len(hist) if hist else 0
     by_acct = {}
     for r in rows:
-        by_acct[r["account_id"]] = by_acct.get(r["account_id"], 0.0) + _contrib(r)
+        by_acct[r["account_id"]] = by_acct.get(r["account_id"], 0.0) + expenses_v2.contrib(r)
     labels = {a["account_id"]: a["account_label"] for a in _accounts_pub(ds)}
     cats, merch = {}, {}
     card_rows = [r for r in ds["rows"] if r["source"] == "credit" and r["month"] == ym]
     filled = sum(1 for r in card_rows if r["category"])
     for r in rows:
-        c = _category(r)
+        c = _group_of(r)                            # r1 (REPORT §4B): (group id, label) from the taxonomy, not Cal's sector
         cats.setdefault(c, [0.0, 0])
-        cats[c][0] += _contrib(r)
+        cats[c][0] += expenses_v2.contrib(r)
         cats[c][1] += 1
-        if r["kind"] != "card_not_itemized":
+        if r["kind"] not in ("card_not_itemized", "cal_delta", "cal_no_detail", "cal_refund"):
             mn = merchant_name(r["desc"])
             merch.setdefault(mn, [0.0, 0, {}])
-            merch[mn][0] += _contrib(r)
+            merch[mn][0] += expenses_v2.contrib(r)
             merch[mn][1] += 1
             merch[mn][2][c] = merch[mn][2].get(c, 0) + 1
     fill = (filled / len(card_rows)) if card_rows else 0.0
@@ -707,23 +783,27 @@ def month(_payload=None, query=None):
             "delta_avg6_pct": _r2(100.0 * (entry["total_ils"] - avg6) / avg6) if avg6 > 0 else None,
             "by_account": sorted(({"account_id": k, "account_label": labels.get(k, k), "total_ils": _r2(v)}
                                   for k, v in by_acct.items()), key=lambda x: -x["total_ils"]),
-            "categories": {"available": bool(card_rows) and fill >= 0.5, "fill_rate": _r2(fill),
-                           "items": sorted(({"name": k, "total_ils": _r2(v[0]), "count": v[1]} for k, v in cats.items()),
-                                           key=lambda x: -x["total_ils"])},
+            "categories": {"available": bool(rows), "basis": "taxonomy", "fill_rate": _r2(fill),   # r1: every counted row has a group
+                           "items": sorted(({"id": k[0], "name": k[1], "total_ils": _r2(v[0]), "count": v[1]} for k, v in cats.items()),
+                                           key=lambda x: (-x["total_ils"], x["id"]))},
             "top_merchants": [{"merchant": k, "total_ils": _r2(v[0]), "count": v[1],
-                               "category": max(v[2], key=v[2].get)} for k, v in top],
+                               "category": max(v[2], key=lambda g: (v[2][g], g))[1],
+                               "category_id": max(v[2], key=lambda g: (v[2][g], g))[0]} for k, v in top],
             "merchants_hidden": not ds["settings"]["show_merchants"],
-            "recurring": _recurring(ds), "installments": _installments(ds, ym), "anomalies": _anomalies(ds, ym)}
+            "recurring": _recurring(ds), "installments": _installments(ds, ym), "anomalies": _anomalies(ds, ym),
+            **expenses_v2.month_extra(ds, ym), "data_version": expenses_v2.data_version(ds),
+            "insights": expenses_insights.build(ds, ym)}          # r1 (REPORT §1): the same object as GET /v1/expenses/insights
 
 
-def _tx_pub(ds, r, labels, cards):
+def _tx_pub(ds, r, labels, cards, rules=None):
     amt = r["amount"]
-    item = {"id": _tx_id(r["key"] or f"{r['source']}|{r['date']}|{amt}|{_norm(r['desc'])}"),
+    item = {"id": expenses_v2.tx_id(r),
             "date": r["date"], "month": r["month"], "source": r["source"],
-            "merchant": _show(ds, merchant_name(r["desc"])), "category": r["category"],
+            "merchant": _show(ds, merchant_name(r["desc"])), "category": _category(r),   # r1: the taxonomy label (raw sector = issuer_category)
             "amount": _r2(abs(amt)), "direction": "in" if amt > 0 else "out", "kind": r.get("kind") or "pending",
             "status": r["status"], "account_id": r["account_id"], "account_label": labels.get(r["account_id"]),
-            "excluded_from_total": _contrib(r) is None}
+            "excluded_from_total": expenses_v2.contrib(r) is None}
+    item.update(expenses_v2.tx_extra(ds, r, rules))   # 0028 (r4 §4, r5 §4): category fields, editable, system label/reason_label; r1: rule_template
     if r["source"] == "credit":
         item["card_label"] = cards.get(r["account_id"], {}).get(r["card"])
         item["charge_date"] = r.get("charge_date")
@@ -753,14 +833,21 @@ def transactions(_payload=None, query=None):
     rows += [r for r in ds["pending"] if r["month"] == ym or (not r["month"] and ym == _ym_now())]
     if src != "all":
         rows = [r for r in rows if r["source"] == src]
+    rows = expenses_v2.tx_filter(rows, query)     # 0028: group / category / uncategorized / merchant_id / series_id
     rows.sort(key=lambda r: (r["date"] or "", r.get("charge_date") or "", r["key"]), reverse=True)
     labels = {a["account_id"]: a["account_label"] for a in _accounts_pub(ds)}
     cards = {a["account_id"]: a["cards"] for a in ds["card_accounts"].values()}
     page = rows[off:off + int(lim)]
     nxt = off + int(lim)
-    return {"month": ym, "source": src, "total": len(rows), "merchants_hidden": not ds["settings"]["show_merchants"],
-            "items": [_tx_pub(ds, r, labels, cards) for r in page],
-            "next_cursor": f"o{nxt}" if nxt < len(rows) else None}
+    st = expenses_rules.store()
+    rules = st.rules()                            # r1: once per page (rule_template.existing_rule_id)
+    out = {"month": ym, "source": src, "total": len(rows), "merchants_hidden": not ds["settings"]["show_merchants"],
+           "rules_version": st.rules_version(), "data_version": expenses_v2.data_version(ds),
+           "items": [_tx_pub(ds, r, labels, cards, rules) for r in page],
+           "next_cursor": f"o{nxt}" if nxt < len(rows) else None, "schema_version": R34.SCHEMA_VERSION}
+    if _q1(query, "uncategorized", None) == "1":    # r3.4 (הידור §9): by merchant + totals over the whole filtered list
+        out["by_merchant"], out["totals"] = expenses_v2.unclassified_by_merchant(ds, rows)
+    return out
 
 
 def _fetch_state(active, last):
@@ -802,7 +889,11 @@ def status(_payload=None, _query=None):
                     "months": [a["months"][0], a["months"][-1]] if a["months"] else None,
                     "missing_months": _missing(a["months"]),
                     "cards": [{"card_id": f"{a['account_id']}/{k}", "card_label": v} for k, v in sorted(a["cards"].items())]})
-    return {"accounts": out, "current_month": _ym_now(), "upcoming_billing_months": _upcoming_months(ds),
+    chk = [r for r in ds["rows"] if r["source"] == "checking"]
+    crd = [r["date"] for r in ds["rows"] if r["source"] == "credit" and r.get("date") and r["date"] <= _today()]
+    synced = {"checking": _synced_through(chk) if ds.get("has_checking") else None,   # r1 (FE r2 N-7): «עו״ש מעודכן עד …»
+              "credit": max(crd, default=None)}                                       # newest card charge date in the archive
+    return {"accounts": out, "current_month": _ym_now(), "upcoming_billing_months": _upcoming_months(ds), "synced_to": synced,
             "settings": {"show_merchants": s["show_merchants"], "cal_month": s["cal_month"]}}
 
 
@@ -822,7 +913,7 @@ ROUTES = (
     ("GET", "/v1/expenses/month", month),
     ("GET", "/v1/expenses/transactions", transactions),
     ("GET", "/v1/expenses/status", status),
-)
+) + expenses_v2.ROUTES + expenses_insights.ROUTES  # 0028: categories, breakdown, recurring, rules, rules/preview (GET); r1: insights
 # The ONLY expenses routes the narrow callback token may reach (exact method + path; query strings allowed).
 CALLBACK_ROUTES = frozenset((m, p) for m, p, _ in ROUTES)
 

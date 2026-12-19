@@ -107,6 +107,30 @@ def current(st, d):
     return inst if inst and inst.get("date") == d.isoformat() else None
 
 
+def sync_today(st, d, rev, now_ts):
+    """v0.4 (Ben 5.12.2026: «שהעורך והבית יהיו תמיד זהים»): a template change also updates TODAY's Friday instance.
+    Order = template order; an item whose id survives keeps done/done_at/done_by/rev (a rename changes only its text); a new
+    template item is appended unchecked (rev=rev); an item removed from the template leaves today's list EVEN IF IT WAS CHECKED
+    (Ben 5.12: «להוריד אותו גם מרשימת היום»). No instance today (Sat-Thu) -> nothing. -> True if the instance changed.
+    Never ANNOUNCES («שבת שלום»): removing the last open item is not «הכל מוכן»; the next check decides. An edit that reopens an
+    announced list within ANNOUNCE_GRACE_S (before «שבת שלום» was claimed) un-announces it, the same rule as an uncheck."""
+    inst = current(st, d)
+    if inst is None:
+        return False
+    old = {e["id"]: e for e in inst["items"]}
+    items = []
+    for t in st["template"]:
+        e = old.get(t["id"])
+        items.append({**e, "text": t["text"]} if e else
+                     {"id": t["id"], "text": t["text"], "done": False, "done_at": None, "done_by": None, "rev": rev})
+    changed = items != inst["items"]
+    inst["items"], inst["template_rev"] = items, st["template_rev"]
+    if (changed and inst["announced"] and not all(x["done"] for x in items) and inst.get("shalom") is None
+            and now_ts - float(inst.get("announced_ts") or 0) < ANNOUNCE_GRACE_S):
+        inst["announced"], inst["announced_at"], inst["announced_ts"] = False, None, None
+    return changed
+
+
 def _done_by_pub(db, user):
     """v0.3 (Ben, Q2): no names next to a checked item -> only who-kind and whether it was ME (no display-name map, no name key)."""
     if not isinstance(db, dict):
@@ -137,7 +161,7 @@ def payload(st, d, user=None, cal=None):
             "counts": {"done": sum(1 for e in items if e["done"]), "total": len(items)},
             "template": [{"id": t["id"], "text": t["text"]} for t in st["template"]], "template_rev": st["template_rev"],
             "candle_lighting": jewish_cal.iso(c), "candle_lighting_hm": jewish_cal.hm(c), "candle_lighting_source": src,
-            "issur_melacha": issur}
+            "issur_melacha": issur, "template_applies_today": True}   # v0.4: a template save also updates today's list
 
 
 def _set_done(inst, item_id, done, actor, rev, base_rev, now_ts):
@@ -264,18 +288,20 @@ def _w_set(done):
 
 
 def w_template_save(p, _q):
-    base, d = _base_rev(p), today()
+    base, d, ts = _base_rev(p), today(), time.time()
     if base is None:
         raise HTTPResult(400, {"error": "bad_request", "detail": "base_rev is required"})
 
     def fn(st, rev):
-        created = ensure_instance(st, d, rev)   # today's instance is taken from the OLD template first (edits apply next Friday)
+        created = ensure_instance(st, d, rev)
         if base != st["template_rev"]:
             raise _Problem(409, "conflict", kind="template")
         new = _template_from(p.get("items"), st["template"])
         if new == st["template"]:
-            return created, False
+            return sync_today(st, today(), rev, ts) or created, False   # v0.4: a no-op save also heals a stale list
         st["template"], st["template_rev"] = new, st["template_rev"] + 1
+        sync_today(st, today(), rev, ts)   # v0.4: today's Friday list follows the template (today() under the lock: a save
+        #                                    begun Thu 23:59:59 that commits after Friday's instance was made still reaches it)
         return True, True
     st, _ = store().mutate(fn)
     return {"ok": True, "rev": st["rev"], "list": payload(st, d, p.get("_user"))}
@@ -367,7 +393,7 @@ def _t_set(done):
 
 
 def t_template(p, _q):
-    action, d = p.get("action"), today()
+    action, d, ts = p.get("action"), today(), time.time()
     item, new_text, pos = p.get("item") or "", clean_text(p.get("new_text")), p.get("position") or 0
     if action not in ("add", "remove", "rename", "move"):
         raise HTTPResult(400, {"error": "bad_request", "detail": "action: add | remove | rename | move"})
@@ -415,10 +441,10 @@ def t_template(p, _q):
                 tpl.insert(i - 1, e)
                 msg["t"] = f"{e['text']}: מקום {i} מתוך {len(tpl)}"
         st["template"], st["template_rev"] = tpl, st["template_rev"] + 1
+        sync_today(st, today(), rev, ts)                          # v0.4: today's Friday list follows the template
         return True, True
-    _st, changed = store().mutate(fn)
-    suffix = " (הרשימה של היום לא משתנה; חל משישי הבא)" if changed and d.weekday() == 4 and current(_st, d) else ""
-    return {"text": msg["t"] + suffix}
+    store().mutate(fn)
+    return {"text": msg["t"]}
 
 
 HERMES_ROUTES = (

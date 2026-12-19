@@ -11,8 +11,11 @@ Order (nothing reaches the bank before step 6):
     or if HAPOALIM_MAX_RUNS_PER_DAY runs already started today -> DAILY_LIMIT;
  5. credentials from $CREDENTIALS_DIRECTORY (systemd LoadCredentialEncrypted=, sealed by hapoalim-setup) -> NOT_CONFIGURED;
  6. count the run, start the hardened one-shot container (no mounts, no env secrets), write the credentials to its
-    stdin; when it says otp_needed, wait <= HAPOALIM_OTP_TIMEOUT (120 s) for ONE hapoalim code that arrived after
+    stdin; when it says otp_needed, wait <= HAPOALIM_OTP_TIMEOUT (240 s) for ONE hapoalim code that arrived after
     requested_at in the shared OTP inbox (otp_take.py, as the inbox owner; read once, then deleted) and pass it on stdin;
+    meanwhile spool/otp-wait.json says "awaiting" + the deadline (never a code) so the CC/Hermes can tell Ben;
+    the bank's device-trust cookies from the last successful login ride along on stdin (decrypted from
+    $STATE/device-state.cred with systemd-creds) and come back re-captured after a successful login;
  7. CSV (0600) into HAPOALIM_OUT_DIR; merge into HAPOALIM_ARCHIVE_DIR month files + _coverage.json;
     allowlisted status into the spool; stop-for-today after STOP. Before login: COVERED short-circuit
     when the archive already covers the range. Container stdout parsed, never logged; stderr discarded.
@@ -36,7 +39,7 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 from archive import (  # noqa: E402
     ensure_archive_dir, plan_gaps, merge_sync, rows_from_payload, coverage_start, account_suffix,
-    DEFAULT_REPULL_DAYS,
+    DEFAULT_REPULL_DAYS, normalize_row, day_from_any, STATUS_PENDING,
 )
 RUN_ID_RE = re.compile(r"^[0-9a-f]{16}$")
 CSV_RE = re.compile(r"^hapoalim-\d{8}-\d{6}(?:-[a-z0-9_]+)*(?:-[0-9a-f]{4})?\.csv$")
@@ -51,8 +54,40 @@ REPORT_FIELDS = ("status", "stage", "stopForToday", "otpRequested", "otpDelivere
                  "from", "to", "profileWiped", "fakeBank", "warnings",
                  "runsToday", "maxRuns",
                  "archiveNew", "archiveUpdated", "archiveSuperseded", "archiveMonths", "archiveSkipped",
-                 "coverage", "retrieval", "archiveCoverageFrom", "archiveWarnings")
+                 "coverage", "retrieval", "archiveCoverageFrom", "archiveWarnings",
+                 "deviceState", "deviceCookiesRestored", "deviceCookiesSaved")   # counts / state words only
+# hapoalim-fix-r2 (bug C): an archive problem after a DONE bank run is a failure of the sync, never a quiet success.
+ARCHIVE_FAIL_STATUSES = ("ARCHIVE_WRITE_FAILED", "ARCHIVE_INCOMPLETE")
+
+
+def dropped_row_kinds(raw_rows):
+    """hapoalim-fix-r3 (r2 review N2): why normalisation dropped rows -> (pending_undated, invalid).
+    pending_undated: the bank lists a PENDING transaction that has no value date yet. It cannot be archived (the archive
+    files rows by day) and it comes back with a date once it is booked, so it is benign and must not fail every daily
+    sync. invalid: anything else (no account, a completed row without a date, an amount that is not a number)."""
+    pending = invalid = 0
+    for r in raw_rows:
+        if not isinstance(r, dict):
+            invalid += 1
+            continue
+        if normalize_row(dict(r)) is not None:
+            continue
+        acct = str(r.get("account") or r.get("account_id") or "").strip()
+        if (acct and str(r.get("status") or "").strip().lower() == STATUS_PENDING
+                and day_from_any(r.get("date")) is None):
+            pending += 1
+        else:
+            invalid += 1
+    return pending, invalid
+DEVICE_BAD_KEEP = 3                 # at most this many quarantined device-state blobs (only our own names)
+DEVICE_BAD_RE = re.compile(r"^device-state\.cred\.bad(?:-[0-9]{10})?$")
+DEVICE_DECRYPT_RETRY_S = 2.0        # one retry: a busy TPM / slow systemd-creds must not cost an SMS
+DEVICE_DECRYPT_FAILS_TO_QUARANTINE = 2   # consecutive runs whose decrypt failed before the blob is moved aside
+DEVICE_SAVED_FUTURE_S = 300         # same bound as the container (savedAt <= now + 5 min)
 REQUEST_MAX_AGE = 15 * 60
+DEVICE_CRED_NAME = "hapoalim.device_state"     # systemd-creds --name binding (the key itself is the host's)
+DEVICE_STATE_MAX_BYTES = 300_000
+DEVICE_STORE_WORDS = ("none", "ok", "corrupt", "expired", "unsafe", "decrypt_failed")
 
 
 def env_int(env, name, default, lo, hi):
@@ -71,10 +106,18 @@ class Config:
         self.inbox_db = Path(env.get("HAPOALIM_INBOX_DB", "/home/ben/smarthome/home-agent/hermes/otp/codes.sqlite"))
         self.state_dir = Path(env.get("HAPOALIM_STATE_DIR", "/var/lib/hapoalim"))
         self.spool_dir = Path(env.get("HAPOALIM_SPOOL_DIR", "/var/lib/hapoalim-spool"))
-        self.otp_timeout = env_int(env, "HAPOALIM_OTP_TIMEOUT", 120, 1, 290)
+        self.otp_timeout = env_int(env, "HAPOALIM_OTP_TIMEOUT", 240, 1, 290)
         self.days = env_int(env, "HAPOALIM_DAYS", 45, 1, 365)
         self.max_runs = env_int(env, "HAPOALIM_MAX_RUNS_PER_DAY", 3, 1, 10)
-        self.deadline = env_int(env, "HAPOALIM_RUN_DEADLINE", 420, 60, 1800)
+        self.deadline = env_int(env, "HAPOALIM_RUN_DEADLINE", 600, 60, 1800)
+        # hapoalim-fix-r1: a sync always fetches through the server's today (a model-supplied end date never
+        # limits a login), and the device-trust store (0 = off; files are kept, just not used).
+        self.fetch_through_today = env.get("HAPOALIM_FETCH_THROUGH_TODAY", "1").strip() != "0"
+        self.device_state = env.get("HAPOALIM_DEVICE_STATE", "1").strip() != "0"
+        self.device_state_max_days = env_int(env, "HAPOALIM_DEVICE_STATE_MAX_DAYS", 90, 1, 400)
+        self.creds_binary = "/usr/bin/systemd-creds"
+        # Tests only (refused for root, like test_exec): a reversible non-crypto stand-in for systemd-creds.
+        self.test_cipher = bool(env.get("HAPOALIM_RUNNER_TEST_CIPHER")) and os.geteuid() != 0
         self.container_uid = env_int(env, "HAPOALIM_CONTAINER_UID", 65534, 1, 2**31)
         self.container_gid = env_int(env, "HAPOALIM_CONTAINER_GID", 65534, 1, 2**31)
         self.mask_accounts = "0" if env.get("HAPOALIM_MASK_ACCOUNTS", "1").strip() == "0" else "1"
@@ -112,6 +155,233 @@ def atomic_write(path, data, mode=0o640, uid=None, gid=None):
         raise
 
 
+class SystemdCredsCipher:
+    """Encryption at rest with the HOST's systemd credential key (TPM2 when present, else the root-only
+    /var/lib/systemd/credential.secret): the same mechanism as the bank credentials (hapoalim-setup). We never
+    read or hold a key; the blob is bound to the credential NAME below. stderr is never logged."""
+
+    def __init__(self, binary="/usr/bin/systemd-creds"):
+        self.binary = binary
+
+    def _run(self, verb, data):
+        out = subprocess.run([self.binary, verb, f"--name={DEVICE_CRED_NAME}", "-", "-"], input=data,
+                             capture_output=True, timeout=30, env={"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8"})
+        if out.returncode != 0 or not out.stdout:
+            raise ValueError(f"systemd-creds {verb} failed")
+        return out.stdout
+
+    def encrypt(self, data):
+        return self._run("encrypt", data)
+
+    def decrypt(self, data):
+        return self._run("decrypt", data)
+
+
+class _TestCipher:
+    """Tests only (Config refuses it for root). NOT encryption."""
+    MAGIC = b"TESTCIPHER1:"
+
+    def encrypt(self, data):
+        import base64
+        return self.MAGIC + base64.b64encode(data[::-1])
+
+    def decrypt(self, data):
+        import base64
+        if not data.startswith(self.MAGIC):
+            raise ValueError("bad blob")
+        return base64.b64decode(data[len(self.MAGIC):], validate=True)[::-1]
+
+
+class DeviceStateStore:
+    """$STATE/device-state.cred: root 0600, encrypted. load() never raises: a corrupt/undecryptable/unsafe file
+    is moved aside to device-state.cred.bad (0600) and the run continues as a fresh device (= an SMS, as before)."""
+
+    def __init__(self, path, cipher, max_days=90, clock=time.time):
+        self.path, self.cipher, self.max_days, self.clock = Path(path), cipher, max_days, clock
+
+    def _quarantine(self):
+        """r2 (N3): never follow a link. A symlink (or anything not a regular file) is unlinked, never renamed and
+        chmodded (os.chmod follows links: it would chmod the TARGET). A regular file is renamed to
+        device-state.cred.bad-<unix time>, then fchmod'ed through an O_NOFOLLOW fd. Old .bad files are pruned."""
+        import stat as _stat
+        try:
+            st = os.lstat(self.path)
+        except OSError:
+            return
+        if not _stat.S_ISREG(st.st_mode):
+            try:
+                if _stat.S_ISDIR(st.st_mode):
+                    os.rename(self.path, self.path.with_name(f"{self.path.name}.bad-{int(self.clock()):010d}"))
+                else:
+                    os.unlink(self.path)            # unlink removes the link itself, never its target
+            except OSError:
+                pass
+            self.prune_bad()
+            return
+        bad = self.path.with_name(f"{self.path.name}.bad-{int(self.clock()):010d}")
+        try:
+            os.replace(self.path, bad)
+            fd = os.open(bad, os.O_RDONLY | os.O_NOFOLLOW)
+            try:
+                os.fchmod(fd, 0o600)
+            finally:
+                os.close(fd)
+        except OSError:
+            try:
+                self.path.unlink()
+            except OSError:
+                pass
+        self.prune_bad()
+
+    def prune_bad(self):
+        """Keep at most DEVICE_BAD_KEEP quarantined blobs and none older than max_days. Only names this code
+        creates (device-state.cred.bad / .bad-<10 digits>) and only regular files or links are removed."""
+        import stat as _stat
+        try:
+            names = [p for p in self.path.parent.iterdir() if DEVICE_BAD_RE.fullmatch(p.name)
+                     and p.name.startswith(self.path.name)]
+        except OSError:
+            return 0
+        entries = []
+        for p in names:
+            try:
+                st = os.lstat(p)
+            except OSError:
+                continue
+            if _stat.S_ISREG(st.st_mode) or _stat.S_ISLNK(st.st_mode):
+                entries.append((st.st_mtime, p))
+        entries.sort(reverse=True)
+        removed = 0
+        for i, (mtime, p) in enumerate(entries):
+            if i >= DEVICE_BAD_KEEP or self.clock() - mtime > self.max_days * 86400:
+                try:
+                    os.unlink(p)
+                    removed += 1
+                except OSError:
+                    pass
+        return removed
+
+    def _fails_path(self):
+        return self.path.with_name(self.path.name + ".decrypt-fails")
+
+    def _decrypt_failed(self):
+        """r2 (N3): a decrypt failure can be transient (TPM busy, 30 s timeout). The blob stays in place; only the
+        DEVICE_DECRYPT_FAILS_TO_QUARANTINE-th consecutive failing run moves it aside. A good login overwrites it."""
+        p = self._fails_path()
+        try:
+            n = int(p.read_text().strip() or 0) if p.is_file() and not p.is_symlink() else 0
+        except (OSError, ValueError):
+            n = 0
+        n += 1
+        if n >= DEVICE_DECRYPT_FAILS_TO_QUARANTINE:
+            self._quarantine()
+            try:
+                p.unlink()
+            except OSError:
+                pass
+            return
+        try:
+            fd = os.open(p, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, 0o600)
+            with os.fdopen(fd, "w") as handle:
+                handle.write(f"{n}\n")
+        except OSError:
+            pass
+
+    def _decrypt_ok(self):
+        try:
+            self._fails_path().unlink()
+        except OSError:
+            pass
+
+    def load(self):
+        """-> (state dict | None, word in DEVICE_STORE_WORDS)"""
+        try:
+            st = os.lstat(self.path)
+        except FileNotFoundError:
+            return None, "none"
+        except OSError:
+            return None, "unsafe"
+        import stat as _stat
+        if (not _stat.S_ISREG(st.st_mode) or st.st_mode & 0o077 or st.st_uid != os.geteuid()
+                or st.st_size > 2 * DEVICE_STATE_MAX_BYTES):
+            self._quarantine()
+            return None, "unsafe"
+        try:
+            fd = os.open(self.path, os.O_RDONLY | os.O_NOFOLLOW)
+            with os.fdopen(fd, "rb") as handle:
+                blob = handle.read(2 * DEVICE_STATE_MAX_BYTES + 1)
+        except OSError:
+            return None, "unsafe"
+        plain = None
+        try:
+            for attempt in (0, 1):
+                try:
+                    plain = self.cipher.decrypt(blob)
+                    break
+                except Exception:
+                    if attempt == 0 and DEVICE_DECRYPT_RETRY_S > 0:
+                        time.sleep(DEVICE_DECRYPT_RETRY_S)
+        finally:
+            blob = None
+        if plain is None:
+            self._decrypt_failed()
+            return None, "decrypt_failed"
+        self._decrypt_ok()
+        try:
+            state = json.loads(plain.decode("utf-8"))
+            saved = float(state["savedAt"]) / 1000.0
+            if not (isinstance(state, dict) and state.get("v") == 1 and isinstance(state.get("cookies"), list)):
+                raise ValueError("shape")
+            # r2 (N4): savedAt must be a real past time (NaN/inf/future never expires otherwise).
+            import math as _math
+            if not _math.isfinite(saved) or saved <= 0 or saved > self.clock() + DEVICE_SAVED_FUTURE_S:
+                raise ValueError("savedAt")
+        except Exception:
+            self._quarantine()
+            return None, "corrupt"
+        finally:
+            plain = None
+        if self.clock() - saved > self.max_days * 86400:
+            try:
+                self.path.unlink()
+            except OSError:
+                pass
+            return None, "expired"
+        return state, "ok"
+
+    def save(self, state):
+        """Encrypt + atomic 0600 write. -> bool. Only called after a successful login."""
+        try:
+            if not (isinstance(state, dict) and state.get("v") == 1 and isinstance(state.get("cookies"), list)
+                    and state["cookies"]):
+                return False
+            plain = json.dumps(state, separators=(",", ":")).encode("utf-8")
+            if len(plain) > DEVICE_STATE_MAX_BYTES:
+                return False
+            blob = self.cipher.encrypt(plain)
+            plain = None
+            self.path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+            tmp = self.path.with_name(f".{self.path.name}.{os.getpid()}.tmp")
+            fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+            try:
+                with os.fdopen(fd, "wb") as handle:
+                    handle.write(blob)
+                    handle.flush()
+                    os.fsync(handle.fileno())
+                os.chmod(tmp, 0o600)
+                os.replace(tmp, self.path)
+                self._decrypt_ok()
+            except BaseException:
+                try:
+                    os.unlink(tmp)
+                except OSError:
+                    pass
+                raise
+            return True
+        except Exception:
+            return False
+
+
 def cleanup_old_csv(out_dir, retention_days, now=None, pattern=None):
     """Delete hapoalim-*.csv (or `pattern`) older than retention_days. Returns the number deleted. Never follows symlinks."""
     now = time.time() if now is None else now
@@ -145,6 +415,28 @@ class Runner:
         self.cfg = cfg
         self.clock = clock
         self.t0 = clock()
+
+    # ------------------------------------------------------------------ hapoalim-fix-r1 (Hapoalim only)
+    def _hapoalim(self):
+        return self.NAME == "hapoalim"      # cal-runner.py subclasses Runner: none of this applies to Cal
+
+    def device_store(self):
+        if not (self._hapoalim() and getattr(self.cfg, "device_state", False)):
+            return None
+        cipher = _TestCipher() if getattr(self.cfg, "test_cipher", False) else SystemdCredsCipher(self.cfg.creds_binary)
+        return DeviceStateStore(self.cfg.state_dir / "device-state.cred", cipher,
+                                self.cfg.device_state_max_days, self.clock)
+
+    def write_otp_wait(self, run_id, state, started_at, deadline_at):
+        """spool/otp-wait.json: state word + times, NEVER a code. Read by the CC (hapoalim_status.otp_wait)."""
+        if not self._hapoalim():
+            return
+        body = json.dumps({"state": state, "run_id": run_id, "started_at": started_at, "deadline_at": deadline_at,
+                           "updated_at": self.clock()}) + "\n"
+        try:
+            atomic_write(self.cfg.spool_dir / "otp-wait.json", body, 0o640)
+        except OSError:
+            pass
 
     # ------------------------------------------------------------------ state
     def stop_file(self, now=None):
@@ -294,6 +586,11 @@ class Runner:
         payload = self.credential_payload(creds)
         if actions:
             payload["actions"] = actions
+        if getattr(self, "_device_in", None) is not None:
+            payload["deviceState"] = self._device_in
+        self._device_in = None
+        self._device_out = None
+        self._otp_wait_seconds = None
         try:
             proc.stdin.write(json.dumps(payload) + "\n")
             proc.stdin.flush()
@@ -321,8 +618,13 @@ class Runner:
                 if not isinstance(event, dict):
                     continue
                 if event.get("event") == "otp_needed" and otp_wait is None:
+                    w0 = self.clock()
+                    self.write_otp_wait(run_id, "awaiting", w0, w0 + self.cfg.otp_timeout)
                     got = self.wait_for_code(since)
                     otp_wait = "delivered" if "code" in got else got["error"]
+                    self._otp_wait_seconds = round(self.clock() - w0)
+                    self.write_otp_wait(run_id, {"delivered": "delivered", "OTP_AMBIGUOUS": "ambiguous"}.get(
+                        otp_wait, "timeout"), w0, w0 + self.cfg.otp_timeout)
                     reply = {"otp": got["code"]} if "code" in got else {"otp": None, "error": got["error"]}
                     del got
                     try:
@@ -338,6 +640,9 @@ class Runner:
                         files = [f for f in raw if isinstance(f, dict) and isinstance(f.get("body"), str)]
                     elif isinstance(event.get("csv"), str):  # legacy single-csv
                         files = [{"kind": "csv", "nameHint": "checking_transactions", "body": event["csv"]}]
+                    dev = event.get("deviceState")
+                    if self._hapoalim() and isinstance(dev, dict):
+                        self._device_out = dev      # held in memory only until DeviceStateStore.save
                     break
         finally:
             try:
@@ -413,6 +718,21 @@ class Runner:
             )
         except Exception:
             return None
+        if not plan.get("covered") and self._hapoalim() and getattr(self.cfg, "fetch_through_today", False):
+            # hapoalim-fix-r1: an explicit, already-archived past range is still answered from the archive
+            # (above); anything that needs a login is fetched THROUGH TODAY, so a model-supplied past end date
+            # (2026-12-06: Hermes believed it was 11.11) can never leave the newest days unsynced.
+            today_s = today(self.clock())
+            if to_s < today_s:
+                try:
+                    plan = plan_gaps(self.cfg.archive_dir, from_s, today_s,
+                                     repull_days=self.cfg.repull_days, now=self.clock())
+                except Exception:
+                    return None
+                to_s = today_s
+            if not plan.get("covered"):
+                # The CC already starts a few archived days back (overlap, deduped by merge_sync): keep that start.
+                plan = dict(plan, fetch_from=min(str(plan.get("fetch_from") or from_s), from_s), fetch_to=to_s)
         if plan.get("covered"):
             return {
                 "status": "COVERED", "stage": "archive",
@@ -430,23 +750,41 @@ class Runner:
         Each payload carries the window the action really fetched (after the library clamp), so each
         is merged with its own coverage window."""
         payloads = []
+        self._ingest_trace = trace = {"step": "parse", "badPayloads": 0}
         for f in files or []:
             if f.get("kind") != "archive_rows":
                 continue
             try:
                 payload = json.loads(f["body"])
             except (ValueError, TypeError):
+                trace["badPayloads"] += 1
                 continue
             if isinstance(payload, dict) and payload.get("from") and payload.get("to"):
                 payloads.append(payload)
+            else:
+                trace["badPayloads"] += 1
         if not payloads:
             # Older image without archive_rows: do NOT merge the masked CSV (wrong suffix). Coverage stays
             # unchanged; rebuild the image with setup-host.sh.
             return {"archiveSkipped": "no archive_rows payload (old image?)"}
         out = {"archiveNew": 0, "archiveUpdated": 0, "archiveSuperseded": 0, "archiveMonths": [],
-               "archiveCoverageFrom": {}, "archiveWarnings": []}
+               "archiveCoverageFrom": {}, "archiveWarnings": [],
+               # r2 (bug C): row accounting, so "the bank returned N rows, the archive kept M" is always visible.
+               "archiveRowsIn": 0, "archiveRowsKept": 0, "archiveRowsDropped": 0,
+               # r3 (r2 review N2): the dropped rows split by reason; only invalid ones fail the sync.
+               "archiveRowsPendingUndated": 0, "archiveRowsInvalid": 0,
+               "archiveCoverageSkipped": 0, "archiveBadPayloads": trace["badPayloads"]}
         for payload in payloads:
+            raw_rows = payload.get("rows") if isinstance(payload.get("rows"), list) else []
             rows = rows_from_payload(payload)
+            out["archiveRowsIn"] += len(raw_rows)
+            out["archiveRowsKept"] += len(rows)
+            out["archiveRowsDropped"] += len(raw_rows) - len(rows)
+            if len(raw_rows) != len(rows):
+                pend, bad = dropped_row_kinds(raw_rows)
+                out["archiveRowsPendingUndated"] += pend
+                # never less than the plain difference: a row lost anywhere else (key_rows) still counts as invalid
+                out["archiveRowsInvalid"] += max(bad, len(raw_rows) - len(rows) - pend)
             rng_from, rng_to = str(payload["from"]), str(payload["to"])
             accts = [str(a) for a in (payload.get("accounts") or []) if a]
             # Coverage only for what the bank really returned (fix3): per account, from the scraper's
@@ -462,6 +800,8 @@ class Runner:
                                               retrieval=ret_by_acct4.get(acct4))
                 cov_from[acct4] = start
                 out["archiveWarnings"].extend(f"…{acct4}: {w}" for w in warns)
+            out["archiveCoverageSkipped"] += sum(1 for v in cov_from.values() if v is None)
+            trace["step"] = "merge"
             result = merge_sync(
                 self.cfg.archive_dir, rows,
                 range_from=rng_from, range_to=rng_to,
@@ -469,13 +809,36 @@ class Runner:
                 uid=self.cfg.out_uid, gid=self.cfg.out_gid, now=self.clock(),
                 accounts=accts, coverage_from=cov_from,
                 coverage_warning="; ".join(out["archiveWarnings"]) or None,
+                trace=trace,
             )
             out["archiveCoverageFrom"].update(result.get("coverage_from") or {})
             out["archiveNew"] += result.get("new", 0)
             out["archiveUpdated"] += result.get("updated", 0)
             out["archiveSuperseded"] += result.get("superseded", 0)
             out["archiveMonths"] = sorted(set(out["archiveMonths"]) | set(result.get("months") or []))
+        if out["archiveRowsPendingUndated"]:
+            out["archiveWarnings"].append(f"{out['archiveRowsPendingUndated']} pending row(s) without a date not archived "
+                                          "(they are archived once the bank books them)")
+        trace["step"] = "done"
         return out
+
+    @staticmethod
+    def archive_verdict(extra):
+        """r2 (bug C): None when the archive took everything the bank returned, else the reason word."""
+        if extra.get("archiveSkipped"):
+            return "no_archive_rows"
+        if extra.get("archiveBadPayloads"):
+            return "bad_payload"
+        dropped = extra.get("archiveRowsDropped") or 0
+        if dropped:
+            # r3 (r2 review N2): pending rows without a date alone are benign (warning + count) as long as something was
+            # kept; an invalid row, or a run that kept nothing, still fails loudly.
+            benign = extra.get("archiveRowsPendingUndated") or 0
+            if extra.get("archiveRowsInvalid", dropped) or benign < dropped or not extra.get("archiveRowsKept"):
+                return "rows_dropped"
+        if extra.get("archiveCoverageSkipped"):
+            return "coverage_not_updated"
+        return None
 
     # ------------------------------------------------------------------ main
     def run(self):
@@ -537,25 +900,71 @@ class Runner:
         except OSError:
             pass
         since = max(request["requested_at"], now - REQUEST_MAX_AGE)
+        store = self.device_store()
+        store_word = None
+        if store is not None:
+            self._device_in, store_word = store.load()
         report, files, otp_wait = self.run_container(request["run_id"], creds, since, actions)
         creds = None
+        self._device_in = None
         extra = {"otpWait": otp_wait, "csvRemovedByRetention": removed}
+        if self._otp_wait_seconds is not None:
+            extra["otpWaitSeconds"] = self._otp_wait_seconds
+        if self._hapoalim() and cfg.fetch_through_today:
+            extra["fetchThroughToday"] = True
+        if store is not None:
+            dev_out, self._device_out = self._device_out, None
+            # Saved only when the container says the login succeeded (actions ran), never after an auth failure.
+            ok_login = report.get("stage") in ("done", "actions")
+            extra["deviceStateSaved"] = bool(ok_login and dev_out is not None and store.save(dev_out))
+            dev_out = None
+            if store_word in ("corrupt", "expired", "unsafe", "decrypt_failed"):
+                report = dict(report, deviceState=store_word)   # what the store saw beats the container's "none"
+        else:
+            self._device_out = None
         if request.get("_gap_plan"):
             extra["coverage"] = request["_gap_plan"]
+        r2 = self._hapoalim()
+        if r2 and report.get("status") == "DONE" and not files:
+            # r2 (bug C): a DONE without any file is not a sync (nothing could reach the archive).
+            report = dict(report, status="ARCHIVE_INCOMPLETE")
+            extra["archive"] = {"ok": False, "reason": "no_files"}
         if report.get("status") == "DONE" and files:
+            csv_failed = False
             try:
                 written = self.write_files(files)
                 extra["files"] = [{"name": w["name"], "path": w["path"], "rows": w["rows"],
                                    "kind": w["kind"], "nameHint": w["nameHint"]} for w in written]
                 if written:
                     extra.update(csv=written[0]["name"], csvPath=written[0]["path"], csvRows=written[0]["rows"])
-            except OSError:
+            except OSError as exc:
+                csv_failed = True
                 report = dict(report, status="CSV_WRITE_FAILED")
-            if report.get("status") == "DONE":
+                if r2:
+                    extra["csvError"] = {"type": type(exc).__name__, "errno": _errno_word(exc)}
+            # r2 (bug C): the archive is the source of truth; an out/ CSV problem must not also lose the archive.
+            if report.get("status") == "DONE" or (r2 and csv_failed):
                 try:
                     extra.update(self.ingest_archive(request, files, report))
-                except Exception:
+                except Exception as exc:
                     report = dict(report, status="ARCHIVE_WRITE_FAILED")
+                    if r2:
+                        trace = getattr(self, "_ingest_trace", None) or {}
+                        extra["archiveError"] = {"type": type(exc).__name__, "errno": _errno_word(exc),
+                                                 "step": str(trace.get("step") or "unknown")}
+                        extra["archive"] = {"ok": False, "reason": "write_failed"}
+                else:
+                    if r2:
+                        why = self.archive_verdict(extra)
+                        extra["archive"] = {"ok": why is None, "reason": why,
+                                            "rowsIn": extra.get("archiveRowsIn", 0),
+                                            "rowsKept": extra.get("archiveRowsKept", 0),
+                                            "pendingUndated": extra.get("archiveRowsPendingUndated", 0),
+                                            "new": extra.get("archiveNew", 0),
+                                            "updated": extra.get("archiveUpdated", 0),
+                                            "months": len(extra.get("archiveMonths") or [])}
+                        if why is not None and report.get("status") == "DONE":
+                            report = dict(report, status="ARCHIVE_INCOMPLETE")
         files = None
         # Drop action file bodies / free-text details from what we publish.
         if isinstance(report.get("actions"), list):
@@ -600,11 +1009,37 @@ class Runner:
         return status
 
 
+def _errno_word(exc):
+    """errno NAME only (EACCES, EROFS, ...): never a path or a message."""
+    import errno as _errno
+    n = getattr(exc, "errno", None)
+    return _errno.errorcode.get(n) if isinstance(n, int) else None
+
+
+def journal_line(status):
+    """journald gets one line: status words and counts only (no amounts, no codes, no free text from the bank).
+    r2 (bug C): plus the archive outcome, so a run that fetched rows but archived none is visible in the journal."""
+    line = f"hapoalim-sync: {status['status']} run={status.get('runId')} rows={status.get('csvRows', 0)}"
+    arch = status.get("archive")
+    if isinstance(arch, dict):
+        if arch.get("ok"):
+            line += f" archive=ok in={arch.get('rowsIn', 0)} new={arch.get('new', 0)} upd={arch.get('updated', 0)}"
+            if arch.get("pendingUndated"):                 # r3 (N2): benign, but visible
+                line += f" pending_undated={int(arch.get('pendingUndated') or 0)}"
+        else:
+            err = status.get("archiveError") or {}
+            line += f" archive=FAILED reason={arch.get('reason')}"
+            if err:
+                line += f" error={err.get('type')}/{err.get('errno') or '-'}@{err.get('step')}"
+            if "rowsIn" in arch:
+                line += f" in={arch.get('rowsIn', 0)} kept={arch.get('rowsKept', 0)}"
+    return line
+
+
 def main():
     status, code = Runner(Config()).run()
     if status is not None:
-        # journald gets one line: status only (no amounts, no codes, no free text from the bank).
-        print(f"hapoalim-sync: {status['status']} run={status.get('runId')} rows={status.get('csvRows', 0)}")
+        print(journal_line(status))
     return code
 
 

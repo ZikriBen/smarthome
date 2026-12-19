@@ -1,4 +1,5 @@
 import re
+import unicodedata
 from dataclasses import dataclass, replace
 from enum import StrEnum
 
@@ -263,6 +264,8 @@ SOURCE_PREFIXES = (
     r"מדיה[ _.-]+VOD",
     r"נ[ _.-]+מדיה",
     r"שלום[ _.-]+מדיה",
+    r"טלגרמדיה",
+    r"טלגרם[ _.-]*מדיה",
 )
 
 
@@ -332,6 +335,44 @@ MARKDOWN_DECORATION_RE = re.compile(
     r"[*`~]+"
 )
 
+
+
+# Decorative characters used by channel branding ("⚜ ⚜ טלגרמדיה ⚜ ⚜",
+# "🔰", "~", RLM marks). They never belong in a show folder name. Only the
+# characters are removed; the words between them are kept.
+# '+' is deliberately kept: is_suspicious_title relies on it to spot
+# Telegram invite hashes.
+_EXTRA_DECORATION_CHARS = frozenset("~•★☆♦◆►◄")
+
+
+def _is_decoration(char: str) -> bool:
+    if char in _EXTRA_DECORATION_CHARS:
+        return True
+    return unicodedata.category(char) in ("So", "Sk", "Cf", "Co")
+
+
+def strip_decorations(value: str) -> str:
+    return "".join(" " if _is_decoration(c) else c for c in value)
+
+
+# Generic "this is a series" words that channels put before the title.
+SERIES_WORD_RE = re.compile(
+    r"""
+    ^\s*
+    (?:
+        מיני[ _.-]*סדרה
+        |
+        סדרת[ _.-]+טלוויזיה
+        |
+        ה?סדר(?:ה|ת)
+    )
+    (?![^\W_])
+    # "סדרה של צרות" (A Series of Unfortunate Events) is a real title.
+    (?![\s._:-]*של(?![^\W_]))
+    [\s._:-]*
+    """,
+    re.VERBOSE,
+)
 
 
 MEDIA_EXTENSIONS = {
@@ -465,6 +506,9 @@ def clean_title_text(value: str) -> str:
         value,
     )
 
+    value = strip_decorations(value)
+    value = re.sub(r"\s+", " ", value).strip()
+
     value = SOURCE_PREFIX_RE.sub(
         "",
         value,
@@ -475,6 +519,10 @@ def clean_title_text(value: str) -> str:
         value,
     )
     value = SOURCE_PREFIX_RE.sub("", value)
+
+    stripped = SERIES_WORD_RE.sub("", value)
+    if sum(c.isalpha() for c in stripped) >= 2:
+        value = stripped
 
     value = re.sub(
         r"[\[\](){}]",

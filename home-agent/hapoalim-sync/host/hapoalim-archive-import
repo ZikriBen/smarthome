@@ -2,17 +2,21 @@
 """Idempotent import of Hapoalim CSV files into the file-name archive.
 
 Usage:
-  hapoalim-archive-import [--archive DIR] [--account-suffix NNNN] <csv...>
+  hapoalim-archive-import [--archive DIR] [--ask-account-suffix | --account-suffix-stdin] <csv...>
 
-out/ CSVs mask the account (`******78`); pass the real last 4 digits with --account-suffix
-(must end with the visible digits) or the file is refused.
+out/ CSVs mask the account (`******78`); give the real last 4 digits (they must end with the visible digits)
+or the file is refused. hapoalim-fix-r3 (r2 review N3): the digits never go on the command line, where `ps` and
+sudo's journal/auth.log record the whole COMMAND: --ask-account-suffix asks at a hidden prompt on the terminal,
+--account-suffix-stdin reads one line from stdin. The old --account-suffix NNNN still works but warns.
 
 Coverage is set to min..max of row dates (warning). Never prints amounts/descriptions.
 """
 from __future__ import annotations
 
 import argparse
+import getpass
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -22,6 +26,24 @@ if str(HERE) not in sys.path:
 import archive  # noqa: E402
 
 
+def read_suffix(args, parser, ask=getpass.getpass, stdin=None):
+    """The last 4 digits, from a hidden prompt / stdin / (discouraged) argv. Never echoed or printed."""
+    if args.ask_account_suffix:
+        value = ask("last 4 digits of the CHECKING account (hidden): ")
+    elif args.account_suffix_stdin:
+        value = (stdin or sys.stdin).readline()
+    elif args.account_suffix is not None:
+        print("WARN --account-suffix is visible in ps and in sudo's log; next time use --ask-account-suffix",
+              file=sys.stderr)
+        value = args.account_suffix
+    else:
+        return None
+    value = str(value or "").strip()
+    if not re.fullmatch(r"\d{4}", value):
+        parser.error("the account suffix must be exactly 4 digits (value not shown)")
+    return value
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("csv", nargs="+", type=Path)
@@ -29,11 +51,17 @@ def main(argv=None):
                    default=Path(os.environ.get(
                        "HAPOALIM_ARCHIVE_DIR",
                        "/home/ben/smarthome/data/hapoalim/archive")))
-    p.add_argument("--account-suffix", default=None,
-                   help="real last 4 digits for masked account columns")
+    how = p.add_mutually_exclusive_group()
+    how.add_argument("--ask-account-suffix", action="store_true",
+                     help="ask for the real last 4 digits at a hidden prompt (nothing in argv or logs)")
+    how.add_argument("--account-suffix-stdin", action="store_true",
+                     help="read the real last 4 digits from the first line of stdin")
+    how.add_argument("--account-suffix", default=None,
+                     help="DISCOURAGED: visible in ps and in sudo's log; use --ask-account-suffix")
     p.add_argument("--uid", type=int, default=int(os.environ.get("HAPOALIM_OUT_UID", "1000")))
     p.add_argument("--gid", type=int, default=int(os.environ.get("HAPOALIM_OUT_GID", "1000")))
     args = p.parse_args(argv)
+    suffix = read_suffix(args, p)
     rc = 0
     for path in args.csv:
         if not path.is_file():
@@ -41,7 +69,7 @@ def main(argv=None):
             continue
         try:
             result = archive.import_csv_file(args.archive, path, uid=args.uid, gid=args.gid,
-                                             account_suffix_override=args.account_suffix)
+                                             account_suffix_override=suffix)
         except ValueError as exc:
             print(f"REFUSED {path.name}: {exc}", file=sys.stderr)
             rc = 2

@@ -606,14 +606,19 @@ def merge_sync(
     coverage_warning: Optional[str] = None,
     accounts: Optional[Iterable[str]] = None,
     coverage_from: Optional[dict] = None,
+    trace: Optional[dict] = None,
 ) -> dict:
     """Merge rows into month files + update coverage atomically after all month writes.
+    `trace` (r2, optional): set to the current step name (dir/lock/month/coverage) so a caller can report WHERE
+    a write failed without a path or message.
 
     On failure mid-way, already-written month files may be new content (each month write
     is itself atomic — old file remains if that month's rewrite fails). Coverage is NOT
     updated unless every planned month write succeeded.
     """
     now = time.time() if now is None else now
+    trace = trace if trace is not None else {}
+    trace["step"] = "dir"
     archive_dir = ensure_archive_dir(archive_dir, uid=uid, gid=gid)
     normed = []
     for r in rows:
@@ -631,11 +636,13 @@ def merge_sync(
 
     # Also touch months in range with no rows? No — coverage only for accounts that appear.
     totals = {"new": 0, "updated": 0, "superseded": 0, "months": []}
+    trace["step"] = "lock"
     with ArchiveLock(archive_dir):
         coverage = load_coverage(archive_dir)
         written_months: list[tuple[str, str, int, bool]] = []  # acct4, ym, rows, complete
         try:
             for (acct4, ym), incoming in sorted(buckets.items()):
+                trace["step"] = "month"
                 path = month_path(archive_dir, acct4, ym)
                 existing = read_month_rows(path)
                 # clip merge supersede window to this month ∩ requested range
@@ -655,6 +662,7 @@ def merge_sync(
                 totals["months"].append(f"hapoalim-{acct4}-{ym}.csv")
 
             if update_coverage:
+                trace["step"] = "coverage"
                 # Coverage for EVERY month in [range_from, range_to] for every account seen in this
                 # sync (rows or the scraper's account list) — a quiet month with 0 rows is still
                 # covered (no file is written for it). A brand-new account gets only this range.
@@ -726,14 +734,14 @@ def import_csv_file(
     masked = any("*" in str(r.get("account") or "") for r in raw)
     if masked:
         if not account_suffix_override or not re.fullmatch(r"\d{4}", str(account_suffix_override)):
-            raise ValueError("masked account column; pass the real last-4 digits (--account-suffix NNNN)")
+            raise ValueError("masked account column; pass the real last-4 digits (hapoalim-archive-import --ask-account-suffix)")
         tail = str(account_suffix_override)
         for r in raw:
             acc = str(r.get("account") or "")
             if "*" in acc:
                 vis = re.sub(r"\D", "", acc)
                 if vis and not tail.endswith(vis):
-                    raise ValueError("--account-suffix does not match the visible digits of the masked account")
+                    raise ValueError("the given account suffix does not match the visible digits of the masked account")
                 r["account"] = tail
     rows = [n for n in (normalize_row(r) for r in raw) if n]
     if not rows:
@@ -767,7 +775,8 @@ def import_csv_file(
 
 def _csv_rows_for_repair(path: Path, suffix: Optional[str], known_acct4: list[str]) -> tuple[list[dict], str]:
     """Rows of one out/ CSV keyed with v2 keys; masked accounts mapped to the real last-4 (explicit
-    --account-suffix, or the single archive account whose suffix ends with the visible digits)."""
+    --ask-account-suffix / --account-suffix-stdin, or the single archive account whose suffix ends with the visible
+    digits)."""
     raw = list(csv.DictReader(io.StringIO(Path(path).read_text(encoding="utf-8"))))
     used = None
     for r in raw:
@@ -779,10 +788,11 @@ def _csv_rows_for_repair(path: Path, suffix: Optional[str], known_acct4: list[st
         if not tail:
             cands = [a for a in known_acct4 if a.endswith(vis)] if vis else []
             if len(cands) != 1:
-                raise ValueError(f"{Path(path).name}: masked account; pass --account-suffix NNNN")
+                raise ValueError(f"{Path(path).name}: masked account; give the real last 4 digits with --ask-account-suffix "
+                                 "(hidden prompt) or --account-suffix-stdin")
             tail = cands[0]
         if vis and not tail.endswith(vis):
-            raise ValueError(f"{Path(path).name}: --account-suffix does not match the visible digits")
+            raise ValueError(f"{Path(path).name}: the given account suffix does not match the visible digits")
         r["account"] = tail
         used = tail
     rows = key_rows([n for n in (normalize_row(r) for r in raw) if n])
@@ -809,7 +819,7 @@ def repair_archive(
     now = time.time() if now is None else now
     archive_dir = Path(archive_dir)
     if account_suffix_override and not re.fullmatch(r"\d{4}", str(account_suffix_override)):
-        raise ValueError("--account-suffix must be 4 digits")
+        raise ValueError("the account suffix must be exactly 4 digits (value not shown)")
     with ArchiveLock(archive_dir) if not dry_run else _NoLock():
         coverage = load_coverage(archive_dir)
         known = list_acct4(coverage, archive_dir)

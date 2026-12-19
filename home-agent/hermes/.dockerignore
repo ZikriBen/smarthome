@@ -7,3 +7,5 @@
 !cc_price_alerts.py
 !plugins/otp-relay/__init__.py
 !plugins/otp-relay/otp_inbox.py
+!plugins/otp-relay/clock_context.py
+!plugins/otp-relay/relay_health.py

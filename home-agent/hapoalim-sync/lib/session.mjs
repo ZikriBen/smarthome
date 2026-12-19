@@ -2,6 +2,7 @@
 // Credentials from stdin (via protocol), OTP from the relayed-file wait (otpCodeRetriever callback), ONE login
 // attempt, then an authenticated scraper (page + cookies + API context) handed to the actions. The browser
 // profile is a fresh tmpfs, wiped by the caller when the session closes. Never retries the login.
+import { captureState, restoreState } from "./device-state.mjs";
 import { makePreparePage } from "./egress.mjs";
 import { makeRedactor } from "./redact.mjs";
 import { mountType } from "./summary.mjs";
@@ -21,19 +22,23 @@ async function pageShowsCaptcha(page) {
   }
 }
 
-function classifyLogin({ progress, otpAsked, loginResult, thrown, captchaSeen }) {
-  if (captchaSeen || progress.captcha) {
-    return { status: "CAPTCHA_OR_BLOCK", stage: progress.submitted ? "credentials" : "login-page" };
-  }
+// hapoalim-fix-r1: an explicit outcome (our own OTP wait result, the library's OTP_* / credential answer, or "the
+// bank reached the SMS step") beats the captcha heuristic: the live site may embed a captcha script on every page,
+// and the old captcha-first order reported a plain OTP timeout as CAPTCHA_OR_BLOCK (same fix as lib/cal/session.mjs).
+export function classifyLogin({ progress, otpAsked, otpFailure, loginResult, thrown, captchaSeen }) {
+  if (otpFailure) return { status: otpFailure, stage: "otp-requested" };
   const message = String(loginResult?.errorMessage || thrown?.message || "");
   const otp = /^(OTP_[A-Z_]+):/.exec(message)?.[1];
   if (otp) return { status: otp, stage: otp === "OTP_REJECTED" ? "otp-rejected" : "otp-requested" };
-  if (!progress.loginPage || !progress.submitted) return { status: "LOGIN_PAGE_FAILED", stage: "login-page" };
   const type = String(loginResult?.errorType || "");
-  if (["INVALID_PASSWORD", "CHANGE_PASSWORD", "ACCOUNT_BLOCKED"].includes(type)) {
+  if (progress.loginPage && progress.submitted && ["INVALID_PASSWORD", "CHANGE_PASSWORD", "ACCOUNT_BLOCKED"].includes(type)) {
     return { status: type, stage: "credentials" };
   }
   if (otpAsked) return { status: "OTP_NO_RESULT", stage: "otp-requested" };
+  if (captchaSeen || progress.captcha) {
+    return { status: "CAPTCHA_OR_BLOCK", stage: progress.submitted ? "credentials" : "login-page" };
+  }
+  if (!progress.loginPage || !progress.submitted) return { status: "LOGIN_PAGE_FAILED", stage: "login-page" };
   return { status: "LOGIN_UNKNOWN", stage: "credentials" };
 }
 
@@ -42,11 +47,13 @@ function classifyLogin({ progress, otpAsked, loginResult, thrown, captchaSeen })
  *
  * deps: { puppeteer, createScraper, CompanyTypes, executablePath, profileDir, allowedHosts,
  *         extraLaunchArgs, responder (fake bank), requireTmpfs, loginTimeoutMs,
- *         otpWaitMs, emit (otp_needed), waitForOtp (() => Promise<code|error>) }
+ *         otpWaitMs, emit (otp_needed), waitForOtp (() => Promise<code|error>),
+ *         deviceState (sanitized, lib/device-state.mjs) | null, sessionCookies (bool) }
  * credentials: { userCode, password }
  *
  * Returns either:
- *   { ok:true, session:{ scraper, page, browser, progress, redact, close }, otpAsked, otpDelivered }
+ *   { ok:true, session:{ scraper, page, browser, progress, redact, close, captureDeviceState },
+ *     otpAsked, otpDelivered, deviceCookiesRestored, deviceRestore }
  *   { ok:false, status, stage, detail, otpAsked, otpDelivered, progress, blockedHosts, failedHosts }
  */
 export async function openSession(deps, credentials) {
@@ -60,6 +67,9 @@ export async function openSession(deps, credentials) {
   let otpAsked = false;
   let otpDelivered = false;
   let captchaSeen = false;
+  let otpFailure = null;          // our own OTP wait result (never the code)
+  let deviceCookiesRestored = 0;
+  let deviceRestore = deps.deviceState ? "pending" : "none";
 
   if (deps.requireTmpfs !== false && mountType(deps.profileDir) !== "tmpfs") {
     return { ok: false, status: "PROFILE_NOT_TMPFS", stage: "preflight", otpAsked, otpDelivered,
@@ -111,6 +121,7 @@ export async function openSession(deps, credentials) {
     const code = typeof reply?.otp === "string" ? reply.otp.trim() : "";
     if (!/^[0-9]{4,8}$/.test(code)) {
       const err = reply?.error === "OTP_AMBIGUOUS" ? "OTP_AMBIGUOUS" : "OTP_TIMEOUT";
+      otpFailure = err;
       throw Object.assign(new Error("no code"), { otpErrorCode: err });
     }
     redact.add(code);
@@ -138,6 +149,15 @@ export async function openSession(deps, credentials) {
   try {
     await scraper.initialize();   // creates the page + runs preparePage (egress allowlist)
     page = scraper.page;
+    if (deps.deviceState) {
+      // Device trust from the last successful login. A failure only means "fresh device" (SMS as before).
+      try {
+        deviceCookiesRestored = await restoreState(page, deps.deviceState, redact);
+        deviceRestore = "restored";
+      } catch {
+        deviceRestore = "restore_failed";
+      }
+    }
     loginResult = await scraper.login({ userCode, password, otpCodeRetriever });
   } catch (error) {
     thrown = error;
@@ -150,12 +170,12 @@ export async function openSession(deps, credentials) {
 
   if (!loggedIn) {
     if (page) captchaSeen = await pageShowsCaptcha(page);
-    const { status, stage } = classifyLogin({ progress, otpAsked, loginResult, thrown, captchaSeen });
+    const { status, stage } = classifyLogin({ progress, otpAsked, otpFailure, loginResult, thrown, captchaSeen });
     try { await browser.close(); } catch { /* ignore */ }
     return {
       ok: false, status, stage,
       detail: redact(loginResult?.errorMessage || loginResult?.errorType || thrown?.message || "login failed"),
-      otpAsked, otpDelivered, progress,
+      otpAsked, otpDelivered, progress, deviceCookiesRestored, deviceRestore,
       blockedHosts: [...blocked], failedHosts: [...failed],
     };
   }
@@ -163,10 +183,19 @@ export async function openSession(deps, credentials) {
 
   const session = {
     scraper, page, browser, progress, redact, blocked, failed,
+    /** Bank cookies (+ localStorage) for the next run; null on any failure. Call before close(). */
+    async captureDeviceState() {
+      try {
+        return await captureState(scraper.page || page, { sessionCookies: deps.sessionCookies === true, redact });
+      } catch {
+        return null;
+      }
+    },
     async close() {
       try { await browser.close(); } catch { /* ignore */ }
       redact.forget();
     },
   };
-  return { ok: true, session, otpAsked, otpDelivered, blockedHosts: [...blocked], failedHosts: [...failed] };
+  return { ok: true, session, otpAsked, otpDelivered, deviceCookiesRestored, deviceRestore,
+    blockedHosts: [...blocked], failedHosts: [...failed] };
 }

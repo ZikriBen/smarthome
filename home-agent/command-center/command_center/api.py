@@ -11,7 +11,8 @@ from . import (approvals, cal, docker, expenses, files, google_workspace, grocer
                super_hist_deals, uptime_kuma)
 from . import jewish_cal, shabbat     # shabbat-r1: Hebrew date / zmanim (HA REST) + the Friday task list
 from . import shabbat_push            # push-r1.5: the Shabbat Web Push sink (gated by SHABBAT_PUSH_ENABLED + push-r1)
-from .config import CALLBACK_TOKEN, PRICE_NOTIFY_TOKEN, TOKEN
+from .config import CALLBACK_TOKEN, EXPENSES_WRITE_TOKEN, PRICE_NOTIFY_TOKEN, TOKEN
+from . import expenses_v2               # 0028 expenses-classify: write routes (narrow write token only)
 from .router import HTTPResult, Router
 
 
@@ -133,7 +134,53 @@ class API(BaseHTTPRequestHandler):
         """0021 expenses page (read-only GETs): EXACT method + path, see expenses.CALLBACK_ROUTES."""
         return (method, self.path.split("?", 1)[0]) in expenses.CALLBACK_ROUTES
 
+    def expenses_write_state(self):
+        """0028: 'ok' | 'disabled' (503) | 'forbidden' (403: the full/callback token on a write route) | 'unauthorized' (401).
+        Compared as bytes with hmac.compare_digest; a non-ASCII header is a clean 401. Never logs or echoes a header value."""
+        tok = EXPENSES_WRITE_TOKEN.strip(" \t\r\n\x0b\x0c").encode("utf-8")   # same strip as config.py and the kit
+        if len(tok) < 32 or tok in (TOKEN.encode("utf-8"), (CALLBACK_TOKEN or "").encode("utf-8")):
+            return "disabled"
+        got = self.headers.get("X-Expenses-Write")
+        if got is not None and hmac.compare_digest(got.encode("utf-8", "surrogateescape"), tok):
+            return "ok"
+        auth = (self.headers.get("Authorization") or "").encode("utf-8", "surrogateescape")
+        cb = (self.headers.get("X-Command-Center-Callback") or "").encode("utf-8", "surrogateescape")
+        if hmac.compare_digest(auth, f"Bearer {TOKEN}".encode("utf-8")) or (CALLBACK_TOKEN and hmac.compare_digest(cb, CALLBACK_TOKEN.encode("utf-8"))):
+            return "forbidden"
+        return "unauthorized"
+
+    def expenses_write(self):
+        state = self.expenses_write_state()
+        if state == "disabled":
+            return self.send_json(503, {"error": "writes_disabled"})
+        if state == "forbidden":
+            return self.send_json(403, {"error": "forbidden"})
+        if state != "ok":
+            return self.send_json(401, {"error": "unauthorized"})
+        try:
+            n = int(self.headers.get("Content-Length", "0") or 0)
+        except ValueError:
+            return self.send_json(400, {"error": "bad_request"})
+        if n < 0 or n > expenses_v2.MAX_BODY:
+            return self.send_json(413, {"error": "too_large"})
+        try:
+            payload = json.loads(self.rfile.read(n) or b"{}")
+        except (ValueError, UnicodeDecodeError):
+            return self.send_json(400, {"error": "bad_request", "detail": "JSON object expected"})
+        if not isinstance(payload, dict):
+            return self.send_json(400, {"error": "bad_request", "detail": "JSON object expected"})
+        try:
+            status, data = expenses_v2.handle_write(self.path, payload, self.headers.get("X-Kit-Session"))
+            return self.send_json(status, data)
+        except HTTPResult as res:
+            return self.send_json(res.status, res.data)
+        except Exception as exc:
+            return self.send_json(500, {"error": "internal", "detail": type(exc).__name__})
+
     def do_POST(self):
+        # 0028: expenses writes take ONLY the kit's narrow write token (checked before any other credential path)
+        if expenses_v2.write_route(self.path) is not None:
+            return self.expenses_write()
         approval_match = re.fullmatch(
             r"/v1/approvals/([0-9a-f]{18})/(approve|deny)", self.path)
         # 0015: the season card's own buttons (sq:…) reach ONLY this route with the narrow callback token. No op

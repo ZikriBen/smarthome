@@ -2,7 +2,7 @@
 """One-off repair of the Hapoalim archive after fix3 (run ONLY with Ben's approval, at deploy).
 
 Usage:
-  sudo hapoalim-archive-repair [--dry-run] [--archive DIR] [--out DIR] [--account-suffix NNNN]
+  sudo hapoalim-archive-repair [--dry-run] [--archive DIR] [--out DIR] [--ask-account-suffix | --account-suffix-stdin]
                                [--backup-dir DIR] [csv...]
 
 * re-keys every month file with the v2 key (reference is not unique),
@@ -13,11 +13,16 @@ Usage:
 * real run: tar.gz backup of the archive dir first (0600, default data/hapoalim/archive-backups/).
 --dry-run prints before/after row counts and coverage per month and writes nothing.
 Never prints amounts or descriptions.
+hapoalim-fix-r4 (r3 review N7): the real last 4 digits of a masked account come from a hidden prompt
+(--ask-account-suffix) or stdin (--account-suffix-stdin), never argv (sudo logs the whole COMMAND line, ps shows it).
+The old --account-suffix NNNN still works but warns.
 """
 from __future__ import annotations
 
 import argparse
+import getpass
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -30,24 +35,49 @@ import archive  # noqa: E402
 DATA = Path("/home/ben/smarthome/data/hapoalim")
 
 
+def read_suffix(args, parser, ask=getpass.getpass, stdin=None):
+    """r4 (r3 review N7): same rules as hapoalim-archive-import. Never echoed or printed."""
+    if args.ask_account_suffix:
+        value = ask("last 4 digits of the CHECKING account (hidden): ")
+    elif args.account_suffix_stdin:
+        value = (stdin or sys.stdin).readline()
+    elif args.account_suffix is not None:
+        print("WARN --account-suffix is visible in ps and in sudo's log; next time use --ask-account-suffix",
+              file=sys.stderr)
+        value = args.account_suffix
+    else:
+        return None
+    value = str(value or "").strip()
+    if not re.fullmatch(r"\d{4}", value):
+        parser.error("the account suffix must be exactly 4 digits (value not shown)")
+    return value
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("csv", nargs="*", type=Path)
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--archive", type=Path, default=Path(os.environ.get("HAPOALIM_ARCHIVE_DIR", DATA / "archive")))
     p.add_argument("--out", type=Path, default=Path(os.environ.get("HAPOALIM_OUT_DIR", DATA / "out")))
-    p.add_argument("--account-suffix", default=None)
+    how = p.add_mutually_exclusive_group()
+    how.add_argument("--ask-account-suffix", action="store_true",
+                     help="ask for the real last 4 digits at a hidden prompt (nothing in argv or logs)")
+    how.add_argument("--account-suffix-stdin", action="store_true",
+                     help="read the real last 4 digits from the first line of stdin")
+    how.add_argument("--account-suffix", default=None,
+                     help="DISCOURAGED: visible in ps and in sudo's log; use --ask-account-suffix")
     p.add_argument("--backup-dir", type=Path, default=None)
     p.add_argument("--uid", type=int, default=int(os.environ.get("HAPOALIM_OUT_UID", "1000")))
     p.add_argument("--gid", type=int, default=int(os.environ.get("HAPOALIM_OUT_GID", "1000")))
     args = p.parse_args(argv)
+    suffix = read_suffix(args, p)
     if not args.archive.is_dir():
         print(f"no archive dir {args.archive}", file=sys.stderr)
         return 2
     csvs = args.csv or sorted(args.out.glob("hapoalim-*-checking_transactions.csv"))
     try:
         res = archive.repair_archive(args.archive, csvs, dry_run=args.dry_run,
-                                     account_suffix_override=args.account_suffix,
+                                     account_suffix_override=suffix,
                                      backup_dir=args.backup_dir, uid=args.uid, gid=args.gid)
     except ValueError as exc:
         print(f"REFUSED: {exc}", file=sys.stderr)

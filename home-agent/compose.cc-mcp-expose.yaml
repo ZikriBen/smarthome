@@ -1,0 +1,26 @@
+# חבילה B — override לחשיפה של command-center-mcp לסוכן אחד בטיילנט.
+# פורסים רק אחרי שחבילה A (pkg-a2) עלתה ועובדת.
+#
+# הקובץ נטען אחרון, מעל רשימת ה-compose החיה (CF מצעד 0),
+# שחייבת לכלול את compose.cc-mcp-auth.yaml של חבילה A.
+# הוא לא מגדיר secrets ולא נוגע ב-Hermes: את אלה נותנת חבילה A.
+#
+# מה הוא מוסיף, רק ל-command-center-mcp:
+#   1. קישור פורט על loopback בלבד: 127.0.0.1:18765 -> 8000.
+#      אף פעם לא 0.0.0.0 ולא כתובת 100.x.
+#      tailscale serve (HTTPS 9443, טיילנט בלבד) מעביר אל 127.0.0.1:18765.
+#   2. MCP_EXTRA_ALLOWED_HOSTS = <שם ה-MagicDNS של ה-NUC>:9443.
+#      המשתנה מוסיף ל-allowed_hosts ולא מחליף אותו,
+#      כך ש-command-center-mcp:8000 נשאר ו-Hermes ממשיך לעבוד.
+#
+# CC_MCP_TS_HOST: בן מייצא אותו בעצמו לפני docker compose,
+# מתוך tailscale status --json (ראו DEPLOY-AND-ROLLBACK-he.md, צעד 0).
+# התחביר ${CC_MCP_TS_HOST:?...} עוצר את compose אם המשתנה חסר או ריק,
+# ולכן אי אפשר לעלות עם placeholder. הקובץ עצמו לא מכיל שם טיילנט.
+
+services:
+  command-center-mcp:
+    ports:
+      - "127.0.0.1:18765:8000"
+    environment:
+      MCP_EXTRA_ALLOWED_HOSTS: "${CC_MCP_TS_HOST:?Set CC_MCP_TS_HOST to NUC MagicDNS name}:9443"

@@ -10,8 +10,10 @@ Super-Hist already uses the **Forward SMS** app → `@zikri_sms_relay_bot` → H
    `BankHapoalim`, or a short number). Never "all senders".
 3. **Content filter** (if the app supports regex):
    ```
-   ^(?!.*(העברה|העברת|להעברת|תשלום|מוטב|אישור פעולה|אישור עסקה|עסקה|כרטיס|הוראת קבע|הרשאה לחיוב)).*(כניסה|התחברות|הזדהות|אימות|הפועלים).*$
+   (?s)^(?!.*(העברה|העברת|להעברת|תשלום|מוטב|אישור פעולה|אישור עסקה|עסקה|כרטיס|הוראת קבע|הרשאה לחיוב)).*(כניסה|התחברות|הזדהות|אימות|הפועלים).*$
    ```
+   `(?s)` is required (hapoalim-fix-r1): bank SMSes are multi-line (e.g. a WebOTP `@bankhapoalim.co.il #…` line) and
+   in Android/Java regex `.` does not cross a newline, so without it the rule never fires on such an SMS.
    If only "contains" is available: contains `הפועלים` or `כניסה`. The relay still rejects transfer/approval words.
 4. **Template:** `#OTP hapoalim {msg}`
 5. **Destination:** the same private chat with `@zikri_sms_relay_bot` as Super-Hist.
@@ -23,7 +25,8 @@ Super-Hist already uses the **Forward SMS** app → `@zikri_sms_relay_bot` → H
 * Super-Hist codes stay under site `super_hist` and are never returned for a Hapoalim run (and the reverse:
   a message that mentions Super-Hist/ההסתדרות is dropped for `hapoalim`).
 * Transfer/payment/beneficiary SMSes match the reject list and are dropped (fail closed).
-* The runner only accepts a code with `received >= requested_at` (the moment Ben asked), waits ≤ 120 s,
+* The runner only accepts a code with `received >= requested_at` (the moment Ben asked), waits ≤ 240 s
+  (HAPOALIM_OTP_TIMEOUT; `hapoalim_status.otp_wait` shows "awaiting" + seconds left meanwhile),
   reads once, then deletes every `hapoalim` row.
 
 ## Do not

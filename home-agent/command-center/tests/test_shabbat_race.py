@@ -35,7 +35,7 @@ class Midnight(Base):
         NOTES.append(("resp", out["list"]["is_friday"], out["list"]["instance"] is not None))
         self.assertFalse(out["list"]["is_friday"])          # the save's own response is computed for ITS day (Thursday)
         lst = S.w_list({}, {})
-        self.assertEqual([i["text"] for i in lst["instance"]["items"]], ["A", "B"])   # today's list from the OLD template
+        self.assertEqual([i["text"] for i in lst["instance"]["items"]], ["A", "C"])   # v0.4: the late save reaches today's list
         self.assertEqual([t["text"] for t in lst["template"]], ["A", "C"])
         self.assertEqual(lst["template_rev"], self.rev + 1)
 
@@ -96,8 +96,7 @@ class Grace(Base):
         """איפכא's grace edge: uncheck at +11 s (after the grace), RE-CHECK at +12 s, before the scheduler's claim -> still sent once."""
         r = S.w_list({}, {})["template_rev"]
         S.w_template_save({"base_rev": r, "items": [{"text": "A"}]}, {})
-        # template edits apply next Friday -> move to next Friday
-        self.clock.t = FRI + dt.timedelta(days=7)
+        # v0.4: template edits reach today's list -> the same Friday works
         iid = S.w_list({}, {})["instance"]["items"][0]["id"]
         self.assertTrue(self.check(iid)["announced_now"])
         self.clock.adv(11); self.check(iid, done=False)   # 11 s: after grace, before a tick that would claim

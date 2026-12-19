@@ -20,7 +20,7 @@ COPY --chmod=0644 cc_approvals.py /opt/hermes/plugins/platforms/telegram/cc_appr
 COPY --chmod=0644 cc_price_alerts.py /opt/hermes/plugins/platforms/telegram/cc_price_alerts.py
 # otp-relay core (also loaded as a Hermes plugin from /opt/data/plugins), imported by the adapter's early
 # forward-bot intercept, which must run before the adapter's auth gate.
-COPY --chmod=0644 plugins/otp-relay/__init__.py plugins/otp-relay/otp_inbox.py /opt/hermes/plugins/platforms/telegram/otp_relay/
+COPY --chmod=0644 plugins/otp-relay/__init__.py plugins/otp-relay/otp_inbox.py plugins/otp-relay/clock_context.py plugins/otp-relay/relay_health.py /opt/hermes/plugins/platforms/telegram/otp_relay/
 # Belt and braces (any builder, any host modes): world-readable plugin tree, then fail the
 # BUILD, not the bot, if anything the runtime user loads is still unreadable.
 RUN chmod 0755 /usr/local/bin/hermes-network-guard \

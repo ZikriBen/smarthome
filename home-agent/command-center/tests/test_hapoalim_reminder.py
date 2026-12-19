@@ -165,8 +165,9 @@ class MonthlyCheck(Base):
         st, b = self.call({"month": self.ym})
         self.assertEqual((st, b["status"], b["gaps"]), (200, "card", 1))
         self.assertEqual(b["missing"][0], {"from": months[-1][0], "to": months[-1][1]})
-        self.assertEqual(b["fetch_from"], months[-1][0])
-        self.assertEqual(b["fetch_to"], self.today)          # propose_sync's own range (+ its 3-day re-pull)
+        # hapoalim-fix-r1: the fetch starts SYNC_OVERLAP_DAYS (3) before the last archived day (re-read, deduped)
+        self.assertEqual(b["fetch_from"], arch.add_days(months[-2][1], -2))   # re-read the last 3 archived days
+        self.assertEqual(b["fetch_to"], self.today)          # always through today (server clock)
         rows = self.cards()
         self.assertEqual(len(rows), 1)
         self.assertEqual((rows[0][0], rows[0][1]), (b["approval_id"], "pending"))
@@ -189,18 +190,30 @@ class MonthlyCheck(Base):
         st, b = self.call({"month": self.ym})
         self.assertEqual(b["status"], "card")
         self.assertEqual(b["missing"], [{"from": arch.add_days(half, 1), "to": last_b}])
-        self.assertEqual(b["fetch_from"], arch.add_days(half, 1))
+        self.assertEqual(b["fetch_from"], arch.add_days(half, -2))   # hapoalim-fix-r1: re-read the last 3 archived days
+        self.assertEqual(b["fetch_to"], self.today)
         self.assertEqual(len(self.cards()), 1)
 
     def test_approve_uses_existing_on_demand_path(self):
         self.cover(self.full_months()[1:])
         st, b = self.call({"month": self.ym})
         self.assertEqual(b["status"], "card")
-        res = approvals.decide(b["approval_id"], "approve", via="button", actor="Ben")
-        self.assertEqual(res.get("status"), "executed")
-        req = json.loads((self.spool / "request.json").read_text())
-        self.assertEqual(req["actions"][0]["name"], "checking_transactions")
-        self.assertEqual(req["actions"][0]["from"], b["fetch_from"])
+        with mock.patch.object(hapoalim, "WATCH_POLL_S", 0.02):
+            res = approvals.decide(b["approval_id"], "approve", via="button", actor="Ben")
+            # hapoalim-fix-r2 (bug C): "running" until the host run reported; executed only for DONE/COVERED
+            self.assertEqual(res.get("status"), "running")
+            req = json.loads((self.spool / "request.json").read_text())
+            self.assertEqual(req["actions"][0]["name"], "checking_transactions")
+            self.assertEqual(req["actions"][0]["from"], b["fetch_from"])
+            st, b2 = self.call({"month": self.ym})
+            self.assertEqual((b2["status"], b2["approval_status"]), ("already_done", "running"))
+            (self.spool / f"status-{req['run_id']}.json").write_text(json.dumps(
+                {"status": "DONE", "runId": req["run_id"], "transactionCount": 3,
+                 "archive": {"ok": True, "new": 3, "updated": 0, "rowsIn": 3, "rowsKept": 3}}))
+            for _ in range(200):
+                if approvals.get(b["approval_id"])["status"] != "running":
+                    break
+                time.sleep(0.02)
         st, b2 = self.call({"month": self.ym})
         self.assertEqual((b2["status"], b2["approval_status"]), ("already_done", "executed"))
         self.assertEqual(len(self.cards()), 1)

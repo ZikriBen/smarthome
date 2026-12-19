@@ -81,6 +81,11 @@ services:
     build: ./command-center
     container_name: command-center
     restart: unless-stopped
+    # 0028 expenses-classify: COMMAND_CENTER_EXPENSES_WRITE_TOKEN only (one line). 0600, owner = the deploy user, under ./secrets/
+    # (never mounted into hermes or command-center-mcp). Missing file = writes disabled (503 writes_disabled), reads unaffected.
+    env_file:
+      - path: ./secrets/expenses-write/cc.env
+        required: false
     environment:
       COMMAND_CENTER_TOKEN: ${COMMAND_CENTER_TOKEN:?set COMMAND_CENTER_TOKEN in .env}
       COMMAND_CENTER_CALLBACK_TOKEN: ${COMMAND_CENTER_CALLBACK_TOKEN:?set COMMAND_CENTER_CALLBACK_TOKEN in .env}

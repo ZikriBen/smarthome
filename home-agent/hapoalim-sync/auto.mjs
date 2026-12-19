@@ -6,16 +6,19 @@
 //
 // Started only by the root host runner (host/hapoalim-runner.py) as a hardened one-shot container.
 // Protocol (lib/protocol.mjs):
-//   runner -> container, line 1 : {userCode, password, actions?: [{name, ...params}]}
+//   runner -> container, line 1 : {userCode, password, actions?: [{name, ...params}], deviceState?}
 //   container -> runner          : {event:"otp_needed"}
 //   runner -> container, line 2 : {otp} | {otp:null, error}
-//   container -> runner          : {event:"result", report, files:[{kind,nameHint,body}]}
+//   container -> runner          : {event:"result", report, files:[{kind,nameHint,body}], deviceState?}
+//   deviceState (hapoalim-fix-r1): the bank's cookies from the last successful login, decrypted by the runner;
+//   returned (re-captured) only after a successful login, top-level, never inside `report`. Counts only in report.
 import { readdir, rm } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
 
 import { list as listActions, prepare, runAll } from "./lib/actions/index.mjs";
+import { sanitizeState } from "./lib/device-state.mjs";
 import { parseAllowlist } from "./lib/egress.mjs";
 import { createLineReader, makeEmitter, parseJsonLine } from "./lib/protocol.mjs";
 import { openSession, STOP_TODAY } from "./lib/session.mjs";
@@ -26,11 +29,15 @@ const OFFLINE_ARGS = ["--proxy-server=http://127.0.0.1:9", "--host-resolver-rule
 export function envOptions(env = process.env) {
   const int = (v, d, lo, hi) => (/^\d{1,6}$/.test(String(v ?? "")) && +v >= lo && +v <= hi ? +v : d);
   return {
-    otpWaitMs: int(env.HAPOALIM_OTP_WAIT_MS, 150_000, 1_000, 300_000),
+    // Runner sends (HAPOALIM_OTP_TIMEOUT + 30) s; the runner's own cap is 290 s -> up to 320 s here.
+    otpWaitMs: int(env.HAPOALIM_OTP_WAIT_MS, 270_000, 1_000, 330_000),
     loginTimeoutMs: int(env.HAPOALIM_LOGIN_TIMEOUT_MS, 180_000, 5_000, 300_000),
     extraHosts: env.HAPOALIM_EXTRA_HOSTS || "",
     maskAccounts: env.HAPOALIM_MASK_ACCOUNTS !== "0",
     defaultDays: int(env.HAPOALIM_DAYS, 45, 1, 365),
+    deviceState: env.HAPOALIM_DEVICE_STATE !== "0",
+    deviceStateMaxDays: int(env.HAPOALIM_DEVICE_STATE_MAX_DAYS, 90, 1, 400),
+    sessionCookies: env.HAPOALIM_DEVICE_SESSION_COOKIES === "1",
   };
 }
 
@@ -87,6 +94,18 @@ export async function runAuto(deps, opts = envOptions()) {
   const first = parseJsonLine(await deps.lines.next(CREDENTIALS_TIMEOUT_MS));
   if (!first) return { report: finish({ status: "NO_CREDENTIALS" }), files: [] };
 
+  // Device trust: validated here (domain allowlist, caps, max age); a bad blob is just ignored ("fresh device").
+  const dev = opts.deviceState === false
+    ? { state: null, reason: first.deviceState ? "disabled" : "none" }
+    : sanitizeState(first.deviceState, { maxAgeDays: opts.deviceStateMaxDays ?? 90,
+      sessionCookies: opts.sessionCookies === true });
+  first.deviceState = undefined;
+  const deviceFields = (o) => ({
+    deviceState: o?.deviceRestore === "restored" ? "restored"
+      : (o?.deviceRestore === "restore_failed" ? "restore_failed" : dev.reason),
+    deviceCookiesRestored: o?.deviceCookiesRestored || 0,
+  });
+
   const plan = prepareActions(first.actions, opts);
   if (!plan.ok) {
     return { report: finish({ status: "BAD_ACTIONS", detail: plan.error }), files: [] };
@@ -114,6 +133,8 @@ export async function runAuto(deps, opts = envOptions()) {
     loginTimeoutMs: opts.loginTimeoutMs,
     emit: deps.emit,
     waitForOtp,
+    deviceState: dev.state,
+    sessionCookies: opts.sessionCookies === true,
   }, { userCode: first.userCode, password: first.password });
 
   // Drop credentials from memory ASAP.
@@ -128,6 +149,7 @@ export async function runAuto(deps, opts = envOptions()) {
       detail: opened.detail,
       blockedHosts: opened.blockedHosts, failedHosts: opened.failedHosts,
       warnings: plan.warnings,
+      ...deviceFields(opened), deviceCookiesSaved: 0,
     });
     if (["preflight", "launch"].includes(report.stage)) report.stopForToday = false;
     if (report.stage === "login-page" && report.status === "LOGIN_PAGE_FAILED") report.stopForToday = false;
@@ -137,12 +159,17 @@ export async function runAuto(deps, opts = envOptions()) {
 
   let actionResults = [];
   let files = [];
+  let deviceOut = null;
   try {
     actionResults = await runAll(opened.session, plan.prepared);
     for (const r of actionResults) {
       for (const f of r.files || []) files.push({ kind: f.kind, nameHint: f.nameHint, body: f.body });
     }
   } finally {
+    // The login succeeded, so the bank's cookies now describe a trusted device (even if an action failed).
+    if (opts.deviceState !== false && typeof opened.session.captureDeviceState === "function") {
+      deviceOut = await opened.session.captureDeviceState();
+    }
     await opened.session.close();
     await wipeDir(deps.profileDir);
   }
@@ -164,9 +191,10 @@ export async function runAuto(deps, opts = envOptions()) {
     firstDate: tx?.firstDate, lastDate: tx?.lastDate, monthsCovered: tx?.monthsCovered,
     from: tx?.from, to: tx?.to, retrieval: tx?.retrieval,
     profileWiped: (await readdir(deps.profileDir).catch(() => [])).length === 0,
+    ...deviceFields(opened), deviceCookiesSaved: deviceOut ? deviceOut.cookies.length : 0,
   });
-  // Never put file bodies on the report (they travel in `files`).
-  return { report, files };
+  // Never put file bodies on the report (they travel in `files`), nor the device state (top-level, runner only).
+  return deviceOut ? { report, files, deviceState: deviceOut } : { report, files };
 }
 
 function silenceConsole() {
@@ -202,7 +230,7 @@ async function main() {
     extraLaunchArgs = OFFLINE_ARGS;
   }
   const opts = envOptions();
-  const { report, files } = await runAuto({
+  const { report, files, deviceState } = await runAuto({
     lines, emit, puppeteer, createScraper, CompanyTypes,
     executablePath: process.env.CHROMIUM_PATH || "/usr/bin/chromium",
     profileDir: process.env.HAPOALIM_PROFILE_DIR || "/profile",
@@ -211,7 +239,8 @@ async function main() {
     responder, extraLaunchArgs,
   }, opts);
   // Strip file bodies from the report path; send them alongside.
-  emit({ event: "result", report, files: files.map((f) => ({ kind: f.kind, nameHint: f.nameHint, body: f.body })) });
+  emit({ event: "result", report, files: files.map((f) => ({ kind: f.kind, nameHint: f.nameHint, body: f.body })),
+    ...(deviceState ? { deviceState } : {}) });
   lines.close();
   process.exitCode = report.status === "DONE" ? 0 : (report.stage === "preflight" ? 2 : 1);
   setTimeout(() => process.exit(process.exitCode), 200).unref();

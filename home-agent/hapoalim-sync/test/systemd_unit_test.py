@@ -21,6 +21,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent.parent
 UNIT = HERE / "host" / "hapoalim-run.service"
 SETUP = HERE / "host" / "setup-host.sh"
+INSTALL_UNIT = HERE / "host" / "install-unit.sh"   # hapoalim-fix-r2: the unit/drop-in part of setup-host.sh
 
 DEFAULT_OUT = "/home/ben/smarthome/data/hapoalim/out"
 DEFAULT_DATA = "/home/ben/smarthome/data/hapoalim"
@@ -55,10 +56,11 @@ class SystemdUnitTests(unittest.TestCase):
         self.assertTrue(env.get("HAPOALIM_INBOX_DB", "").startswith(DEFAULT_INBOX_DIR + "/"))
 
     def test_setup_host_emits_paths_dropin_from_vars(self):
-        text = SETUP.read_text()
+        text = SETUP.read_text() + INSTALL_UNIT.read_text()
         self.assertIn("HAPOALIM_OUT_DIR", text)
         self.assertIn("HAPOALIM_INBOX_DB", text)
-        self.assertIn("hapoalim-run.service.d/paths.conf", text)
+        self.assertIn("install-unit.sh", SETUP.read_text())
+        self.assertIn('$DROP/paths.conf', text)
         self.assertIn("ReadWritePaths=$DATA_DIR $INBOX_DIR", text)
         self.assertIn("archive.py", text)
         self.assertIn("hapoalim-archive-import", text)

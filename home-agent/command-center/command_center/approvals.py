@@ -38,10 +38,19 @@ try:
 except Exception:  # already there
     pass
 RESTART_TEXT = "Command Center הופעל מחדש באמצע הביצוע — התוצאה לא ידועה, בדוק באתר"
+# hapoalim-fix-r3 (r2 review N5): a background worker whose real work runs OUTSIDE this process (the Hapoalim host run on
+# the NUC) records that outside reference with bind_ref(). Such a row survives a restart for RESUME_MAX_S so its module
+# can re-attach (hapoalim.resume_watchers); every other "running" row fails at once, exactly as before.
+RESUME_MAX_S = 40 * 60
+connection.execute("CREATE TABLE IF NOT EXISTS approval_refs (id TEXT PRIMARY KEY, ref TEXT NOT NULL, "
+                   "bound_at INTEGER NOT NULL)")
+_RESUMABLE = "id IN (SELECT id FROM approval_refs WHERE bound_at >= ?)"
+_resume_cut = int(time.time()) - RESUME_MAX_S
 # A background run cannot survive a restart (its thread is gone): never leave it "running" forever.
 connection.execute("UPDATE approval_decisions SET error=? WHERE id IN (SELECT id FROM approvals WHERE "
-                   "status='running')", (RESTART_TEXT,))
-connection.execute("UPDATE approvals SET status='failed' WHERE status='running'")
+                   "status='running' AND NOT " + _RESUMABLE + ")", (RESTART_TEXT, _resume_cut))
+connection.execute("UPDATE approvals SET status='failed' WHERE status='running' AND NOT " + _RESUMABLE,
+                   (_resume_cut,))
 connection.commit()
 
 _background = set()
@@ -94,6 +103,53 @@ def close(ident, decision, via="button", actor="", text=""):
                                          str(text or "")[:3500] or None))
         connection.commit()
     return bool(done)
+
+
+def bind_ref(ident, ref):
+    """r3 (N5): record the outside reference (e.g. a host run id) a running background approval follows."""
+    with approval_lock:
+        connection.execute("INSERT OR REPLACE INTO approval_refs (id,ref,bound_at) VALUES (?,?,?)",
+                           (ident, str(ref)[:64], int(time.time())))
+        connection.commit()
+
+
+def running_refs(action):
+    """r3 (N5): [(id, ref, bound_at)] of this action's approvals that are still running and have a recorded ref."""
+    with approval_lock:
+        return [tuple(r) for r in connection.execute(
+            "SELECT a.id, r.ref, r.bound_at FROM approvals a JOIN approval_refs r ON r.id = a.id "
+            "WHERE a.action=? AND a.status='running' ORDER BY r.bound_at", (action,)).fetchall()]
+
+
+def settle_executing(action, is_live, fail_text, now=None):
+    """hapoalim-fix-r4 (r3 review N8): call ONLY at app start (api.run -> register_actions), when no executor of this
+    process can be mid-flight. This action's approvals the previous process left in 'executing' (it died inside the
+    handler, e.g. between queueing the host run and returning) would otherwise stay 'executing' forever (the import
+    sweep only touches 'running'). With a fresh ref whose outside run is_live(ref) -> 'running' (the module's resume
+    re-attaches it); otherwise -> failed with fail_text. -> (adopted ids, failed ids)."""
+    cut = int(time.time() if now is None else now) - RESUME_MAX_S
+    with approval_lock:
+        rows = connection.execute(
+            "SELECT a.id, r.ref, r.bound_at FROM approvals a LEFT JOIN approval_refs r ON r.id = a.id "
+            "WHERE a.action=? AND a.status='executing'", (action,)).fetchall()
+    adopted, failed = [], []
+    for ident, ref, bound_at in rows:
+        live = False
+        if ref is not None and bound_at is not None and int(bound_at) >= cut:
+            try:
+                live = bool(is_live(ref))
+            except Exception:  # noqa: BLE001 - an unreadable spool must not keep a card stuck
+                live = False
+        if live:
+            with approval_lock:
+                n = connection.execute("UPDATE approvals SET status='running' WHERE id=? AND status='executing'",
+                                       (ident,)).rowcount
+                connection.commit()
+            if n:
+                adopted.append(ident)
+        elif finish_background(ident, False, fail_text):
+            failed.append(ident)
+    return adopted, failed
 
 
 def payload_of(ident):

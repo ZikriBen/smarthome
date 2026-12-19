@@ -22,7 +22,14 @@ Environment=HAPOALIM_ARCHIVE_DIR=/home/ben/smarthome/data/hapoalim/archive
 Environment=HAPOALIM_OUT_UID=1000
 Environment=HAPOALIM_OUT_GID=1000
 Environment=HAPOALIM_INBOX_DB=/home/ben/smarthome/home-agent/hermes/otp/codes.sqlite
-Environment=HAPOALIM_OTP_TIMEOUT=120
+# hapoalim-fix-r1: 240 s for the SMS to reach the relay (was 120); whole-run deadline 600 s (was the 420 default).
+Environment=HAPOALIM_OTP_TIMEOUT=240
+Environment=HAPOALIM_RUN_DEADLINE=600
+# Device trust (bank cookies from the last successful login, systemd-creds-encrypted in /var/lib/hapoalim,
+# root 0600). 0 = off. Bug-A guard: a sync always fetches through today (0 = old behaviour).
+Environment=HAPOALIM_DEVICE_STATE=1
+Environment=HAPOALIM_DEVICE_STATE_MAX_DAYS=90
+Environment=HAPOALIM_FETCH_THROUGH_TODAY=1
 Environment=HAPOALIM_DAYS=45
 Environment=HAPOALIM_RETENTION_DAYS=7
 Environment=HAPOALIM_REPULL_DAYS=3

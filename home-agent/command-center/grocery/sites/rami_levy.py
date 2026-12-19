@@ -35,7 +35,7 @@ WEB_ORIGIN = "https://www.rami-levy.co.il"
 API_ORIGIN = "https://www-api.rami-levy.co.il"
 SEARCH_URL = WEB_ORIGIN + "/api/search"
 CATALOG_URL = WEB_ORIGIN + "/api/catalog?"
-BEN_STORE = "1333"               # the household's delivery-area store, area 117 (see module docstring)
+BEN_STORE = "1333"               # <town> area 117 (see module docstring)
 GUEST_STORE = "331"              # the site's anonymous default
 
 
