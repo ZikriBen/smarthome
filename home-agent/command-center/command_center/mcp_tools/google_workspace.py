@@ -30,7 +30,7 @@ def register(mcp, client):
                                by_weekday: list[Weekday] | None = None, interval: int = 1,
                                until: str = "", count: int = 0, rrule: str = "",
                                time_zone: str = "Asia/Jerusalem") -> dict:
-        """Propose one primary-calendar event, or ONE recurring series. For repeats (e.g. every Mon+Fri for 6 months) make a single call with freq (+by_weekday for WEEKLY) and until (YYYY-MM-DD, inclusive) or count; never call once per date. start/end = the first occurrence: timezone-bearing ISO datetimes, or ISO dates (exclusive end) for all-day. rrule = optional raw RRULE instead of freq. Returns the rule text and occurrence count to show the user. Call only after explicit confirmation; requires an Approve tap."""
+        """Propose one primary-calendar event, or ONE recurring series. For repeats (e.g. every Mon+Fri for 6 months) make a single call with freq (+by_weekday for WEEKLY) and until (YYYY-MM-DD, inclusive) or count; never call once per date. start/end = the first occurrence: timezone-bearing ISO datetimes, or ISO dates (exclusive end) for all-day. rrule = optional raw RRULE instead of freq. Returns the rule text, occurrence count, and an approval_id to show the user. Call only after explicit confirmation. On a card channel this requires an Approve tap; on a plain-text channel (e.g. WhatsApp) that can't render a card, show the rule/occurrence summary as plain text and call confirm_approval(approval_id) only after the user's explicit confirmation."""
         return client.request("POST", "/proposals/calendar-create", {
             "summary": summary, "start": start, "end": end, "location": location,
             "recurrence": _recurrence(freq, by_weekday, interval, until, count, rrule, time_zone)})
@@ -43,7 +43,7 @@ def register(mcp, client):
                                       by_weekday: list[Weekday] | None = None,
                                       interval: int = 1, until: str = "", count: int = 0,
                                       rrule: str = "") -> dict:
-        """Propose replacing title, start, end and location of one primary-calendar event. scope='series' changes the whole recurring series (any instance ID works; its first date is kept, time of day comes from start/end); add freq/until etc. only to change the repeat rule, e.g. end it earlier. Start/end: ISO dates (exclusive end) or timezone-bearing ISO datetimes. Use an exact ID from calendar_events after explicit confirmation; requires an Approve tap."""
+        """Propose replacing title, start, end and location of one primary-calendar event. scope='series' changes the whole recurring series (any instance ID works; its first date is kept, time of day comes from start/end); add freq/until etc. only to change the repeat rule, e.g. end it earlier. Start/end: ISO dates (exclusive end) or timezone-bearing ISO datetimes. Use an exact ID from calendar_events after explicit confirmation. On a card channel this requires an Approve tap; on a plain-text channel (e.g. WhatsApp), show the change as plain text and call confirm_approval(approval_id) only after the user's explicit confirmation."""
         return client.request("POST", "/proposals/calendar-update", {
             "event_id": event_id, "summary": summary, "start": start, "end": end,
             "location": location, "scope": scope,
@@ -52,7 +52,7 @@ def register(mcp, client):
     @mcp.tool()
     def propose_calendar_event_delete(event_id: str,
                                       scope: Literal["this", "series"] = "this") -> dict:
-        """Propose permanently deleting one primary-calendar event, or with scope='series' the whole recurring series it belongs to (one approval). Use only an exact event ID from calendar_events after the user explicitly confirms. Requires an Approve tap."""
+        """Propose permanently deleting one primary-calendar event, or with scope='series' the whole recurring series it belongs to (one approval). Use only an exact event ID from calendar_events after the user explicitly confirms. On a card channel this requires an Approve tap; on a plain-text channel (e.g. WhatsApp), show what will be deleted as plain text and call confirm_approval(approval_id) only after the user's explicit confirmation."""
         return client.request("POST", "/proposals/calendar-delete", {
             "event_id": event_id, "scope": scope})
 
@@ -69,6 +69,6 @@ def register(mcp, client):
 
     @mcp.tool()
     def propose_gmail_send(to: str, subject: str, body: str) -> dict:
-        """Propose sending one plain-text email from the home Gmail account. Call only after the user has explicitly confirmed the exact recipient, subject, and body; the proposal still requires an Approve button tap."""
+        """Propose sending one plain-text email from the home Gmail account. Call only after the user has explicitly confirmed the exact recipient, subject, and body. On a card channel the proposal still requires an Approve button tap; on a plain-text channel (e.g. WhatsApp), show the recipient/subject/body as plain text and call confirm_approval(approval_id) only after the user's explicit confirmation."""
         return client.request("POST", "/proposals/gmail-send", {
             "to": to, "subject": subject, "body": body})

@@ -32,8 +32,10 @@ def register(mcp, client):
         retry today; answer from the archive or suggest tomorrow. Result PROVIDER_STOPPED_TODAY: Cal blocked
         the fetch today on account `triggered_by`, so EVERY Cal account is stopped until midnight — do not offer
         or retry any Cal account today. Result COVERED: archive already has those
-        months — no approval/SMS; use card_read_month / card_read_range. Result pending_approval: show `text`
-        and append [[CC_APPROVAL:<approval_id>]]. After approval the NUC logs in once; an SMS code is relayed
+        months — no approval/SMS; use card_read_month / card_read_range. Result pending_approval: on a card
+        channel show `text` and append [[CC_APPROVAL:<approval_id>]]; on a plain-text channel (e.g. WhatsApp),
+        show `text` as plain text and call confirm_approval(approval_id) only after explicit confirmation.
+        After approval the NUC logs in once; an SMS code is relayed
         automatically only if the card company asks — tell Ben NOT to log in meanwhile. Then card_status."""
         return client.request("POST", "/proposals/card-sync",
                               {"from_month": from_month or None, "to_month": to_month or None,

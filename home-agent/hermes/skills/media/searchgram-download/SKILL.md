@@ -32,7 +32,7 @@ on the public web.
 
 ## Full Season (use this path for "download season N of X")
 
-Use the season tools instead of paging through `searchgram_search` results.
+Use the season tools instead of paging through `media_search` results.
 The season CARD is rendered by Command Center (exact numbers, Hebrew, its own
 buttons); your job is to start it, answer questions and pass edits.
 
@@ -96,16 +96,16 @@ buttons); your job is to start it, answer questions and pass edits.
    where Hebrew results are more likely to include Hebrew subtitles. Only if
    the Hebrew search has zero results, retry once with the English title. Do
    not search English first unless the user explicitly requests it.
-2. Call `searchgram_search` with that query. Present the current page as a
+2. Call `media_search` with that query. Present the current page as a
    short numbered list containing title and size. Include the page number when
    there is more than one page.
-3. If the user asks for more or earlier results, call `searchgram_next_page` or
-   `searchgram_previous_page` using the returned `search_id`. Present the new
+3. If the user asks for more or earlier results, call `media_search_next_page` or
+   `media_search_previous_page` using the returned `search_id`. Present the new
    numbered list; numbers always refer only to the current page.
 4. Before queueing a result, state the exact title and size and obtain an
    explicit confirmation in the current conversation. A request such as
    "download result 3" after the current page was shown is confirmation.
-5. Call `queue_searchgram_result` with that page's `search_id` and result
+5. Call `queue_media_result` with that page's `search_id` and result
    number. Report that it was queued for the Telegram Downloader, not that it
    is already available in the library. For several explicitly confirmed
    selections, queue each one; Command Center serializes delivery. Acknowledge
@@ -117,7 +117,7 @@ buttons); your job is to start it, answer questions and pass edits.
    durations such as `in 30s` are invalid). For several submissions from one
    request, create one follow-up job containing all audit IDs and have it send
    one consolidated status message after checking every ID with
-   `searchgram_delivery_status` and `wait_seconds: 90`. The cron prompt should
+   `media_delivery_status` and `wait_seconds: 90`. The cron prompt should
    ask for one or two natural sentences in the user's language, with no audit
    IDs, raw filenames, file sizes, HTTP codes, queue counters, tool names, or
    technical status heading. Say simply which downloads started and which did

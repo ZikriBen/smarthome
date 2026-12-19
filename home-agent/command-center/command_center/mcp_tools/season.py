@@ -3,10 +3,10 @@ def register(mcp, client):
     def media_find_season(title: str, season: int, title_en: str | None = None, tmdb_id: int | None = None,
                           tvmaze_id: int | None = None, year: int | None = None, skip_in_jellyfin: bool = True,
                           refresh: bool = False, force_scan: bool = False, search_english: bool = False) -> dict:
-        """Find a FULL SEASON in one call (show + episode list, skips episodes in Jellyfin, one SearchGram scan,
+        """Find a FULL SEASON in one call (show + episode list, skips episodes in Jellyfin, one media search scan,
         one ranked pick per episode). Call it ONCE per request. ALWAYS pass title_en (the English/original title)
         when you know it, and tmdb_id when known: both are used ONLY to identify the show (TMDb), never as a
-        search query. SearchGram is searched in HEBREW ONLY (the user's spelling, then TMDb's Hebrew spelling);
+        search query. The media search is in HEBREW ONLY (the user's spelling, then TMDb's Hebrew spelling);
         set search_english=true ONLY if the user said "באנגלית" / "גם באנגלית" / "in English" in THIS request -
         an English title or title_en alone is not such a request. NO_SUCH_SEASON: no search ran; force_scan=true only if the user
         insists. NEEDS_HEBREW_TITLE: ask for the Hebrew title or whether to search in English. For statuses with a
@@ -22,9 +22,13 @@ def register(mcp, client):
     def season_propose_queue(search_id: str, preset: str | None = None, res: int | None = None,
                              episodes: list[int] | None = None, overrides: dict[str, str] | None = None,
                              include_extras: bool | None = None, allow_pack: bool = False) -> dict:
-        """Create the season DOWNLOAD CARD (an approval with the exact files frozen). Queues NOTHING: only the
-        user's ⬇️ button tap on the card queues; you cannot queue and a text reply never approves. Reply with at
-        most ONE short sentence plus the returned [[CC_APPROVAL:<approval_id>]] marker; never restate the numbers.
+        """Create the season DOWNLOAD CARD (an approval with the exact files frozen). Queues NOTHING by itself.
+        If this channel renders the [[CC_APPROVAL:<approval_id>]] marker as a card (e.g. Telegram, the web app):
+        reply with at most ONE short sentence plus that marker, never restate the numbers; only the user's own
+        ⬇️ button tap on the rendered card queues, and a plain "yes" text reply never approves it there.
+        If this channel CANNOT render cards (e.g. WhatsApp): show the returned `card_he` summary as plain text
+        instead of the marker, and only after the user's explicit, unambiguous confirmation in this conversation,
+        call confirm_approval(approval_id) to queue it.
         No arguments = the current selection (calling again with the same selection returns the same card).
         Edits: "720p"/"HD" -> preset="720"; "1080" -> "1080"; "רק של <קבוצה>" -> preset="g"; "מסומן ת.מ" ->
         preset="m"; "הכי קטן" -> preset="s"; "פרקים 3–5" -> episodes=[3,4,5]; one episode's other file ->
@@ -61,7 +65,7 @@ def register(mcp, client):
 
     @mcp.tool()
     def season_hold(search_id: str) -> dict:
-        """PAUSE a season's deliveries that have not started (no new SearchGram sends). Instant, reversible, no
+        """PAUSE a season's deliveries that have not started (no new media search sends). Instant, reversible, no
         approval; downloads already running and finished files are untouched. Call it AT ONCE when the user says
         stop / cancel / "לא רוצה להוריד" / "רק לבדוק" after a season was queued, then call season_cancel."""
         return client.request("POST", "/media/season-hold", {"search_id": search_id})

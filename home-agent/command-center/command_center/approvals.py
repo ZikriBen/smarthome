@@ -331,7 +331,11 @@ def decide(ident, decision, via="button", actor=""):
     """
     if decision not in ("approve", "deny"):
         raise ValueError("decision must be approve or deny")
-    via = via if via in ("button", "chat", "web") else "button"
+    # "agent": a deliberate MCP tool call (confirm_approval) from an agent that has already shown the
+    # proposal's own summary text and received the user's explicit confirmation in-conversation.
+    # Distinct from "chat": a blind keyword match (e.g. a bare "yes") in a channel adapter, never
+    # mediated by any agent/LLM. The button_only gate below only ever blocks "chat" (2026-12-19, Ben).
+    via = via if via in ("button", "chat", "web", "agent") else "button"
     actor = str(actor or "")[:64]
     now = int(time.time())
     with approval_lock:
@@ -344,8 +348,10 @@ def decide(ident, decision, via="button", actor=""):
             connection.commit()
             return dict(view, already_decided=view["status"] != "expired" or view["decided"] is not None)
         if decision == "approve" and via == "chat" and (view.get("button_only") or view["action"] in _BUTTON_ONLY):
-            # 0015 HARD RULE (Ben): a season download is approved by the button only. Defence in depth: the
-            # Telegram adapter already refuses, Command Center refuses too.
+            # 0015 HARD RULE (Ben): a season download is never approved by a blind keyword match in a
+            # channel adapter (via="chat"). Defence in depth: the Telegram adapter already refuses, Command
+            # Center refuses too. A deliberate agent tool call (via="agent") is a separate, narrower path
+            # (confirm_approval) and is NOT blocked here.
             connection.commit()
             return dict(view, status="pending", already_decided=False, refused="button_only")
         new_status = "executing" if decision == "approve" else "denied"

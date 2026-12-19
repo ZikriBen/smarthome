@@ -1,4 +1,4 @@
-"""MCP tools for the household grocery list, the weekly basket (Super-Hist first) and cart links. Never orders or pays; a Super-Hist cart change happens only through one Telegram approval."""
+"""MCP tools for the household grocery list, the weekly basket (Super-Hist first) and cart links. Never orders or pays; a Super-Hist cart change happens only through one chat approval."""
 
 from typing import Literal
 
@@ -71,7 +71,7 @@ def register(mcp, client):
 
     @mcp.tool()
     def grocery_cart_status(run_id: str, wait_seconds: int = 0) -> dict:
-        """Check a grocery_cart job (running/done/failed). needs_choice non-empty: choose per SOUL and rerun with choices; send only the final message. Send `message` VERBATIM (never rebuild URLs; '---' = separate parts). super_hist_cart.status pending_approval: end the last part with [[CC_APPROVAL:<approval_id>]]; the cart result is posted to Telegram by itself after approval. Super-Hist login is automatic (one try, ≤3 min); super_hist_login failed: relay the message, no retry."""
+        """Check a grocery_cart job (running/done/failed). needs_choice non-empty: choose per SOUL and rerun with choices; send only the final message. Send `message` VERBATIM (never rebuild URLs; '---' = separate parts). super_hist_cart.status pending_approval: card channel -> end with [[CC_APPROVAL:<approval_id>]]; plain-text (e.g. WhatsApp) -> confirm_approval(approval_id) after explicit confirmation. Either way the cart result posts to the household chat after approval. Super-Hist login is automatic (one try, ≤3 min); super_hist_login failed: relay the message, no retry."""
         wait_seconds = max(0, min(int(wait_seconds), 90))
         return client.request("POST", "/grocery/cart-status",
                               {"run_id": run_id, "wait_seconds": wait_seconds},

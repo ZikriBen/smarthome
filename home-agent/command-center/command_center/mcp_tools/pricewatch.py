@@ -14,7 +14,9 @@ def register(mcp, client):
     def propose_pricewatch_add(url: str, target_price: float = 0) -> dict:
         """Propose (do not execute) adding ONE product page to the price tracker, only when Ben asks. url = the https
         product page (Amazon / AliExpress / ליאור חשמל only); target_price optional (0 = none). Result
-        pending_approval: show `text` and append [[CC_APPROVAL:<approval_id>]]; it is added only after Ben approves.
+        pending_approval: if this channel renders cards, show `text` and append [[CC_APPROVAL:<approval_id>]]; if
+        it cannot (e.g. WhatsApp), show `text` as plain text and call confirm_approval(approval_id) only after
+        Ben's explicit confirmation. Either way it is added only after Ben approves.
         unsupported_store: list `allowed`. ALIEXPRESS_CAP: already 20 AliExpress items; Ben must remove one first.
         Never propose the same page twice, never in a loop."""
         return client.request("POST", "/proposals/pricewatch-add",

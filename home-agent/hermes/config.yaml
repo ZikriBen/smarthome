@@ -58,11 +58,11 @@ mcp_servers:
         - read_pdf
         - write_workspace_text
         - delete_workspace_file
-        - searchgram_search
-        - searchgram_next_page
-        - searchgram_previous_page
-        - queue_searchgram_result
-        - searchgram_delivery_status
+        - media_search
+        - media_search_next_page
+        - media_search_previous_page
+        - queue_media_result
+        - media_delivery_status
         - map_search
         - propose_docker_restart
         - grocery_add_item
@@ -121,6 +121,8 @@ mcp_servers:
         - media_season_status
         - season_hold
         - season_cancel
+        # 2026-12-19: approve a pending proposal by id on a channel that can't render [[CC_APPROVAL:<id>]] as a card.
+        - confirm_approval
 
   home_assistant:
     enabled: true

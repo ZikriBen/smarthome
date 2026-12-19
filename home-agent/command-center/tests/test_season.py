@@ -518,7 +518,7 @@ class SeasonTests(unittest.TestCase):
                 return {}
         mcp_searchgram.register(FakeMCP(), FakeClient())        # season tools ride on the SearchGram module
         self.assertTrue({"media_find_season", "season_propose_queue", "media_season_manifest",
-                         "searchgram_search", "queue_searchgram_result"} <= set(tools))
+                         "media_search", "queue_media_result"} <= set(tools))
         tools.clear()
         mcp_season.register(FakeMCP(), FakeClient())
         self.assertEqual(set(tools), {"media_find_season", "season_propose_queue", "media_season_manifest",

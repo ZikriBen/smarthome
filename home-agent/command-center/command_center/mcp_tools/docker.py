@@ -6,5 +6,5 @@ def register(mcp, client):
 
     @mcp.tool()
     def propose_docker_restart(container: str) -> dict:
-        """Create, but do not execute, a Docker container restart proposal requiring human approval."""
+        """Create, but do not execute, a Docker container restart proposal requiring human approval. On a card channel this requires an Approve button tap; on a plain-text channel (e.g. WhatsApp), show the proposal (container name) as plain text and call confirm_approval(approval_id) only after the user's explicit confirmation."""
         return client.request("POST", "/proposals/docker-restart", {"container": container})

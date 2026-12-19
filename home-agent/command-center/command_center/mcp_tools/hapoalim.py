@@ -27,7 +27,9 @@ def register(mcp, client):
         Result DAILY_LIMIT: the bank-login limit for today is used up (runs_today/max_runs, resets_at) —
         do NOT offer or retry a sync today; answer from the archive or suggest tomorrow.
         Result COVERED: archive already has the range — no approval/SMS; use hapoalim_read_month/range.
-        Result pending_approval: show `text` and append [[CC_APPROVAL:<approval_id>]].
+        Result pending_approval: if this channel renders the marker as a card, show `text` and append
+        [[CC_APPROVAL:<approval_id>]]. If it cannot (e.g. WhatsApp), show `text` as plain text instead and,
+        only after the user's explicit confirmation in this conversation, call confirm_approval(approval_id).
         After approval the NUC logs in once; SMS relayed automatically — tell Ben to expect SMS and NOT to
         log in to the bank. Then hapoalim_status; when DONE prefer archive tools (or hapoalim_read_csv)."""
         return client.request("POST", "/proposals/hapoalim-sync",

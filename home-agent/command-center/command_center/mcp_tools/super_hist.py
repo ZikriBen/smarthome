@@ -8,7 +8,7 @@ CART_TIMEOUT = 260
 def register(mcp, client):
     @mcp.tool()
     def super_hist_login_start() -> dict:
-        """Log in to הסופר החברתי (super-hist.co.il): asks the site to SMS a 6-digit code to Ben's phone, then waits up to ~45s for the code to arrive by itself (phone SMS forwarder -> Telegram relay) and submits it. Use only when Ben asks to connect (the cart tools and grocery_cart log in by themselves) — tell Ben first ('מבקש קוד מהסופר החברתי…'). Result logged_in (auto=true): relay `text`. code_sent: the code did not arrive by itself — ask Ben to paste the 6 digits (no time pressure; ~10 min), or call super_hist_login_code() with no code to check the relay again once. Never call start again by yourself (no auto-resend); on cooldown/rate_limited just relay `text`."""
+        """Log in to הסופר החברתי (super-hist.co.il): asks the site to SMS a 6-digit code to Ben's phone, then waits up to ~45s for the code to arrive by itself (phone SMS forwarder -> chat relay) and submits it. Use only when Ben asks to connect (the cart tools and grocery_cart log in by themselves) — tell Ben first ('מבקש קוד מהסופר החברתי…'). Result logged_in (auto=true): relay `text`. code_sent: the code did not arrive by itself — ask Ben to paste the 6 digits (no time pressure; ~10 min), or call super_hist_login_code() with no code to check the relay again once. Never call start again by yourself (no auto-resend); on cooldown/rate_limited just relay `text`."""
         return client.request("POST", "/super-hist/login/start", {}, timeout=170)
 
     @mcp.tool()
@@ -40,19 +40,19 @@ def register(mcp, client):
 
     @mcp.tool()
     def super_hist_cart_add(product_id: str, quantity: int = 1) -> dict:
-        """Propose (do not execute) making sure Ben's הסופר החברתי cart has AT LEAST `quantity` of a product found with super_hist_search: not in the cart -> add it; fewer -> raise to `quantity`; already enough -> already_in_cart, nothing proposed. Result pending_approval: show `text` (item, price, qty before→after, expected new total) and append the exact final marker [[CC_APPROVAL:<approval_id>]]; the Telegram approval performs the write. Never claim it was added before approval. Weighted (by-kg) items and out-of-stock items are refused. Logged out: automatic login first (one try); login_failed: relay `text`, stop."""
+        """Propose (do not execute) making sure Ben's הסופר החברתי cart has AT LEAST `quantity` of a product found with super_hist_search: not in the cart -> add it; fewer -> raise to `quantity`; already enough -> already_in_cart, nothing proposed. Result pending_approval: if this channel renders cards, show `text` (item, price, qty before→after, expected new total) and append the exact final marker [[CC_APPROVAL:<approval_id>]]. If it cannot (e.g. WhatsApp), show `text` as plain text and call confirm_approval(approval_id) only after Ben's explicit confirmation. Either way the approval performs the write; never claim it was added before approval. Weighted (by-kg) items and out-of-stock items are refused. Logged out: automatic login first (one try); login_failed: relay `text`, stop."""
         return client.request("POST", "/proposals/super-hist-cart/add",
                               {"product_id": product_id, "quantity": quantity}, timeout=CART_TIMEOUT)
 
     @mcp.tool()
     def super_hist_cart_set_qty(product_id: str, quantity: int) -> dict:
-        """Propose (do not execute) setting the quantity of a product ALREADY in Ben's הסופר החברתי cart to exactly `quantity` (1-20; to remove use super_hist_cart_remove). Same approval rules as super_hist_cart_add: show `text`, append [[CC_APPROVAL:<approval_id>]]."""
+        """Propose (do not execute) setting the quantity of a product ALREADY in Ben's הסופר החברתי cart to exactly `quantity` (1-20; to remove use super_hist_cart_remove). Same approval rules as super_hist_cart_add: card channel -> show `text`, append [[CC_APPROVAL:<approval_id>]]; plain-text channel -> show `text`, then confirm_approval(approval_id)."""
         return client.request("POST", "/proposals/super-hist-cart/set-qty",
                               {"product_id": product_id, "quantity": quantity}, timeout=CART_TIMEOUT)
 
     @mcp.tool()
     def super_hist_cart_remove(product_id: str) -> dict:
-        """Propose (do not execute) removing one product line from Ben's הסופר החברתי cart — only when Ben explicitly asked to remove that item. Show `text`, append [[CC_APPROVAL:<approval_id>]]. Never remove items on your own initiative and never empty the cart."""
+        """Propose (do not execute) removing one product line from Ben's הסופר החברתי cart — only when Ben explicitly asked to remove that item. Card channel: show `text`, append [[CC_APPROVAL:<approval_id>]]. Plain-text channel (e.g. WhatsApp): show `text`, then confirm_approval(approval_id). Never remove items on your own initiative and never empty the cart."""
         return client.request("POST", "/proposals/super-hist-cart/remove", {"product_id": product_id}, timeout=CART_TIMEOUT)
 
     # ------------------------------------------------------------------ deals (read-only scan)

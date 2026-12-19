@@ -1,5 +1,5 @@
 """shabbat-r1: MCP tools for the Friday task list and the Hebrew date / zmanim (CC /v1/shabbat/hermes/* + /v1/jewish/day).
-get_zmanim_and_hebrew_date is the SAME call the home screen uses (GET /v1/jewish/day). No Telegram sending here or anywhere."""
+get_zmanim_and_hebrew_date is the SAME call the home screen uses (GET /v1/jewish/day). No chat messages are sent here or anywhere."""
 
 import urllib.parse
 from typing import Literal
